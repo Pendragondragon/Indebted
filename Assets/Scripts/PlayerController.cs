@@ -11,10 +11,12 @@ public class PlayerController : MonoBehaviour
     private float move;
     private Rigidbody2D rb;
 
-    public Transform groundCheckTransform;
-    public float groundCheckRadius;
-    private LayerMask groundLayer;
-    private bool isGrounded;
+    public Transform ground_check_transform;
+    public float ground_check_radius;
+    private LayerMask ground_layer;
+    private bool is_grounded;
+    
+    public Animator animator;
     
     private void Awake()
     {
@@ -26,9 +28,11 @@ public class PlayerController : MonoBehaviour
         actions.Player.Enable();
         actions.Player.Move.performed += Movement;
         actions.Player.Jump.performed += Jumping;
+        actions.Player.Attack.performed += Attacking;
         
         actions.Player.Move.canceled += Movement;
         actions.Player.Jump.canceled += Jumping;
+        actions.Player.Attack.canceled += Attacking;
     }
 
     void OnDisable()
@@ -36,6 +40,7 @@ public class PlayerController : MonoBehaviour
         actions.Player.Disable();
         actions.Player.Move.performed -= Movement;
         actions.Player.Jump.performed -= Jumping;
+        actions.Player.Attack.performed -= Attacking;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,34 +48,60 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         speed = 5.0f;
-        jump_force = 10.0f;
-        groundLayer = LayerMask.GetMask("Ground");
+        jump_force = 12.0f;
+        ground_layer = LayerMask.GetMask("Ground");
     }
 
     // Update is called once per frame
     void Update()
     {
-        isGrounded = Physics2D.OverlapCircle(groundCheckTransform.position, groundCheckRadius, groundLayer);
+        is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
         rb.linearVelocityX = move * speed;
     }
 
     void Movement(InputAction.CallbackContext ctx)
     {
+        Vector3 scale = transform.localScale;
+        
         move = ctx.ReadValue<Vector2>().x;
+
+        if (move != 0)
+        {
+            scale.x = Mathf.Abs(scale.x) * Mathf.Sign(move);
+            transform.localScale = scale;
+            animator.SetBool("IsRunning", true);
+        }
+        else
+        {
+            animator.SetBool("IsRunning", false);
+        }
     }
     
     
     void Jumping(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && isGrounded)
+        if (ctx.performed && is_grounded)
         {
             rb.linearVelocityY = jump_force;
         }
+    }
+
+    void Attacking(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            animator.SetBool("IsAttacking", true);   
+        }
+        else
+        {
+            animator.SetBool("IsAttacking", false);
+        }
+        
     }
     
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(groundCheckTransform.position, groundCheckRadius);
+        Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
     }
 }
