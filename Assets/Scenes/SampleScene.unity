@@ -350,6 +350,7 @@ GameObject:
   m_Component:
   - component: {fileID: 854217399}
   - component: {fileID: 854217398}
+  - component: {fileID: 854217400}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -431,6 +432,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &854217400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 854217397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e80ecc7864af02498398c8e9a148365, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  move: {x: 0, y: 0}
+  move_action:
+    m_Name: Move_action
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 81687e6e-a47a-4b28-9456-3e1e47b58d39
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
