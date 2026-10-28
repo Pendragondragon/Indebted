@@ -17,6 +17,11 @@ public class PlayerController : MonoBehaviour
     private bool is_grounded;
     
     public Animator animator;
+
+
+    public float Health, MaxHealth;
+    [SerializeField]
+    private PlayerHP healthBar;
     
     private void Awake()
     {
@@ -50,6 +55,9 @@ public class PlayerController : MonoBehaviour
         speed = 5.0f;
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
+
+        healthBar.SetMaxHealth(MaxHealth);
+
     }
 
     // Update is called once per frame
@@ -57,6 +65,15 @@ public class PlayerController : MonoBehaviour
     {
         is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
         rb.linearVelocityX = move * speed;
+
+        if (Input.GetKeyDown("s")){
+            SetHealth (-5f);
+        }
+
+        if (Input.GetKeyDown("h"))
+        {
+            SetHealth (5f);
+        }
     }
 
     void Movement(InputAction.CallbackContext ctx)
@@ -103,5 +120,13 @@ public class PlayerController : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
+    }
+
+    public void SetHealth(float healthChange)
+    {
+        Health += healthChange;
+        Health = Mathf.Clamp(Health, 0, MaxHealth);
+
+        healthBar.SetHealth(Health);
     }
 }
