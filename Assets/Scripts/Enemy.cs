@@ -16,15 +16,20 @@ public class Enemy : MonoBehaviour
     public Animator animator;
 
     public static event Action<Enemy> OnEnemyKilled;
-    [SerializeField] float health, maxHealth = 3f;
-
-    [SerializeField] MinionHP healthBar;
-    private Transform target; // Added declaration for player target
+    
+    public float MaxHealth = 100f;
+    public float Health;
+    
+    [SerializeField]
+    private MinionHP healthBar;
 
     private void Awake()
     {
-        // Fixed method name to GetComponentInChildren
         healthBar = GetComponentInChildren<MinionHP>();
+        if (healthBar == null)
+        {
+            Debug.LogWarning("MinionHP component not found in children of " + gameObject.name);
+        }
     }
     
     void Start()
@@ -34,16 +39,29 @@ public class Enemy : MonoBehaviour
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
 
-        health = maxHealth;
+        Health = MaxHealth;
+
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(health, maxHealth);
+            healthBar.SetMaxHealth(MaxHealth);
+            healthBar.SetHealth(Health);
+        }
+        else
+        {
+            Debug.LogWarning("HealthBar reference is missing on Enemy!");
+        }
+    }
+
+    void Update()
+    {
+        // Test keys for enemy health
+        if (Input.GetKeyDown("k")){
+            SetHealth(-5f);
         }
 
-        GameObject playerObj = GameObject.Find("Player");
-        if (playerObj != null)
+        if (Input.GetKeyDown("l"))
         {
-            target = playerObj.transform;
+            SetHealth(5f);
         }
     }
 
@@ -69,29 +87,45 @@ public class Enemy : MonoBehaviour
 
     void Attacking()
     { 
-        RaycastHit2D player_info = Physics2D.Raycast(player_check_transform.position, Vector2.right, 1.0f);
-        if (player_info.collider != null && player_info.collider.CompareTag("Player"))
+        if (player_check_transform != null)
         {
-            animator.SetBool("Attacking", true);   
-        }
-        else
-        {
-            animator.SetBool("Attacking", false);
+            RaycastHit2D player_info = Physics2D.Raycast(player_check_transform.position, Vector2.right, 1.0f);
+            if (player_info.collider != null && player_info.collider.CompareTag("Player"))
+            {
+                animator.SetBool("Attacking", true);   
+            }
+            else
+            {
+                animator.SetBool("Attacking", false);
+            }
         }
     }
 
+    // --- ADDED THIS METHOD TO FIX THE PLAYER ERROR ---
     public void TakeDamage(float damageAmount)
     {
-        health -= damageAmount;
+        SetHealth(-damageAmount);
+    }
+    // ------------------------------------------------
+
+    public void SetHealth(float healthChange)
+    {
+        Health += healthChange;
+        Health = Mathf.Clamp(Health, 0, MaxHealth);
+
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(health, maxHealth);
+            healthBar.SetHealth(Health);
         }
 
-        /*if (health <= 0)
+        if (Health <= 0)
         {
             Die();
-        }*/
+        }
     }
 
+    void Die()
+    {
+        Destroy(gameObject);
+    }
 }

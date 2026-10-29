@@ -18,7 +18,12 @@ public class PlayerController : MonoBehaviour
     
     public Animator animator;
 
-    public float MaxHealth = 100f; // Default max health
+    public Transform attack_check_transform; 
+    public float attack_range = 0.5f;        
+    public LayerMask enemy_layer;            
+    public float attack_damage = 5f;         
+
+    public float MaxHealth = 100f; 
     public float Health;
     
     [SerializeField]
@@ -55,8 +60,8 @@ public class PlayerController : MonoBehaviour
         speed = 5.0f;
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
+        enemy_layer = LayerMask.GetMask("Enemy"); 
 
-        // Initialize Health to MaxHealth at start
         Health = MaxHealth;
 
         if (healthBar != null)
@@ -81,15 +86,6 @@ public class PlayerController : MonoBehaviour
         
         is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
         rb.linearVelocityX = move * speed;
-
-        if (Input.GetKeyDown("k")){
-            SetHealth(-5f);
-        }
-
-        if (Input.GetKeyDown("l"))
-        {
-            SetHealth(5f);
-        }
     }
 
     void Movement(InputAction.CallbackContext ctx)
@@ -122,6 +118,20 @@ public class PlayerController : MonoBehaviour
         if (ctx.performed)
         {
             animator.SetBool("IsAttacking", true);   
+
+            if (attack_check_transform != null)
+            {
+                Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attack_check_transform.position, attack_range, enemy_layer);
+
+                foreach (Collider2D enemyCollider in hitEnemies)
+                {
+                    Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
+                    if (enemyScript != null)
+                    {
+                        enemyScript.TakeDamage(attack_damage);
+                    }
+                }
+            }
         }
         else
         {
@@ -135,6 +145,12 @@ public class PlayerController : MonoBehaviour
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
+        }
+
+        if (attack_check_transform != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(attack_check_transform.position, attack_range);
         }
     }
 

@@ -1,33 +1,61 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.UI;
 
 public class MinionHP : MonoBehaviour
 {
-    [SerializeField] private Slider slider;
-    [SerializeField] private Camera cam; // Renamed from 'camera' to avoid naming conflicts
-    [SerializeField] private Transform target;
-    [SerializeField] private Vector3 offset;
+    public float Health, MaxHealth, Width, Height;
 
-    public void UpdateHealthBar(float currentValue, float maxValue)
+    [SerializeField] private RectTransform healthBar;
+    [SerializeField] private Transform target; // The enemy transform it follows
+    [SerializeField] private Vector3 offset = new Vector3(0f, 3.0f, 0f); // Height above head
+
+    private Camera cam;
+
+    void Start()
     {
-        if (slider != null && maxValue > 0)
+        cam = Camera.main;
+        
+        // If target isn't assigned, automatically grab the parent object (the Enemy)
+        if (target == null && transform.parent != null)
         {
-            slider.value = currentValue / maxValue;
+            target = transform.parent;
         }
+
+        MaxHealth = 100f; // Default fallback
+        Health = MaxHealth;
     }
 
     void Update()
     {
+        // Make the health bar follow the enemy's position plus the offset
+        if (target != null)
+        {
+            transform.position = target.position + offset;
+        }
+
+        // Keep the health bar facing the camera properly
         if (cam != null)
         {
             transform.rotation = cam.transform.rotation;
         }
+    }
 
-        if (target != null)
+    public void SetMaxHealth(float maxHealth)
+    {
+        MaxHealth = maxHealth;
+    }
+
+    public void SetHealth(float health)
+    {
+        Health = health;
+        
+        if (MaxHealth <= 0) return;
+
+        float percentage = Health / MaxHealth;
+        float newWidth = percentage * Width;
+
+        if (healthBar != null)
         {
-            transform.position = target.position + offset;
+            healthBar.sizeDelta = new Vector2(newWidth, Height);
         }
     }
 }
