@@ -1,5 +1,8 @@
 using System;
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class Enemy : MonoBehaviour
 {
@@ -11,14 +14,37 @@ public class Enemy : MonoBehaviour
     public Transform player_check_transform;
     
     public Animator animator;
+
+    public static event Action<Enemy> OnEnemyKilled;
+    [SerializeField] float health, maxHealth = 3f;
+
+    [SerializeField] MinionHP healthBar;
+    private Transform target; // Added declaration for player target
+
+    private void Awake()
+    {
+        // Fixed method name to GetComponentInChildren
+        healthBar = GetComponentInChildren<MinionHP>();
+    }
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         speed = 2.0f;
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
+
+        health = maxHealth;
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealthBar(health, maxHealth);
+        }
+
+        GameObject playerObj = GameObject.Find("Player");
+        if (playerObj != null)
+        {
+            target = playerObj.transform;
+        }
     }
 
     private void FixedUpdate()
@@ -33,7 +59,6 @@ public class Enemy : MonoBehaviour
        Attacking();
     }
     
-
     void Flip()
     {
         moving_right = !moving_right;
@@ -47,11 +72,26 @@ public class Enemy : MonoBehaviour
         RaycastHit2D player_info = Physics2D.Raycast(player_check_transform.position, Vector2.right, 1.0f);
         if (player_info.collider != null && player_info.collider.CompareTag("Player"))
         {
-            animator.SetBool("Attacking", true);
+            animator.SetBool("Attacking", true);   
         }
         else
         {
             animator.SetBool("Attacking", false);
         }
     }
+
+    public void TakeDamage(float damageAmount)
+    {
+        health -= damageAmount;
+        if (healthBar != null)
+        {
+            healthBar.UpdateHealthBar(health, maxHealth);
+        }
+
+        /*if (health <= 0)
+        {
+            Die();
+        }*/
+    }
+
 }
