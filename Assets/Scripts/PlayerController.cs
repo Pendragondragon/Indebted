@@ -18,8 +18,9 @@ public class PlayerController : MonoBehaviour
     
     public Animator animator;
 
-
-    public float Health, MaxHealth;
+    public float MaxHealth = 100f; // Default max health
+    public float Health;
+    
     [SerializeField]
     private PlayerHP healthBar;
     
@@ -48,7 +49,6 @@ public class PlayerController : MonoBehaviour
         actions.Player.Attack.performed -= Attacking;
     }
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -56,11 +56,20 @@ public class PlayerController : MonoBehaviour
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
 
-        healthBar.SetMaxHealth(MaxHealth);
+        // Initialize Health to MaxHealth at start
+        Health = MaxHealth;
 
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(MaxHealth);
+            healthBar.SetHealth(Health);
+        }
+        else
+        {
+            Debug.LogWarning("HealthBar reference is missing on PlayerController!");
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (PauseController.IsGamePaused)
@@ -73,20 +82,19 @@ public class PlayerController : MonoBehaviour
         is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
         rb.linearVelocityX = move * speed;
 
-        if (Input.GetKeyDown("s")){
-            SetHealth (-5f);
+        if (Input.GetKeyDown("k")){
+            SetHealth(-5f);
         }
 
-        if (Input.GetKeyDown("h"))
+        if (Input.GetKeyDown("l"))
         {
-            SetHealth (5f);
+            SetHealth(5f);
         }
     }
 
     void Movement(InputAction.CallbackContext ctx)
     {
         Vector3 scale = transform.localScale;
-        
         move = ctx.ReadValue<Vector2>().x;
 
         if (move != 0)
@@ -100,7 +108,6 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("IsRunning", false);
         }
     }
-    
     
     void Jumping(InputAction.CallbackContext ctx)
     {
@@ -120,13 +127,15 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("IsAttacking", false);
         }
-        
     }
     
     void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
+        if (ground_check_transform != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
+        }
     }
 
     public void SetHealth(float healthChange)
@@ -134,6 +143,9 @@ public class PlayerController : MonoBehaviour
         Health += healthChange;
         Health = Mathf.Clamp(Health, 0, MaxHealth);
 
-        healthBar.SetHealth(Health);
+        if (healthBar != null)
+        {
+            healthBar.SetHealth(Health);
+        }
     }
 }

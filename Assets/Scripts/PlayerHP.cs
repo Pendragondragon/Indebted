@@ -9,7 +9,7 @@ public class PlayerHP : MonoBehaviour
 
     [SerializeField]
     private RectTransform healthBar;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     public void SetMaxHealth(float maxHealth)
     {
         MaxHealth = maxHealth;
@@ -18,8 +18,17 @@ public class PlayerHP : MonoBehaviour
     public void SetHealth(float health)
     {
         Health = health;
-        float newWidth = (Health / MaxHealth) + Width;
+        
+        // Prevent division by zero if MaxHealth is 0
+        if (MaxHealth <= 0) return;
 
-        healthBar.sizeDelta = new Vector2(newWidth, Height);
+        // Corrected calculation: Multiply percentage by Width instead of adding
+        float percentage = Health / MaxHealth;
+        float newWidth = percentage * Width;
+
+        if (healthBar != null)
+        {
+            healthBar.sizeDelta = new Vector2(newWidth, Height);
+        }
     }
 }
