@@ -9,6 +9,16 @@ public class NPCDialogue : ScriptableObject
     public float typing_speed = 0.05f;
     public AudioClip voice;
     public float voice_pitch = 1.0f;
-    public bool[] auto_progress_line;
-    public float auto_progress_delay = 1.5f;
+    public bool[] end_dialogue_lines;
+    public int[] next_line;
+
+    public DialogueChoice[] choices;
+}
+
+[System.Serializable]
+public class DialogueChoice
+{
+    public int dialogue_index;
+    public string[] choices;
+    public int[] next_dialogue_indexes;
 }

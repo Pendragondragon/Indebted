@@ -16,10 +16,18 @@ MonoBehaviour:
   npc_sprite: {fileID: -4138826484207176711, guid: 9b99c67c78bd14c4fa846cc32b19c565, type: 3}
   dialogue_lines:
   - The bigger the meat, the harder to beat
-  - To chase your dreams, you need to sleep
-  - My humor is so dark, it picks cotton by itself
+  - Shrek. Smash or Pass ?
+  - Wise choice
+  - You're lying
   typing_speed: 0.05
   voice: {fileID: 8300000, guid: f80db15391f401247926b1ec3cd4ca17, type: 3}
   voice_pitch: 1
   auto_progress_line: 0100
+  end_progress_lines: 00000101
   auto_progress_delay: 1.5
+  choices:
+  - dialogue_index: 1
+    choices:
+    - Smash
+    - Pass
+    next_dialogue_indexes: 0200000003000000

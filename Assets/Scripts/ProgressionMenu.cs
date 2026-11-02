@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class ProgressionMenu : MonoBehaviour
 {
+   public event Action on_stats_changed;
+    
    [Header("UI References")]
    public TMP_Text points_text;
    public AttributeSlot[] slots;
@@ -77,6 +79,7 @@ public class ProgressionMenu : MonoBehaviour
       base_attributes = preview_attributes.Clone();
       starting_points = available_points;
       RefreshUI();
+      on_stats_changed?.Invoke();
    }
 
    public void CancelChanges()

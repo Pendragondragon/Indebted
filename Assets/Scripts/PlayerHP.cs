@@ -1,21 +1,28 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine.UI;
 
 public class PlayerHP : MonoBehaviour
 {
-    public float Health, MaxHealth, Width, Height;
-
+    public float Width, Height;
+    public int Health, MaxHealth;
+    
     [SerializeField]
     private RectTransform healthBar;
-
-    public void SetMaxHealth(float maxHealth)
+    
+    [SerializeField] private TMP_Text health_text;
+    
+    public void SetMaxHealth(int maxHealth)
     {
-        MaxHealth = maxHealth;
+        int difference = maxHealth - Health;
+        MaxHealth +=  difference;
+        SetHealth(difference);
+        health_text.SetText(MaxHealth.ToString());
     }
 
-    public void SetHealth(float health)
+    public void SetHealth(int health)
     {
         Health = health;
         
@@ -31,4 +38,5 @@ public class PlayerHP : MonoBehaviour
             healthBar.sizeDelta = new Vector2(newWidth, Height);
         }
     }
+    
 }

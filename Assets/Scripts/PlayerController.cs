@@ -21,10 +21,10 @@ public class PlayerController : MonoBehaviour
     public Transform attack_check_transform; 
     public float attack_range = 0.5f;        
     public LayerMask enemy_layer;            
-    public float attack_damage = 5f;         
+    public int attack_damage = 5;         
 
-    public float MaxHealth = 100f; 
-    public float Health;
+    private int MaxHealth = 50; 
+    public int Health;
     
     [SerializeField]
     private PlayerHP healthBar;
@@ -154,7 +154,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void SetHealth(float healthChange)
+    public void SetHealth(int healthChange)
     {
         Health += healthChange;
         Health = Mathf.Clamp(Health, 0, MaxHealth);
