@@ -19,15 +19,30 @@ MonoBehaviour:
   - Shrek. Smash or Pass ?
   - Wise choice
   - You're lying
+  - Bob ?
+  - My man
+  - the goat
+  - ' 1?'
+  - two
+  - three
   typing_speed: 0.05
   voice: {fileID: 8300000, guid: f80db15391f401247926b1ec3cd4ca17, type: 3}
   voice_pitch: 1
-  auto_progress_line: 0100
-  end_progress_lines: 00000101
-  auto_progress_delay: 1.5
+  end_dialogue_lines: 00000000000000000101
+  next_line: ffffffffffffffff0400000004000000ffffffff0700000007000000ffffffffffffffffffffffff
   choices:
   - dialogue_index: 1
     choices:
     - Smash
     - Pass
     next_dialogue_indexes: 0200000003000000
+  - dialogue_index: 4
+    choices:
+    - The constructer
+    - Sponge
+    next_dialogue_indexes: 0500000006000000
+  - dialogue_index: 7
+    choices:
+    - 2
+    - 3
+    next_dialogue_indexes: 0800000009000000
