@@ -93,7 +93,7 @@ public class ProgressionMenu : MonoBehaviour
    {
        stats_slots[0].Refresh(Stats.max_health(base_attributes), Stats.max_health(preview_attributes));
        stats_slots[1].Refresh(Stats.attack_damage(base_attributes), Stats.attack_damage(preview_attributes));
-       stats_slots[2].Refresh(Stats.attack_speed(base_attributes), Stats.attack_speed(preview_attributes));
+       stats_slots[2].Refresh(Stats.crit_chance(base_attributes), Stats.crit_chance(preview_attributes));
    }
    
    

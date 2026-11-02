@@ -1316,7 +1316,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
       propertyPath: display_name
-      value: Attack Spd
+      value: Crit Chance
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

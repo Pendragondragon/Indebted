@@ -16,9 +16,7 @@ public class PlayerHP : MonoBehaviour
     
     public void SetMaxHealth(int maxHealth)
     {
-        int difference = maxHealth - Health;
-        MaxHealth +=  difference;
-        SetHealth(difference);
+        MaxHealth =  maxHealth;
         health_text.SetText(MaxHealth.ToString());
     }
 

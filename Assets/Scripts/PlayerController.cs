@@ -17,14 +17,14 @@ public class PlayerController : MonoBehaviour
     private bool is_grounded;
     
     public Animator animator;
-
+    
     public Transform attack_check_transform; 
     public float attack_range = 0.5f;        
     public LayerMask enemy_layer;            
     public int attack_damage = 5;         
-
-    private int MaxHealth = 50; 
-    public int Health;
+    
+    
+    
     
     [SerializeField]
     private PlayerHP healthBar;
@@ -61,18 +61,7 @@ public class PlayerController : MonoBehaviour
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
         enemy_layer = LayerMask.GetMask("Enemy"); 
-
-        Health = MaxHealth;
-
-        if (healthBar != null)
-        {
-            healthBar.SetMaxHealth(MaxHealth);
-            healthBar.SetHealth(Health);
-        }
-        else
-        {
-            Debug.LogWarning("HealthBar reference is missing on PlayerController!");
-        }
+        
     }
 
     void Update()
@@ -154,7 +143,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void SetHealth(int healthChange)
+    /*public void SetHealth(int healthChange)
     {
         Health += healthChange;
         Health = Mathf.Clamp(Health, 0, MaxHealth);
@@ -163,5 +152,5 @@ public class PlayerController : MonoBehaviour
         {
             healthBar.SetHealth(Health);
         }
-    }
+    }*/
 }

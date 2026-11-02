@@ -7,6 +7,8 @@ public class PlayerStatsController : MonoBehaviour
     public ProgressionMenu  progression_menu;
     
     public PlayerHP health;
+    private PlayerController ply;
+    
     private Attributes base_attributes => progression_menu.base_attributes;
     
     void Start()
@@ -26,6 +28,7 @@ public class PlayerStatsController : MonoBehaviour
     
     private void ApplyAllStats()
     {
+        ApplyHealthStats();
         Debug.Log("Applying stats");
     }
 

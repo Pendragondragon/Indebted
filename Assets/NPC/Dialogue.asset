@@ -38,7 +38,7 @@ MonoBehaviour:
     next_dialogue_indexes: 0200000003000000
   - dialogue_index: 4
     choices:
-    - The constructer
+    - The Builder
     - Sponge
     next_dialogue_indexes: 0500000006000000
   - dialogue_index: 7
