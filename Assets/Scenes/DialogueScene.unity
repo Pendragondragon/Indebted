@@ -844,13 +844,6 @@ MonoBehaviour:
   ground_check_transform: {fileID: 2104619549}
   ground_check_radius: 0.4
   animator: {fileID: 1226551625}
-  attack_check_transform: {fileID: 0}
-  attack_range: 0.5
-  enemy_layer:
-    serializedVersion: 2
-    m_Bits: 0
-  attack_damage: 5
-  Health: 0
   healthBar: {fileID: 0}
 --- !u!61 &1226551627
 BoxCollider2D:

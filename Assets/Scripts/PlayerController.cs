@@ -17,14 +17,7 @@ public class PlayerController : MonoBehaviour
     private bool is_grounded;
     
     public Animator animator;
-    
-    public Transform attack_check_transform; 
-    public float attack_range = 0.5f;        
-    public LayerMask enemy_layer;            
-    public int attack_damage = 5;         
-    
-    
-    
+    public Combat combat;
     
     [SerializeField]
     private PlayerHP healthBar;
@@ -41,9 +34,10 @@ public class PlayerController : MonoBehaviour
         actions.Player.Jump.performed += Jumping;
         actions.Player.Attack.performed += Attacking;
         
+        actions.Player.Attack.canceled += Attacking;
         actions.Player.Move.canceled += Movement;
         actions.Player.Jump.canceled += Jumping;
-        actions.Player.Attack.canceled += Attacking;
+        
     }
 
     void OnDisable()
@@ -60,7 +54,6 @@ public class PlayerController : MonoBehaviour
         speed = 5.0f;
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
-        enemy_layer = LayerMask.GetMask("Enemy"); 
         
     }
 
@@ -104,23 +97,10 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed)
+        if (ctx.performed && combat.can_attack)
         {
-            animator.SetBool("IsAttacking", true);   
-
-            if (attack_check_transform != null)
-            {
-                Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attack_check_transform.position, attack_range, enemy_layer);
-
-                foreach (Collider2D enemyCollider in hitEnemies)
-                {
-                    Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
-                    if (enemyScript != null)
-                    {
-                        enemyScript.TakeDamage(attack_damage);
-                    }
-                }
-            }
+            animator.SetBool("IsAttacking", true);
+            combat.Attack();
         }
         else
         {
@@ -135,12 +115,7 @@ public class PlayerController : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
         }
-
-        if (attack_check_transform != null)
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(attack_check_transform.position, attack_range);
-        }
+        
     }
 
     /*public void SetHealth(int healthChange)
