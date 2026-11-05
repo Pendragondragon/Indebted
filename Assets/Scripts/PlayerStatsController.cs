@@ -7,7 +7,7 @@ public class PlayerStatsController : MonoBehaviour
     public ProgressionMenu  progression_menu;
     
     public PlayerHP health;
-    private PlayerController ply;
+    public Combat combat;
     
     private Attributes base_attributes => progression_menu.base_attributes;
     
@@ -29,12 +29,17 @@ public class PlayerStatsController : MonoBehaviour
     private void ApplyAllStats()
     {
         ApplyHealthStats();
-        Debug.Log("Applying stats");
+        ApplyDamageStats();
     }
 
     private void ApplyHealthStats()
     {
         health.SetMaxHealth(Stats.max_health(base_attributes));
+    }
+
+    private void ApplyDamageStats()
+    {
+        combat.ApplyDamage(Stats.attack_damage(base_attributes), Stats.crit_chance(base_attributes));
     }
     
 }

@@ -1987,6 +1987,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsController
   progression_menu: {fileID: 1766567969}
   health: {fileID: 1680885292}
+  combat: {fileID: 1169943981}
 --- !u!114 &1169943981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2003,6 +2004,7 @@ MonoBehaviour:
   enemy_layer:
     serializedVersion: 2
     m_Bits: 64
+  damage_popup: {fileID: 4381715108725494541, guid: 921cd1b12e5e28b488dcda509af30eac, type: 3}
 --- !u!1 &1360575678
 GameObject:
   m_ObjectHideFlags: 0

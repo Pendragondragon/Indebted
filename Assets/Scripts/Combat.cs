@@ -1,16 +1,22 @@
 using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
+
 
 public class Combat : MonoBehaviour
 {
     public Transform attack_check_transform;
-    private int attack_damage = 5;
+    private int attack_damage;
+    private float crit_chance;
+    private float crit_multiplier = 1.5f;
     private float attack_range = 0.5f;
     private float attack_cooldown = 1.5f;
     private float next_attack_time;
     public LayerMask enemy_layer;
     public bool can_attack => Time.time >= next_attack_time;
 
+    public GameObject damage_popup;
+    
     private void Start()
     {
         enemy_layer = LayerMask.GetMask("Enemy");
@@ -23,7 +29,6 @@ public class Combat : MonoBehaviour
             return;
         }
         
-        Debug.Log("Attack!");
         next_attack_time = Time.time + attack_cooldown;
         
         if (attack_check_transform != null)
@@ -35,10 +40,28 @@ public class Combat : MonoBehaviour
                 Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
                 if (enemyScript != null)
                 {
-                    enemyScript.TakeDamage(attack_damage);
+                    int real_damage = attack_damage;
+                    if (Random.value < crit_chance)
+                    {
+                        real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
+                    }
+                    
+                    enemyScript.TakeDamage(real_damage);
+
+                    if (damage_popup != null)
+                    {
+                        var popup = Instantiate(damage_popup, transform.position,Quaternion.identity);
+                        popup.GetComponent<PopUp>().Setup(real_damage);
+                    }
                 }
             }
         }
+    }
+
+    public void ApplyDamage(int dmg, float crit_ch)
+    {
+        this.attack_damage = dmg;
+        this.crit_chance = crit_ch;
     }
 
     private void OnDrawGizmosSelected()

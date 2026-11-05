@@ -16,7 +16,7 @@ public class StatSlot : MonoBehaviour
 
     public void Refresh(float base_value, float preview_value)
     {
-        value_text.text = preview_value.ToString();
+        value_text.text = preview_value.ToString("F1");
         float diff = preview_value - base_value;
 
         if (diff > 0)
