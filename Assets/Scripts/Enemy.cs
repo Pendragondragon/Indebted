@@ -15,7 +15,7 @@ public class Enemy : MonoBehaviour
     
     public Animator animator;
 
-    public static event Action<Enemy> OnEnemyKilled;
+    //public static event Action<Enemy> OnEnemyKilled;
     
     public float MaxHealth = 100f;
     public float Health;
@@ -126,6 +126,19 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
-        Destroy(gameObject);
+        if (rb != null)
+        {
+            rb.simulated = false;
+        }
+        // Disable the box collider so the player can't keep hitting a dead enemy
+        BoxCollider2D boxCol = GetComponent<BoxCollider2D>();
+        if (boxCol != null)
+        {
+            boxCol.enabled = false;
+        }
+        // Stop this script from running further updates
+        enabled = false;
+        // Destroy the entire enemy GameObject after 3.5 seconds
+        Destroy(gameObject, 0.5f);
     }
 }
