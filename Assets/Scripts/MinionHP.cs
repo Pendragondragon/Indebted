@@ -4,9 +4,9 @@ public class MinionHP : MonoBehaviour
 {
     public float Health, MaxHealth, Width, Height;
 
-    [SerializeField] private RectTransform healthBar;
+    [SerializeField] private RectTransform healthBarEnemy;
     [SerializeField] private Transform target; // The enemy transform it follows
-    [SerializeField] private Vector3 offset = new Vector3(0f, 3.0f, 0f); // Height above head
+    [SerializeField] private Vector3 offset = new Vector3(0f, 5.0f, 0f); // Height above head
 
     private Camera cam;
 
@@ -53,9 +53,9 @@ public class MinionHP : MonoBehaviour
         float percentage = Health / MaxHealth;
         float newWidth = percentage * Width;
 
-        if (healthBar != null)
+        if (healthBarEnemy != null)
         {
-            healthBar.sizeDelta = new Vector2(newWidth, Height);
+            healthBarEnemy.sizeDelta = new Vector2(newWidth, Height);
         }
     }
 }

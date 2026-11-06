@@ -21,12 +21,12 @@ public class Enemy : MonoBehaviour
     public float Health;
     
     [SerializeField]
-    private MinionHP healthBar;
+    private MinionHP healthBarEnemy;
 
     private void Awake()
     {
-        healthBar = GetComponentInChildren<MinionHP>();
-        if (healthBar == null)
+        healthBarEnemy = GetComponentInChildren<MinionHP>();
+        if (healthBarEnemy == null)
         {
             Debug.LogWarning("MinionHP component not found in children of " + gameObject.name);
         }
@@ -41,14 +41,14 @@ public class Enemy : MonoBehaviour
 
         Health = MaxHealth;
 
-        if (healthBar != null)
+        if (healthBarEnemy != null)
         {
-            healthBar.SetMaxHealth(MaxHealth);
-            healthBar.SetHealth(Health);
+            healthBarEnemy.SetMaxHealth(MaxHealth);
+            healthBarEnemy.SetHealth(Health);
         }
         else
         {
-            Debug.LogWarning("HealthBar reference is missing on Enemy!");
+            Debug.LogWarning("HealthBarEnemy reference is missing on Enemy!");
         }
     }
 
@@ -113,9 +113,9 @@ public class Enemy : MonoBehaviour
         Health += healthChange;
         Health = Mathf.Clamp(Health, 0, MaxHealth);
 
-        if (healthBar != null)
+        if (healthBarEnemy != null)
         {
-            healthBar.SetHealth(Health);
+            healthBarEnemy.SetHealth(Health);
         }
 
         if (Health <= 0)
