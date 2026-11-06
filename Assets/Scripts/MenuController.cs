@@ -6,7 +6,8 @@ public class MenuController : MonoBehaviour
 {
     public PlyActions actions;
     private GameObject progression_menu;
-
+    private GameObject skills_menu;
+    
     private void Awake()
     {
         actions = new PlyActions();
@@ -15,13 +16,15 @@ public class MenuController : MonoBehaviour
     void OnEnable()
     {
         actions.Player.Enable();
-        actions.Player.AttMenu.performed += OpenMenu;
+        actions.Player.AttMenu.performed += OpenProgressionMenu;
+        actions.Player.SkillMenu.performed += OpenSkillMenu;
     }
 
     private void OnDisable()
     {
         actions.Player.Disable();
-        actions.Player.AttMenu.performed -= OpenMenu;
+        actions.Player.AttMenu.performed -= OpenProgressionMenu;
+        actions.Player.SkillMenu.performed -= OpenSkillMenu;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,14 +32,25 @@ public class MenuController : MonoBehaviour
     {
       progression_menu = GameObject.Find("ProgressionMenu");  
       progression_menu.SetActive(false);
+      skills_menu = GameObject.Find("SkillsMenu");
+      skills_menu.SetActive(false);
     }
 
-    private void OpenMenu(InputAction.CallbackContext ctx)
+    private void OpenProgressionMenu(InputAction.CallbackContext ctx)
     {
         if (ctx.performed)
         {
             bool state = progression_menu.activeSelf;
             progression_menu.SetActive(!state);
+        }
+    }
+
+    private void OpenSkillMenu(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed)
+        {
+            bool state = skills_menu.activeSelf;
+            skills_menu.SetActive(!state);
         }
     }
     

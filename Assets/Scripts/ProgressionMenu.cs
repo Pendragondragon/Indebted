@@ -56,11 +56,6 @@ public class ProgressionMenu : MonoBehaviour
        {
            return;
        }
-
-       /*if (amount < 0 && current_preview <= 0)
-       {
-           return;
-       }*/
        
        int permanent_base = base_attributes.Get(type);
        if (amount < 0 && current_preview <= permanent_base)

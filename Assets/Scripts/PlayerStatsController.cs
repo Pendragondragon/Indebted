@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class PlayerStatsController : MonoBehaviour
 {
-    [Header("References to Player Components")]
     public ProgressionMenu  progression_menu;
     
     public PlayerHP health;

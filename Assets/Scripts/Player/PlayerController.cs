@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,6 +16,12 @@ public class PlayerController : MonoBehaviour
     public float ground_check_radius;
     private LayerMask ground_layer;
     private bool is_grounded;
+ 
+    private bool can_dash = true;
+    private bool is_dashing;
+    private float dashing_power = 10.0f;
+    private float dashing_time = 0.2f;
+    private float dashing_cooldown = 2.0f;
     
     public Animator animator;
     public Combat combat;
@@ -33,6 +40,7 @@ public class PlayerController : MonoBehaviour
         actions.Player.Move.performed += Movement;
         actions.Player.Jump.performed += Jumping;
         actions.Player.Attack.performed += Attacking;
+        actions.Player.Dash.performed += Dashing;
         
         actions.Player.Attack.canceled += Attacking;
         actions.Player.Move.canceled += Movement;
@@ -46,6 +54,7 @@ public class PlayerController : MonoBehaviour
         actions.Player.Move.performed -= Movement;
         actions.Player.Jump.performed -= Jumping;
         actions.Player.Attack.performed -= Attacking;
+        actions.Player.Dash.performed -= Dashing;
     }
     
     void Start()
@@ -59,6 +68,11 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (is_dashing)
+        {
+            return;
+        }
+        
         if (PauseController.IsGamePaused)
         {
             rb.linearVelocity = Vector2.zero;
@@ -97,7 +111,7 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat.can_attack)
+        if (ctx.performed && combat.can_attack && !PauseController.IsGamePaused)
         {
             animator.SetBool("IsAttacking", true);
             combat.Attack();
@@ -106,6 +120,44 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("IsAttacking", false);
         }
+    }
+
+    void Dashing(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed && can_dash && !PauseController.IsGamePaused)
+        {
+            if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash))
+            {
+                return; 
+            }
+            StartCoroutine(Dash());
+        }
+    }
+    
+    private IEnumerator Dash()
+    {
+        
+        can_dash = false;
+        is_dashing = true;
+
+        combat.ResetDashHit();
+        float original_gravity =  rb.gravityScale;
+        rb.gravityScale = 0;
+        rb.linearVelocity = new Vector2(transform.localScale.x * dashing_power, 0.0f);
+        
+        float elapsed =  0.0f;
+        while (elapsed < dashing_time)
+        {
+            combat.DashAttack(transform);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        
+        rb.gravityScale = original_gravity;
+        is_dashing = false;
+        yield return new WaitForSeconds(dashing_cooldown);
+        can_dash = true;
+
     }
     
     void OnDrawGizmosSelected()
@@ -117,15 +169,5 @@ public class PlayerController : MonoBehaviour
         }
         
     }
-
-    /*public void SetHealth(int healthChange)
-    {
-        Health += healthChange;
-        Health = Mathf.Clamp(Health, 0, MaxHealth);
-
-        if (healthBar != null)
-        {
-            healthBar.SetHealth(Health);
-        }
-    }*/
+    
 }

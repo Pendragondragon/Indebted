@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -16,10 +17,15 @@ public class Combat : MonoBehaviour
     public bool can_attack => Time.time >= next_attack_time;
 
     public GameObject damage_popup;
-    
+ 
+    private int dash_damage;
+    private HashSet<Collider2D> dash_enemies_hit;
+
     private void Start()
     {
         enemy_layer = LayerMask.GetMask("Enemy");
+        dash_damage = Mathf.RoundToInt(attack_damage * 1.5f);
+        dash_enemies_hit = new HashSet<Collider2D>();
     }
 
     public void Attack()
@@ -58,12 +64,39 @@ public class Combat : MonoBehaviour
         }
     }
 
+    public void DashAttack(Transform player)
+    {
+        Collider2D[] hit_enemies = Physics2D.OverlapCircleAll(player.position, 0.8f, enemy_layer);
+
+        foreach (Collider2D enemy_collider in hit_enemies)
+        {
+            Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
+            if (enemyScript != null)
+            {
+                enemyScript.TakeDamage(dash_damage);
+                Debug.unityLogger.Log("Damaged " + dash_damage);
+
+                if (damage_popup != null)
+                {
+                    var popup = Instantiate(damage_popup, transform.position, Quaternion.identity);
+                    popup.GetComponent<PopUp>().Setup(dash_damage);
+                }
+            }
+
+        }
+    }
+
     public void ApplyDamage(int dmg, float crit_ch)
     {
         this.attack_damage = dmg;
         this.crit_chance = crit_ch;
     }
 
+    public void ResetDashHit()
+    {
+        dash_enemies_hit.Clear();
+    }
+    
     private void OnDrawGizmosSelected()
     {
         if (attack_check_transform != null)
