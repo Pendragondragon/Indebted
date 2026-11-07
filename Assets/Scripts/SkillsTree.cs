@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ using UnityEngine.UI;
 public class SkillsTree : MonoBehaviour
 {
     public ProgressionMenu  progression_menu;
+    public TMP_Text points_text;
     
     private Attributes base_attributes => progression_menu.base_attributes;
     
@@ -20,14 +22,22 @@ public class SkillsTree : MonoBehaviour
             });
         }
     }
+    
 
     private void SkillRequirements()
     {
-        if (base_attributes.dexterity >= 14)
+        if (base_attributes.dexterity >= 14 && progression_menu.available_points > 0)
         {
             Debug.Log("Unlocked");
+            progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.Dash);
+            RefreshPoints();
         }
+    }
+
+    public void RefreshPoints()
+    {
+        points_text.text = progression_menu.available_points.ToString();
     }
     
 }

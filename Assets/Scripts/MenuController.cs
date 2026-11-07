@@ -7,6 +7,7 @@ public class MenuController : MonoBehaviour
     public PlyActions actions;
     private GameObject progression_menu;
     private GameObject skills_menu;
+    public SkillsTree skills_tree;
     
     private void Awake()
     {
@@ -51,6 +52,7 @@ public class MenuController : MonoBehaviour
         {
             bool state = skills_menu.activeSelf;
             skills_menu.SetActive(!state);
+            skills_tree.RefreshPoints();
         }
     }
     
