@@ -81,7 +81,7 @@ public class Enemy : MonoBehaviour
     {
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
-
+        
         if (ground_info.collider == false)
         {
             player_found = false;
@@ -152,10 +152,16 @@ public class Enemy : MonoBehaviour
     {
         bool turn = player.position.x > transform.position.x;
         rb.linearVelocity = new Vector2((turn ? 1 : -1) * speed, rb.linearVelocity.y);
-
+        
         if (turn != moving_right)
         {
             Flip();
+        }
+
+        if (Vector2.Distance(transform.position, player.position) > 2)
+        {
+            player_found = false;
+            taken_damage = false;
         }
     }
     
