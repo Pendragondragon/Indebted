@@ -111,7 +111,7 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat.can_attack && !PauseController.IsGamePaused)
+        if (ctx.performed && combat != null && combat.can_attack && !PauseController.IsGamePaused)
         {
             animator.SetBool("IsAttacking", true);
             combat.Attack();

@@ -96,7 +96,7 @@ public class Npc : MonoBehaviour, IInteractable
             EndDialogue();
         }
     }
-
+    
     void DisplayChoices(DialogueChoice choice)
     {
         for (int i = 0; i < choice.choices.Length; i++)

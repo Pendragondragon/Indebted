@@ -15,9 +15,13 @@ public class Enemy : MonoBehaviour
     
     public Animator animator;
 
+    private bool player_found;
+    private bool taken_damage;
+    [SerializeField] private Transform player;
+    
     //public static event Action<Enemy> OnEnemyKilled;
     
-    public float MaxHealth = 100f;
+    public int MaxHealth = 100;
     public float Health;
     
     [SerializeField]
@@ -51,30 +55,18 @@ public class Enemy : MonoBehaviour
             Debug.LogWarning("HealthBarEnemy reference is missing on Enemy!");
         }
     }
-
-    void Update()
-    {
-        // Test keys for enemy health
-        if (Input.GetKeyDown("k")){
-            SetHealth(-5f);
-        }
-
-        if (Input.GetKeyDown("l"))
-        {
-            SetHealth(5f);
-        }
-    }
-
+    
     private void FixedUpdate()
     {
-       rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
-       RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
-
-       if (ground_info.collider == false)
-       {
-           Flip();
-       }
-       Attacking();
+        if (player_found || taken_damage)
+        {
+            ChasePlayer();
+        }
+        else
+        {
+            Patrol();
+        } 
+        Attacking();
     }
     
     void Flip()
@@ -85,6 +77,19 @@ public class Enemy : MonoBehaviour
         transform.localScale = scale;
     }
 
+    private void Patrol()
+    {
+        rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
+        RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
+
+        if (ground_info.collider == false)
+        {
+            player_found = false;
+            taken_damage = false;
+            Flip();
+        } 
+    }
+    
     void Attacking()
     { 
         if (player_check_transform != null)
@@ -92,7 +97,8 @@ public class Enemy : MonoBehaviour
             RaycastHit2D player_info = Physics2D.Raycast(player_check_transform.position, Vector2.right, 1.0f);
             if (player_info.collider != null && player_info.collider.CompareTag("Player"))
             {
-                animator.SetBool("Attacking", true);   
+                player_found = true;
+                animator.SetBool("Attacking", true);
             }
             else
             {
@@ -100,13 +106,12 @@ public class Enemy : MonoBehaviour
             }
         }
     }
-
-    // --- ADDED THIS METHOD TO FIX THE PLAYER ERROR ---
+    
     public void TakeDamage(float damageAmount)
     {
+        taken_damage = true;
         SetHealth(-damageAmount);
     }
-    // ------------------------------------------------
 
     public void SetHealth(float healthChange)
     {
@@ -141,4 +146,17 @@ public class Enemy : MonoBehaviour
         // Destroy the entire enemy GameObject after 3.5 seconds
         Destroy(gameObject, 0.5f);
     }
+    
+    
+    private void ChasePlayer()
+    {
+        bool turn = player.position.x > transform.position.x;
+        rb.linearVelocity = new Vector2((turn ? 1 : -1) * speed, rb.linearVelocity.y);
+
+        if (turn != moving_right)
+        {
+            Flip();
+        }
+    }
+    
 }

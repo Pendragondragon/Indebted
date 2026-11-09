@@ -6,8 +6,8 @@ using UnityEngine.UI;
 
 public class SkillsTree : MonoBehaviour
 {
-    public ProgressionMenu  progression_menu;
-    public TMP_Text points_text;
+    [SerializeField] private ProgressionMenu  progression_menu;
+    [SerializeField] private TMP_Text points_text;
     
     private Attributes base_attributes => progression_menu.base_attributes;
     
@@ -32,6 +32,7 @@ public class SkillsTree : MonoBehaviour
             progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.Dash);
             RefreshPoints();
+            progression_menu.RefreshUI();
         }
     }
 

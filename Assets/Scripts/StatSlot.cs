@@ -5,9 +5,9 @@ using UnityEngine;
 public class StatSlot : MonoBehaviour
 {
     public string display_name;
-    public TMP_Text name_text;
-    public TMP_Text value_text;
-    public TMP_Text preview_text;
+    [SerializeField] private TMP_Text name_text;
+    [SerializeField] private TMP_Text value_text;
+    [SerializeField] private TMP_Text preview_text;
 
     private void Awake()
     {

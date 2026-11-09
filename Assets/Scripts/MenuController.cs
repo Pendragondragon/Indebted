@@ -7,7 +7,7 @@ public class MenuController : MonoBehaviour
     public PlyActions actions;
     private GameObject progression_menu;
     private GameObject skills_menu;
-    public SkillsTree skills_tree;
+    [SerializeField] private SkillsTree skills_tree;
     
     private void Awake()
     {
@@ -43,6 +43,7 @@ public class MenuController : MonoBehaviour
         {
             bool state = progression_menu.activeSelf;
             progression_menu.SetActive(!state);
+            
         }
     }
 
