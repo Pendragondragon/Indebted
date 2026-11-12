@@ -29,9 +29,6 @@ public class PlayerController : MonoBehaviour
     public Animator animator;
     public Combat combat;
     
-    [SerializeField]
-    private PlayerHP healthBar;
-    
     private void Awake()
     {
         actions = new PlyActions();
@@ -68,7 +65,6 @@ public class PlayerController : MonoBehaviour
         speed = 5.0f;
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
-        
     }
 
     void Update()

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,35 +7,66 @@ using UnityEngine.UI;
 
 public class PlayerHP : MonoBehaviour
 {
-    public float Width, Height;
-    public int Health, MaxHealth;
+    private int health, maxHealth;
     
-    [SerializeField]
-    private RectTransform healthBar;
-    
+    [SerializeField] Slider slider;
     [SerializeField] private TMP_Text health_text;
-    
-    public void SetMaxHealth(int maxHealth)
+
+    public event Action<int,int>  OnHealthChange;
+
+    private void OnEnable()
     {
-        MaxHealth =  maxHealth;
-        health_text.SetText(MaxHealth.ToString());
+        OnHealthChange += UpdateUI;
     }
 
-    public void SetHealth(int health)
+    private void OnDisable()
     {
-        Health = health;
+        OnHealthChange -= UpdateUI;
+    }
+    
+
+    public void SetMaxHealth(int amount)
+    {
+        maxHealth =  amount;
         
-        // Prevent division by zero if MaxHealth is 0
-        if (MaxHealth <= 0) return;
-
-        // Corrected calculation: Multiply percentage by Width instead of adding
-        float percentage = Health / MaxHealth;
-        float newWidth = percentage * Width;
-
-        if (healthBar != null)
+        if (health <= 0)
         {
-            healthBar.sizeDelta = new Vector2(newWidth, Height);
+            health = maxHealth;
+        }else if (health > maxHealth)
+        {
+            health = maxHealth;
         }
+        
+        OnHealthChange?.Invoke(health, maxHealth);
+    }
+
+    public void SetHealth(int amount)
+    {
+        health += amount;
+
+        if (health > maxHealth)
+        {
+            health = maxHealth;
+        }else if (health < 0)
+        {
+            health = 0;
+        }
+        
+        OnHealthChange?.Invoke(health, maxHealth);
+        
+    }
+
+    private void UpdateUI(int current, int max)
+    {
+        slider.maxValue = max;
+        slider.value = current;
+        
+        health_text.text = current + "/" + max;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        SetHealth(-damage);
     }
     
 }

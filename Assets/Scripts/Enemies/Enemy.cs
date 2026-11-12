@@ -18,18 +18,19 @@ public class Enemy : MonoBehaviour
     private bool player_found;
     private bool taken_damage;
     [SerializeField] private Transform player;
-    
+    [SerializeField] private int attack_damage;
+    [SerializeField] private PlayerHP player_health;
     //public static event Action<Enemy> OnEnemyKilled;
     
     public int MaxHealth = 100;
     public float Health;
     
     [SerializeField]
-    private MinionHP healthBarEnemy;
+    private EnemyHP healthBarEnemy;
 
     private void Awake()
     {
-        healthBarEnemy = GetComponentInChildren<MinionHP>();
+        healthBarEnemy = GetComponentInChildren<EnemyHP>();
         if (healthBarEnemy == null)
         {
             Debug.LogWarning("MinionHP component not found in children of " + gameObject.name);
@@ -40,6 +41,7 @@ public class Enemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         speed = 2.0f;
+        attack_damage = 5;
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
 
@@ -98,7 +100,7 @@ public class Enemy : MonoBehaviour
             if (player_info.collider != null && player_info.collider.CompareTag("Player"))
             {
                 player_found = true;
-                animator.SetBool("Attacking", true);
+                StartCoroutine(AttackPlayer());
             }
             else
             {
@@ -164,5 +166,15 @@ public class Enemy : MonoBehaviour
             taken_damage = false;
         }
     }
-    
+
+    public void DamageToPlayer()
+    {
+        player_health.TakeDamage(attack_damage);
+    }
+
+    private IEnumerator AttackPlayer()
+    {
+        animator.SetBool("Attacking", true);
+        yield return new WaitForSeconds(2.0f);
+    }
 }

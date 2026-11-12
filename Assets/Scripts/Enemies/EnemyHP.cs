@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MinionHP : MonoBehaviour
+public class EnemyHP : MonoBehaviour
 {
     public float Health, MaxHealth, Width, Height;
 
