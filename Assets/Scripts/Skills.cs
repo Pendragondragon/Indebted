@@ -6,6 +6,7 @@ public class Skills
    public enum Skill
    {
       Dash,
+      GriffinStrike,
    }
 
    public static Skills Instance { get; } = new Skills();

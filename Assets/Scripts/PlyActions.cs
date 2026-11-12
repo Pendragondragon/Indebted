@@ -161,6 +161,16 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""GriffinStrike"",
+                    ""type"": ""Button"",
+                    ""id"": ""00610467-eb37-4f29-baef-544e2877aa5a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -295,6 +305,17 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
                     ""action"": ""SkillMenu"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0112732a-3d87-4ea2-8364-567af0c34d1c"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GriffinStrike"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -310,6 +331,7 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
         m_Player_AttMenu = m_Player.FindAction("AttMenu", throwIfNotFound: true);
         m_Player_Dash = m_Player.FindAction("Dash", throwIfNotFound: true);
         m_Player_SkillMenu = m_Player.FindAction("SkillMenu", throwIfNotFound: true);
+        m_Player_GriffinStrike = m_Player.FindAction("GriffinStrike", throwIfNotFound: true);
     }
 
     ~@PlyActions()
@@ -397,6 +419,7 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_AttMenu;
     private readonly InputAction m_Player_Dash;
     private readonly InputAction m_Player_SkillMenu;
+    private readonly InputAction m_Player_GriffinStrike;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -436,6 +459,10 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/SkillMenu".
         /// </summary>
         public InputAction @SkillMenu => m_Wrapper.m_Player_SkillMenu;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/GriffinStrike".
+        /// </summary>
+        public InputAction @GriffinStrike => m_Wrapper.m_Player_GriffinStrike;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -483,6 +510,9 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
             @SkillMenu.started += instance.OnSkillMenu;
             @SkillMenu.performed += instance.OnSkillMenu;
             @SkillMenu.canceled += instance.OnSkillMenu;
+            @GriffinStrike.started += instance.OnGriffinStrike;
+            @GriffinStrike.performed += instance.OnGriffinStrike;
+            @GriffinStrike.canceled += instance.OnGriffinStrike;
         }
 
         /// <summary>
@@ -515,6 +545,9 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
             @SkillMenu.started -= instance.OnSkillMenu;
             @SkillMenu.performed -= instance.OnSkillMenu;
             @SkillMenu.canceled -= instance.OnSkillMenu;
+            @GriffinStrike.started -= instance.OnGriffinStrike;
+            @GriffinStrike.performed -= instance.OnGriffinStrike;
+            @GriffinStrike.canceled -= instance.OnGriffinStrike;
         }
 
         /// <summary>
@@ -604,5 +637,12 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSkillMenu(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "GriffinStrike" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnGriffinStrike(InputAction.CallbackContext context);
     }
 }

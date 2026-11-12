@@ -22,6 +22,9 @@ public class PlayerController : MonoBehaviour
     private float dashing_power = 10.0f;
     private float dashing_time = 0.2f;
     private float dashing_cooldown = 2.0f;
+
+    private bool can_griffin_strike = true;
+    private float griffin_strike_cooldown = 4.0f;
     
     public Animator animator;
     public Combat combat;
@@ -41,6 +44,7 @@ public class PlayerController : MonoBehaviour
         actions.Player.Jump.performed += Jumping;
         actions.Player.Attack.performed += Attacking;
         actions.Player.Dash.performed += Dashing;
+        actions.Player.GriffinStrike.performed += UsingGriffinStrike;
         
         actions.Player.Attack.canceled += Attacking;
         actions.Player.Move.canceled += Movement;
@@ -55,6 +59,7 @@ public class PlayerController : MonoBehaviour
         actions.Player.Jump.performed -= Jumping;
         actions.Player.Attack.performed -= Attacking;
         actions.Player.Dash.performed -= Dashing;
+        actions.Player.GriffinStrike.performed -= UsingGriffinStrike;
     }
     
     void Start()
@@ -114,7 +119,6 @@ public class PlayerController : MonoBehaviour
         if (ctx.performed && combat != null && combat.can_attack && !PauseController.IsGamePaused)
         {
             animator.SetBool("IsAttacking", true);
-            combat.Attack();
         }
         else
         {
@@ -131,6 +135,18 @@ public class PlayerController : MonoBehaviour
                 return; 
             }
             StartCoroutine(Dash());
+        }
+    }
+
+    void UsingGriffinStrike(InputAction.CallbackContext ctx)
+    {
+        if (ctx.performed && !PauseController.IsGamePaused && !is_dashing && can_griffin_strike)
+        {
+            if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike))
+            {
+                return;
+            }
+            StartCoroutine(GriffinStrike());
         }
     }
     
@@ -158,6 +174,17 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(dashing_cooldown);
         can_dash = true;
 
+    }
+
+    private IEnumerator GriffinStrike()
+    {
+        can_griffin_strike = false;
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        animator.SetBool("IsGriffinStriking", true);
+        yield return new WaitForSeconds(0.5f);
+        animator.SetBool("IsGriffinStriking", false);
+        yield return new WaitForSeconds(griffin_strike_cooldown - 0.5f);
+        can_griffin_strike = true;
     }
     
     void OnDrawGizmosSelected()

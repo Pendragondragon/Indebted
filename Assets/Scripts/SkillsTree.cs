@@ -11,26 +11,24 @@ public class SkillsTree : MonoBehaviour
     
     private Attributes base_attributes => progression_menu.base_attributes;
     
-    private void Awake()
+    public void DashSkill()
     {
-        Button dash_button = transform.Find("DashButton").GetComponent<Button>();
-        if (dash_button != null)
-        {
-            dash_button.onClick.AddListener(() =>
-            {
-               SkillRequirements();
-            });
-        }
-    }
-    
-
-    private void SkillRequirements()
-    {
-        if (base_attributes.dexterity >= 14 && progression_menu.available_points > 0)
+        if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash) && base_attributes.dexterity >= 14 && progression_menu.available_points > 0)
         {
             Debug.Log("Unlocked");
             progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.Dash);
+            RefreshPoints();
+            progression_menu.RefreshUI();
+        }
+    }
+
+    public void GriffinStrikeSkill()
+    {
+        if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike) &&base_attributes.strength >= 13 && progression_menu.available_points > 0)
+        {
+            progression_menu.available_points--;
+            Skills.Instance.UnlockSkill(Skills.Skill.GriffinStrike);
             RefreshPoints();
             progression_menu.RefreshUI();
         }

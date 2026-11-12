@@ -86,6 +86,35 @@ public class Combat : MonoBehaviour
         }
     }
 
+    public void GriffinStrikeAttack()
+    {
+        if (attack_check_transform != null)
+        {
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attack_check_transform.position, attack_range, enemy_layer);
+
+            foreach (Collider2D enemyCollider in hitEnemies)
+            {
+                Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
+                if (enemyScript != null)
+                {
+                    int real_damage = Mathf.RoundToInt(attack_damage * 4.25f);
+                    if (Random.value < crit_chance)
+                    {
+                        real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
+                    }
+                    
+                    enemyScript.TakeDamage(real_damage);
+
+                    if (damage_popup != null)
+                    {
+                        var popup = Instantiate(damage_popup, transform.position,Quaternion.identity);
+                        popup.GetComponent<PopUp>().Setup(real_damage);
+                    }
+                }
+            }
+        } 
+    }
+
     public void ApplyDamage(int dmg, float crit_ch)
     {
         this.attack_damage = dmg;

@@ -75,6 +75,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "GriffinStrike",
+                    "type": "Button",
+                    "id": "00610467-eb37-4f29-baef-544e2877aa5a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -207,6 +217,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "SkillMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0112732a-3d87-4ea2-8364-567af0c34d1c",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "GriffinStrike",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
