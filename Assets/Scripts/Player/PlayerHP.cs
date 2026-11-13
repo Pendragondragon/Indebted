@@ -12,6 +12,8 @@ public class PlayerHP : MonoBehaviour
     [SerializeField] Slider slider;
     [SerializeField] private TMP_Text health_text;
 
+    [SerializeField] private PlayerController player;
+    
     public event Action<int,int>  OnHealthChange;
 
     private void OnEnable()
@@ -47,9 +49,11 @@ public class PlayerHP : MonoBehaviour
         if (health > maxHealth)
         {
             health = maxHealth;
-        }else if (health < 0)
+            
+        }else if (health <= 0)
         {
             health = 0;
+            player.Death();
         }
         
         OnHealthChange?.Invoke(health, maxHealth);

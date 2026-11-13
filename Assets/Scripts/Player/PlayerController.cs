@@ -11,7 +11,8 @@ public class PlayerController : MonoBehaviour
     private float jump_force;
     private float move;
     private Rigidbody2D rb;
-
+    private BoxCollider2D box_col;
+    
     public Transform ground_check_transform;
     public float ground_check_radius;
     private LayerMask ground_layer;
@@ -62,6 +63,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        box_col = GetComponent<BoxCollider2D>();
         speed = 5.0f;
         jump_force = 12.0f;
         ground_layer = LayerMask.GetMask("Ground");
@@ -144,6 +146,14 @@ public class PlayerController : MonoBehaviour
             }
             StartCoroutine(GriffinStrike());
         }
+    }
+
+    public void Death()
+    {
+        animator.SetTrigger("Death");
+        enabled = false;
+        box_col.enabled = false;
+        rb.simulated = false;
     }
     
     private IEnumerator Dash()
