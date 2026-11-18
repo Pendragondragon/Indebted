@@ -64,8 +64,8 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         box_col = GetComponent<BoxCollider2D>();
-        speed = 5.0f;
-        jump_force = 12.0f;
+        speed = 8.0f;
+        jump_force = 8.0f;
         ground_layer = LayerMask.GetMask("Ground");
     }
 
@@ -109,6 +109,9 @@ public class PlayerController : MonoBehaviour
         if (ctx.performed && is_grounded)
         {
             rb.linearVelocityY = jump_force;
+        } else if (ctx.canceled && rb.linearVelocityY > 0)
+        {
+            rb.linearVelocityY *= 0.5f;
         }
     }
 

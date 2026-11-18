@@ -32,10 +32,19 @@ public class DialogueController : MonoBehaviour
         dialogue_panel.SetActive(show);
     }
 
-    public void SetNpcInfo(string npc_name, Sprite npc_sprite)
+    public void SetNpcInfo(string npc_name, Sprite npc_sprite, bool is_narrator)
     {
-        name_text.text = npc_name;
-        image.sprite = npc_sprite;
+        if (is_narrator)
+        {
+            name_text.text = "";
+            image.sprite = null;
+        }
+        else
+        {
+            name_text.text = npc_name;
+            image.sprite = npc_sprite;   
+        }
+        
     }
 
     public void SetDialogueText(string text)

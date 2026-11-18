@@ -44,7 +44,6 @@ public class Npc : MonoBehaviour, IInteractable
         is_dialogue_active = true;
         dialogue_index = 0;
         
-        dialogue_ui.SetNpcInfo(dialogue_data.npc_name,dialogue_data.npc_sprite);
         dialogue_ui.ShowDialogueUI(true);
         PauseController.SetPause(true);
 
@@ -56,20 +55,19 @@ public class Npc : MonoBehaviour, IInteractable
         if (is_typing)
         {
             StopAllCoroutines();
-            dialogue_ui.SetDialogueText(dialogue_data.dialogue_lines[dialogue_index]);
+            dialogue_ui.SetDialogueText(dialogue_data.dialogue_lines[dialogue_index].dialogue_text);
             is_typing = false;
         }
         
         dialogue_ui.ClearChoices();
-
-        if (dialogue_data.end_dialogue_lines.Length > dialogue_index &&
-            dialogue_data.end_dialogue_lines[dialogue_index])
+        
+        if (dialogue_data.end_dialogue_lines != null && dialogue_index < dialogue_data.end_dialogue_lines.Length && dialogue_data.end_dialogue_lines[dialogue_index])
         {
             EndDialogue();
             return;
         }
-
-        foreach (DialogueChoice choice in dialogue_data.choices)
+        
+        foreach (DialogueChoice choice in dialogue_data.dialogue_choices)
         {
             if (choice.dialogue_index == dialogue_index)
             {
@@ -78,30 +76,25 @@ public class Npc : MonoBehaviour, IInteractable
             }
         }
 
-        if (dialogue_data.next_line.Length > dialogue_index && dialogue_data.next_line[dialogue_index] != -1)
-        {
-            dialogue_index = dialogue_data.next_line[dialogue_index];
-        }
-        else
-        {
-            dialogue_index++;
-        }
+        dialogue_index++;
+        
         
         if (dialogue_index < dialogue_data.dialogue_lines.Length)
         {
-            DisplayCurrentLine();
+            DisplayCurrentLine();    
         }
         else
         {
             EndDialogue();
         }
+        
     }
     
     void DisplayChoices(DialogueChoice choice)
     {
         for (int i = 0; i < choice.choices.Length; i++)
         {
-            int next_index = choice.next_dialogue_indexes[i];
+            int next_index = choice.next_dialogue_index[i];
             dialogue_ui.CreateChoiceButton(choice.choices[i],() => ChooseOption(next_index));
         }
     }
@@ -116,7 +109,9 @@ public class Npc : MonoBehaviour, IInteractable
     void DisplayCurrentLine()
     {
         StopAllCoroutines();
-        StartCoroutine(TypeLine());
+        DialogueLine current_line = dialogue_data.dialogue_lines[dialogue_index];
+        dialogue_ui.SetNpcInfo(current_line.speaker_name,current_line.speaker_sprite, current_line.is_narrator);
+        StartCoroutine(TypeLine(current_line.dialogue_text));
     }
     
     public void EndDialogue()
@@ -128,12 +123,12 @@ public class Npc : MonoBehaviour, IInteractable
         PauseController.SetPause(false);
     }
     
-    IEnumerator TypeLine()
+    IEnumerator TypeLine(string text_line)
     {
         is_typing = true;
         dialogue_ui.SetDialogueText("");
 
-        foreach (char letter in dialogue_data.dialogue_lines[dialogue_index])
+        foreach (char letter in text_line)
         {
             dialogue_ui.SetDialogueText(dialogue_ui.dialogue_text.text += letter);
             yield return new WaitForSeconds(dialogue_data.typing_speed);

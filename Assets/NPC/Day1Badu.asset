@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359fedf0eb0f95a49bb41a41e4fcd791, type: 3}
+  m_Name: Day1Badu
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  dialogue_lines:
+  - speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*Later that day the player finds a child/gnome/whatever following
+      him with its gaze and little steps.*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  - speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: "*The small creature doesn\u2019t respond but its stomach growls.*"
+    is_narrator: 1
+    clip: {fileID: 0}
+  - speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: "*The creature nods in gratefulness and keeps following him until
+      he\u2019s home.*"
+    is_narrator: 1
+    clip: {fileID: 0}
+  - speaker_name: Player
+    speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
+    dialogue_text: So you have nowhere to go?
+    is_narrator: 0
+    clip: {fileID: 0}
+  - speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*The creature nods again. The man sighs and lets him enter.*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  - speaker_name: Badu
+    speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    dialogue_text: 'Badu '
+    is_narrator: 0
+    clip: {fileID: 0}
+  - speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*Silence*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  dialogue_choices:
+  - dialogue_index: 0
+    choices:
+    - What do you want?
+    - Why are you following me?
+    - How may I help you?
+    next_dialogue_index: 010000000100000001000000
+  - dialogue_index: 1
+    choices:
+    - Here eat it!
+    - "Follow me, I\u2019ll give you food!"
+    - Here some money go buy something with it!
+    next_dialogue_index: 020000000200000002000000
+  - dialogue_index: 4
+    choices:
+    - "So what\u2019s your name?"
+    - Remain silent.
+    next_dialogue_index: 0500000006000000
+  typing_speed: 0.05
+  end_dialogue_lines: 00000000000101
