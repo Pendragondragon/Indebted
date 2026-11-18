@@ -113,6 +113,10 @@ public class PlayerController : MonoBehaviour
         {
             rb.linearVelocityY *= 0.5f;
         }
+        else{
+            Debug.Log("Salto é mito");
+            Debug.Log(is_grounded);
+        }
     }
 
     void Attacking(InputAction.CallbackContext ctx)
