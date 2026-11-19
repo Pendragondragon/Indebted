@@ -42,17 +42,20 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: 1Sky
-    uniqueID: 999483383
+  - name: Sky
+    uniqueID: 2367908171
     locked: 0
-  - name: 2Cloud
-    uniqueID: 793023053
+  - name: DeadTrees
+    uniqueID: 3422690245
     locked: 0
-  - name: 3Rock
-    uniqueID: 2041758853
+  - name: Trees
+    uniqueID: 166774259
     locked: 0
-  - name: 4Tree
-    uniqueID: 1517925151
+  - name: Bushes
+    uniqueID: 3190095373
+    locked: 0
+  - name: Rocks
+    uniqueID: 1489877613
     locked: 0
   - name: Ground
     uniqueID: 3314442785

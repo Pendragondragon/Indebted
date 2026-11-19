@@ -14,7 +14,7 @@ public class ParallaxController : MonoBehaviour
 
     [Range(0.01f, 0.05f)]
     public float parallaxSpeed; 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         cam = Camera.main.transform;
@@ -52,17 +52,17 @@ public class ParallaxController : MonoBehaviour
 
     private void LateUpdate()
     {
-        distance = cam.position.x - camStartPos.x;
+        // Inverted distance so the background moves in the opposite direction of the camera/player
+        distance = -(cam.position.x - camStartPos.x);
         transform.position = new Vector3(cam.position.x, transform.position.y, 0);
 
         for (int i = 0; i < backgrounds.Length; i++)
         {
             float speed = backSpeed[i] * parallaxSpeed;
-            mat[i].SetTextureOffset("_MainTex", new Vector2(distance,0)*speed);
+            mat[i].SetTextureOffset("_MainTex", new Vector2(distance, 0) * speed);
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         
