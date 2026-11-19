@@ -48,6 +48,9 @@ TagManager:
   - name: DeadTrees
     uniqueID: 3422690245
     locked: 0
+  - name: ParallaxTree
+    uniqueID: 1162288321
+    locked: 0
   - name: Trees
     uniqueID: 166774259
     locked: 0
