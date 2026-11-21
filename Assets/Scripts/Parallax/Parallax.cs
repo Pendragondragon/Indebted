@@ -11,6 +11,10 @@ public class Parallax : MonoBehaviour
     Vector3 targPos;
     public float parallaxAmount;
 
+    [SerializeField] private bool use_bounds;
+    [SerializeField] public float minX;
+    [SerializeField] public float maxX;
+    
     private float ParallaxAmount => 1f - lagAmount;
 
     private void Awake()
@@ -25,8 +29,14 @@ public class Parallax : MonoBehaviour
         if(movement == Vector3.zero){
             return;
         }
+        
+        float new_posX = transform.position.x + movement.x * parallaxAmount;
+        if (use_bounds)
+        {
+            new_posX = Mathf.Clamp(new_posX, minX, maxX);
+        }
 
-        targPos = new Vector3(transform.position.x + movement.x * ParallaxAmount, transform.position.y, transform.position.z);
+        targPos = new Vector3(new_posX, transform.position.y, transform.position.z);
         transform.position = targPos;
     }
 

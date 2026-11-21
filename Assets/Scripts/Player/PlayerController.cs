@@ -13,6 +13,11 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private BoxCollider2D box_col;
     
+    [UnityEngine.Range(0.0f, 1.0f)]private float jump_multiplier = 0.5f;
+    private float fall_multiplier = 1.0f;
+    private float low_jump_multiplier = 1.0f;
+    private float default_gravity_scale;
+    
     public Transform ground_check_transform;
     public float ground_check_radius;
     private LayerMask ground_layer;
@@ -67,6 +72,7 @@ public class PlayerController : MonoBehaviour
         speed = 8.0f;
         jump_force = 8.0f;
         ground_layer = LayerMask.GetMask("Ground");
+        default_gravity_scale = rb.gravityScale;
     }
 
     void Update()
@@ -85,6 +91,8 @@ public class PlayerController : MonoBehaviour
         
         is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
         rb.linearVelocityX = move * speed;
+        
+        ApplyBetterGravity();
     }
 
     void Movement(InputAction.CallbackContext ctx)
@@ -109,13 +117,9 @@ public class PlayerController : MonoBehaviour
         if (ctx.performed && is_grounded)
         {
             rb.linearVelocityY = jump_force;
-        } else if (ctx.canceled && rb.linearVelocityY > 0)
+        } else if (ctx.canceled)
         {
-            rb.linearVelocityY *= 0.5f;
-        }
-        else{
-            Debug.Log("Salto é mito");
-            Debug.Log(is_grounded);
+            CutJump();
         }
     }
 
@@ -155,6 +159,29 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void CutJump()
+    {
+        if (rb.linearVelocityY > 0.0f)
+        {
+            rb.linearVelocityY *= jump_multiplier;
+        }
+    }
+
+    private void ApplyBetterGravity()
+    {
+        if (rb.gravityScale < 0.0f)
+        {
+            rb.gravityScale = default_gravity_scale * fall_multiplier;
+        }else if (rb.gravityScale > 0.0f && actions.Player.Jump.IsPressed())
+        {
+            rb.gravityScale = default_gravity_scale * low_jump_multiplier;
+        }
+        else
+        {
+            rb.gravityScale = default_gravity_scale;
+        }
+    }
+    
     public void Death()
     {
         animator.SetTrigger("Death");
