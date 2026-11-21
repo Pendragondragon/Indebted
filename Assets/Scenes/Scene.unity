@@ -2792,7 +2792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ground_check_transform: {fileID: 1129490988}
-  ground_check_radius: 0.4
+  ground_check_radius: 0.2
   animator: {fileID: 1169943979}
   combat: {fileID: 1169943981}
 --- !u!61 &1169943975
@@ -3952,7 +3952,7 @@ GameObject:
   - component: {fileID: 1477312594}
   - component: {fileID: 1477312596}
   - component: {fileID: 1477312597}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Rock1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4067,7 +4067,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.11101127, y: -0.08325958}
+  m_Offset: {x: 0.11101127, y: 0.73211277}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4077,7 +4077,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3588653, y: 1.9534807}
+  m_Size: {x: 1.3588653, y: 0.32273608}
   m_EdgeRadius: 0
 --- !u!251 &1477312597
 PlatformEffector2D:
@@ -5831,7 +5831,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1962317208}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Rocks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6369,7 +6369,7 @@ GameObject:
   - component: {fileID: 2097238826}
   - component: {fileID: 2097238828}
   - component: {fileID: 2097238829}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Rock2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6484,7 +6484,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.06388271, y: -0.17035079}
+  m_Offset: {x: -0.06388271, y: 1.2468243}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -6494,7 +6494,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.79838777, y: 3.1092982}
+  m_Size: {x: 0.79838777, y: 0.274948}
   m_EdgeRadius: 0
 --- !u!251 &2097238829
 PlatformEffector2D:

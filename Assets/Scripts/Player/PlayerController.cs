@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour
         box_col = GetComponent<BoxCollider2D>();
         speed = 8.0f;
         jump_force = 8.0f;
-        ground_layer = LayerMask.GetMask("Ground");
+        ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         default_gravity_scale = rb.gravityScale;
     }
 
@@ -88,8 +88,10 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("IsRunning", false);
             return;
         }
-        
+
         is_grounded = Physics2D.OverlapCircle(ground_check_transform.position, ground_check_radius, ground_layer);
+        animator.SetBool("IsJumping", !is_grounded);
+        animator.SetFloat("YVelocity", rb.linearVelocity.y);
         rb.linearVelocityX = move * speed;
         
         ApplyBetterGravity();
