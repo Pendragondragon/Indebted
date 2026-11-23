@@ -11,7 +11,7 @@ public class Combat : MonoBehaviour
     private float crit_chance;
     private float crit_multiplier = 1.5f;
     private float attack_range = 0.5f;
-    private float attack_cooldown = 1.5f;
+    private float attack_cooldown = 0.5f;
     private float next_attack_time;
     public LayerMask enemy_layer;
     public bool can_attack => Time.time >= next_attack_time;
