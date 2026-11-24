@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class PlayerHP : MonoBehaviour
 {
@@ -54,8 +55,9 @@ public class PlayerHP : MonoBehaviour
         {
             health = 0;
             player.Death();
+            StartCoroutine(LoadDefeatSceneDelay(1.5f));
         }
-        
+                
         OnHealthChange?.Invoke(health, maxHealth);
         
     }
@@ -71,6 +73,17 @@ public class PlayerHP : MonoBehaviour
     public void TakeDamage(int damage)
     {
         SetHealth(-damage);
+    }
+
+    private IEnumerator LoadDefeatSceneDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        LoadDefeatScene();
+    }
+
+    public void LoadDefeatScene()
+    {
+        SceneManager.LoadScene("Defeat");
     }
     
 }
