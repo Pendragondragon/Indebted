@@ -12,21 +12,22 @@ public class Enemy : MonoBehaviour
     public Transform ground_check_transform;
     private LayerMask ground_check_layer;
     public Transform player_check_transform;
+    [SerializeField] private float player_check_radius;
     
     public Animator animator;
 
     private bool player_found;
     private bool taken_damage;
+    private bool is_attacking;
     [SerializeField] private Transform player;
-    [SerializeField] private int attack_damage;
+    private int attack_damage;
     [SerializeField] private PlayerHP player_health;
     //public static event Action<Enemy> OnEnemyKilled;
     
-    public int MaxHealth = 100;
-    public float Health;
+    private int MaxHealth = 100;
+    private float Health = 60;
     
-    [SerializeField]
-    private EnemyHP healthBarEnemy;
+    [SerializeField] private EnemyHP healthBarEnemy;
 
     private void Awake()
     {
@@ -44,7 +45,8 @@ public class Enemy : MonoBehaviour
         attack_damage = 5;
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
-
+        is_attacking = false;
+        
         Health = MaxHealth;
 
         if (healthBarEnemy != null)
@@ -52,10 +54,7 @@ public class Enemy : MonoBehaviour
             healthBarEnemy.SetMaxHealth(MaxHealth);
             healthBarEnemy.SetHealth(Health);
         }
-        else
-        {
-            Debug.LogWarning("HealthBarEnemy reference is missing on Enemy!");
-        }
+       
     }
     
     private void FixedUpdate()
@@ -81,6 +80,7 @@ public class Enemy : MonoBehaviour
 
     private void Patrol()
     {
+        is_attacking = false;
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
         
@@ -96,13 +96,16 @@ public class Enemy : MonoBehaviour
     { 
         if (player_check_transform != null)
         {
-            RaycastHit2D player_info = Physics2D.Raycast(player_check_transform.position, Vector2.right, 1.0f);
-            if (player_info.collider != null && player_info.collider.CompareTag("Player"))
+            Collider2D player_info = Physics2D.OverlapCircle(player_check_transform.position, player_check_radius);
+            if (player_info != null && player_info.CompareTag("Player"))
             {
                 player_found = true;
-                StartCoroutine(AttackPlayer());
+                if (!is_attacking)
+                {
+                    StartCoroutine(AttackPlayer());   
+                }
             }
-            else
+            else if(!is_attacking)
             {
                 animator.SetBool("Attacking", false);
             }
@@ -174,7 +177,17 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator AttackPlayer()
     {
+        is_attacking = true;
         animator.SetBool("Attacking", true);
         yield return new WaitForSeconds(2.0f);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (player_check_transform != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(player_check_transform.position, player_check_radius);
+        }
     }
 }
