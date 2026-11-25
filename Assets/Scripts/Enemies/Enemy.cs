@@ -12,6 +12,7 @@ public class Enemy : MonoBehaviour
     public Transform ground_check_transform;
     private LayerMask ground_check_layer;
     public Transform player_check_transform;
+    private LayerMask player_check_layer;
     [SerializeField] private float player_check_radius;
     
     public Animator animator;
@@ -45,6 +46,7 @@ public class Enemy : MonoBehaviour
         attack_damage = 5;
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
+        player_check_layer = LayerMask.GetMask("Player");
         is_attacking = false;
         
         Health = MaxHealth;
@@ -59,6 +61,8 @@ public class Enemy : MonoBehaviour
     
     private void FixedUpdate()
     {
+        Attacking();
+        
         if (player_found || taken_damage)
         {
             ChasePlayer();
@@ -67,7 +71,6 @@ public class Enemy : MonoBehaviour
         {
             Patrol();
         } 
-        Attacking();
     }
     
     void Flip()
@@ -96,7 +99,7 @@ public class Enemy : MonoBehaviour
     { 
         if (player_check_transform != null)
         {
-            Collider2D player_info = Physics2D.OverlapCircle(player_check_transform.position, player_check_radius);
+            Collider2D player_info = Physics2D.OverlapCircle(player_check_transform.position, player_check_radius, player_check_layer);
             if (player_info != null && player_info.CompareTag("Player"))
             {
                 player_found = true;
