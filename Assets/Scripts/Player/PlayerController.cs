@@ -35,6 +35,8 @@ public class PlayerController : MonoBehaviour
     public Animator animator;
     public Combat combat;
     
+    [SerializeField] private MenuController  menu;
+    
     private void Awake()
     {
         actions = new PlyActions();
@@ -127,7 +129,7 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat != null && combat.can_attack && !PauseController.IsGamePaused)
+        if (ctx.performed && combat != null && combat.can_attack && !PauseController.IsGamePaused && !menu.is_menu_open)
         {
             animator.SetBool("IsAttacking", true);
         }

@@ -20,7 +20,7 @@ public class Combat : MonoBehaviour
  
     private int dash_damage;
     private HashSet<Collider2D> dash_enemies_hit;
-
+    
     private void Start()
     {
         enemy_layer = LayerMask.GetMask("Enemy");

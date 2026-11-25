@@ -8,6 +8,10 @@ public class MenuController : MonoBehaviour
     private GameObject progression_menu;
     private GameObject skills_menu;
     [SerializeField] private SkillsTree skills_tree;
+
+    private bool is_prog_open;
+    private bool is_skill_open;
+    public bool is_menu_open => is_prog_open || is_skill_open;
     
     private void Awake()
     {
@@ -43,7 +47,7 @@ public class MenuController : MonoBehaviour
         {
             bool state = progression_menu.activeSelf;
             progression_menu.SetActive(!state);
-            
+            is_prog_open = !state;
         }
     }
 
@@ -54,6 +58,7 @@ public class MenuController : MonoBehaviour
             bool state = skills_menu.activeSelf;
             skills_menu.SetActive(!state);
             skills_tree.RefreshPoints();
+            is_skill_open = !state;
         }
     }
     
