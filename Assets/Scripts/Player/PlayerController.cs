@@ -32,7 +32,8 @@ public class PlayerController : MonoBehaviour
 
     private bool can_griffin_strike = true;
     private float griffin_strike_cooldown = 4.0f;
-    [SerializeField] private Cooldown skill_cooldown;
+    [SerializeField] private Cooldown dash_cooldown_ui;
+    [SerializeField] private Cooldown strike_cooldown_ui;
     
     public Animator animator;
     public Combat combat;
@@ -198,7 +199,7 @@ public class PlayerController : MonoBehaviour
     
     private IEnumerator Dash()
     {
-        if (skill_cooldown != null && !skill_cooldown.cooldown_over)
+        if (dash_cooldown_ui != null && !dash_cooldown_ui.cooldown_over)
         {
             yield break;
         }
@@ -206,6 +207,8 @@ public class PlayerController : MonoBehaviour
         can_dash = false;
         is_dashing = true;
 
+        dash_cooldown_ui.StartCooldown(dashing_cooldown);
+        
         combat.ResetDashHit();
         float original_gravity =  rb.gravityScale;
         rb.gravityScale = 0;
@@ -228,12 +231,18 @@ public class PlayerController : MonoBehaviour
 
     private IEnumerator GriffinStrike()
     {
+        if (strike_cooldown_ui != null && !strike_cooldown_ui.cooldown_over)
+        {
+            yield break;
+        }
+        
         can_griffin_strike = false;
+        strike_cooldown_ui.StartCooldown(griffin_strike_cooldown);
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("IsGriffinStriking", true);
         yield return new WaitForSeconds(0.5f);
         animator.SetBool("IsGriffinStriking", false);
-        yield return new WaitForSeconds(griffin_strike_cooldown - 0.5f);
+        yield return new WaitForSeconds(griffin_strike_cooldown);
         can_griffin_strike = true;
     }
     
