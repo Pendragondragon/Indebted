@@ -14,6 +14,8 @@ public class PlayerHP : MonoBehaviour
     [SerializeField] private TMP_Text health_text;
 
     [SerializeField] private PlayerController player;
+
+    private bool isDead;
     
     public event Action<int,int>  OnHealthChange;
 
@@ -43,25 +45,6 @@ public class PlayerHP : MonoBehaviour
         OnHealthChange?.Invoke(health, maxHealth);
     }
 
-    public void SetHealth(int amount)
-    {
-        health += amount;
-
-        if (health > maxHealth)
-        {
-            health = maxHealth;
-            
-        }else if (health <= 0)
-        {
-            health = 0;
-            player.Death();
-            StartCoroutine(LoadDefeatSceneDelay(1.5f));
-        }
-                
-        OnHealthChange?.Invoke(health, maxHealth);
-        
-    }
-
     private void UpdateUI(int current, int max)
     {
         slider.maxValue = max;
@@ -75,15 +58,27 @@ public class PlayerHP : MonoBehaviour
         SetHealth(-damage);
     }
 
-    private IEnumerator LoadDefeatSceneDelay(float delay)
+    public void SetHealth(int amount)
     {
-        yield return new WaitForSeconds(delay);
-        LoadDefeatScene();
+        if (isDead) return;
+
+        health = Mathf.Clamp(health + amount, 0, maxHealth);
+        OnHealthChange?.Invoke(health, maxHealth);
+
+        if (health <= 0)
+        {
+            isDead = true;
+            player.Death();
+            player.TriggerRespawn(1.0f);
+        }
     }
 
-    public void LoadDefeatScene()
+    public void ResetHealthAfterRespawn()
     {
-        SceneManager.LoadScene("Defeat");
+        isDead = false;
+        health = maxHealth;
+        UpdateUI(health, maxHealth);
+        OnHealthChange?.Invoke(health, maxHealth);
     }
     
 }

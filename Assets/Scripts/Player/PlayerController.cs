@@ -42,6 +42,8 @@ public class PlayerController : MonoBehaviour
 
     Vector2 checkpointPos;
     private bool isRespawning;
+
+    [SerializeField] private PlayerHP playerHP;
     
     private void Awake()
     {
@@ -263,7 +265,7 @@ public class PlayerController : MonoBehaviour
 
     public void TriggerRespawn(float duration = 0.5f)
     {
-        if(!isRespawning)
+        if (!isRespawning)
         {
             StartCoroutine(Respawn(duration));
         }
@@ -272,7 +274,7 @@ public class PlayerController : MonoBehaviour
     private IEnumerator Respawn(float duration)
     {
         isRespawning = true;
-        if(rb != null)
+        if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
             rb.simulated = false;
@@ -293,15 +295,20 @@ public class PlayerController : MonoBehaviour
         if (box_col != null)
         {
             box_col.enabled = true;
-        }    
+        }
+
+        if (playerHP != null)
+        {
+            Debug.Log("Resetting health after respawn");
+            playerHP.ResetHealthAfterRespawn();
+        }
+        else
+        {
+            Debug.LogWarning("playerHP reference is missing on PlayerController!");
+        }
 
         enabled = true;
         isRespawning = false;
-    }
-
-    public void UpdateCheckpoint(Vector2 pos)
-    {
-        checkpointPos = pos;
     }
     
 }
