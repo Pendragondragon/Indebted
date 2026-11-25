@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
 
     private bool can_griffin_strike = true;
     private float griffin_strike_cooldown = 4.0f;
+    [SerializeField] private Cooldown skill_cooldown;
     
     public Animator animator;
     public Combat combat;
@@ -142,7 +143,7 @@ public class PlayerController : MonoBehaviour
 
     void Dashing(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && can_dash && !PauseController.IsGamePaused)
+        if (ctx.performed && can_dash && !PauseController.IsGamePaused && !menu.is_menu_open)
         {
             if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash))
             {
@@ -154,7 +155,7 @@ public class PlayerController : MonoBehaviour
 
     void UsingGriffinStrike(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && !PauseController.IsGamePaused && !is_dashing && can_griffin_strike)
+        if (ctx.performed && !PauseController.IsGamePaused && !is_dashing && can_griffin_strike && !menu.is_menu_open)
         {
             if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike))
             {
@@ -197,6 +198,10 @@ public class PlayerController : MonoBehaviour
     
     private IEnumerator Dash()
     {
+        if (skill_cooldown != null && !skill_cooldown.cooldown_over)
+        {
+            yield break;
+        }
         
         can_dash = false;
         is_dashing = true;
