@@ -1184,7 +1184,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
   skills_tree: {fileID: 863226023}
-  combat: {fileID: 1169943981}
 --- !u!1 &653551315
 GameObject:
   m_ObjectHideFlags: 0
@@ -2796,6 +2795,7 @@ MonoBehaviour:
   ground_check_radius: 0.93
   animator: {fileID: 1169943979}
   combat: {fileID: 1169943981}
+  menu: {fileID: 641753182}
 --- !u!61 &1169943975
 BoxCollider2D:
   m_ObjectHideFlags: 0
