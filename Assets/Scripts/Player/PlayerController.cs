@@ -39,6 +39,9 @@ public class PlayerController : MonoBehaviour
     public Combat combat;
     
     [SerializeField] private MenuController  menu;
+
+    Vector2 checkpointPos;
+    private bool isRespawning;
     
     private void Awake()
     {
@@ -78,6 +81,8 @@ public class PlayerController : MonoBehaviour
         jump_force = 8.0f;
         ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         default_gravity_scale = rb.gravityScale;
+
+        checkpointPos = transform.position;
     }
 
     void Update()
@@ -254,6 +259,49 @@ public class PlayerController : MonoBehaviour
             Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
         }
         
+    }
+
+    public void TriggerRespawn(float duration = 0.5f)
+    {
+        if(!isRespawning)
+        {
+            StartCoroutine(Respawn(duration));
+        }
+    }
+
+    private IEnumerator Respawn(float duration)
+    {
+        isRespawning = true;
+        if(rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
+        }
+        if (box_col != null)
+        {
+            box_col.enabled = false;
+        }
+
+        yield return new WaitForSeconds(duration);
+
+        transform.position = checkpointPos;
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = true;
+        }
+        if (box_col != null)
+        {
+            box_col.enabled = true;
+        }    
+
+        enabled = true;
+        isRespawning = false;
+    }
+
+    public void UpdateCheckpoint(Vector2 pos)
+    {
+        checkpointPos = pos;
     }
     
 }
