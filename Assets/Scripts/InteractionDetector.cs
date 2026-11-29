@@ -8,7 +8,8 @@ public class InteractionDetector : MonoBehaviour
     private IInteractable interactable_range;
     public GameObject interaction_icon;
     public PlyActions actions;
-
+    
+    
     private void Awake()
     {
         actions = new PlyActions();

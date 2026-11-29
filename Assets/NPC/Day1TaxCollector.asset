@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 359fedf0eb0f95a49bb41a41e4fcd791, type: 3}
   m_Name: Day1TaxCollector
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  typing_speed: 0.05
   dialogue_lines:
-  - speaker_name: Tax Collector
+  - dialogue_index: 0
+    speaker_name: Tax Collector
     speaker_sprite: {fileID: -4138826484207176711, guid: 9b99c67c78bd14c4fa846cc32b19c565, type: 3}
-    dialogue_text: "You are still owing me a lot of gold, ____ ! You are lucky, I\u2019m
+    dialogue_text: "You are still owing me a lot of gold ! You are lucky, I\u2019m
       in a good mood today, so I\u2019ll offer you the chance to fulfill a few contracts
       to reduce your debt. You start tomorrow at night in the forest, and you'll
       hunt down a few ghouls."
     is_narrator: 0
     clip: {fileID: 0}
   dialogue_choices: []
-  typing_speed: 0.05
+  end_dialogue_lines: 01

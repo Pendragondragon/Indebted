@@ -15,6 +15,7 @@ public class Npc : MonoBehaviour, IInteractable
     private void Start()
     {
         dialogue_ui = DialogueController.Instance;
+        
     }
 
     public void Interact()
@@ -57,6 +58,7 @@ public class Npc : MonoBehaviour, IInteractable
             StopAllCoroutines();
             dialogue_ui.SetDialogueText(dialogue_data.dialogue_lines[dialogue_index].dialogue_text);
             is_typing = false;
+            return;
         }
         
         dialogue_ui.ClearChoices();

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359fedf0eb0f95a49bb41a41e4fcd791, type: 3}
+  m_Name: Day3TaxCollector
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  typing_speed: 0
+  dialogue_lines:
+  - dialogue_index: 0
+    speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*In the morning there is a knock on the door. The player opens*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  - dialogue_index: 1
+    speaker_name: Tax Collector
+    speaker_sprite: {fileID: 8854350446823503971, guid: d96205f093fb8794496e14a32b65c0b3, type: 3}
+    dialogue_text: "Very well, only one more contract left and you\u2019re free.
+      There\u2019s this ogre and minions approaching the forest, crush them all. "
+    is_narrator: 0
+    clip: {fileID: 0}
+  - dialogue_index: 2
+    speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*After the tax collector is gone, Badu wakes up.*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  - dialogue_index: 3
+    speaker_name: Player
+    speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
+    dialogue_text: "Badu let\u2019s go to the tavern."
+    is_narrator: 1
+    clip: {fileID: 0}
+  dialogue_choices: []
+  end_dialogue_lines: 00000001

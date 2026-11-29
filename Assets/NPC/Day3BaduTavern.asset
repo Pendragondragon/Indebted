@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359fedf0eb0f95a49bb41a41e4fcd791, type: 3}
+  m_Name: Day3BaduTavern
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  typing_speed: 0
+  dialogue_lines:
+  - dialogue_index: 0
+    speaker_name: 
+    speaker_sprite: {fileID: 0}
+    dialogue_text: '*In the tavern*'
+    is_narrator: 1
+    clip: {fileID: 0}
+  - dialogue_index: 1
+    speaker_name: Badu
+    speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    dialogue_text: "I\u2019ll think about it"
+    is_narrator: 0
+    clip: {fileID: 0}
+  - dialogue_index: 2
+    speaker_name: Player
+    speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
+    dialogue_text: "Let\u2019s train, you need to be stronger to avenge your parents."
+    is_narrator: 0
+    clip: {fileID: 0}
+  dialogue_choices:
+  - dialogue_index: 0
+    choices:
+    - Starting tomorrow, you can go search for another home if you want
+    - Starting tomorrow you can be my son if you want
+    next_dialogue_index: 0100000001000000
+  end_dialogue_lines: 000001
