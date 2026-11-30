@@ -17,7 +17,7 @@ public class Combat : MonoBehaviour
     public bool can_attack => Time.time >= next_attack_time;
 
     public GameObject damage_popup;
- 
+    
     private int dash_damage;
     private HashSet<Collider2D> dash_enemies_hit;
     
@@ -52,8 +52,9 @@ public class Combat : MonoBehaviour
                         real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
                     }
                     
-                    enemyScript.TakeDamage(real_damage);
-
+                    enemyScript.TakeDamage(real_damage, transform.position);
+                    HitStop.Instance.Stop(0.08f);
+                    
                     if (damage_popup != null)
                     {
                         var popup = Instantiate(damage_popup, transform.position,Quaternion.identity);
@@ -73,8 +74,8 @@ public class Combat : MonoBehaviour
             Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
             if (enemyScript != null)
             {
-                enemyScript.TakeDamage(dash_damage);
-                Debug.unityLogger.Log("Damaged " + dash_damage);
+                enemyScript.TakeDamage(dash_damage, transform.position);
+                HitStop.Instance.Stop(0.1f);
 
                 if (damage_popup != null)
                 {
@@ -103,8 +104,9 @@ public class Combat : MonoBehaviour
                         real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
                     }
                     
-                    enemyScript.TakeDamage(real_damage);
-
+                    enemyScript.TakeDamage(real_damage, transform.position);
+                    HitStop.Instance.Stop(0.1f);
+                    
                     if (damage_popup != null)
                     {
                         var popup = Instantiate(damage_popup, transform.position,Quaternion.identity);

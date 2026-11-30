@@ -16,6 +16,8 @@ public class PlayerHP : MonoBehaviour
     [SerializeField] private PlayerController player;
 
     private bool isDead;
+    [SerializeField] private HitFlash hit_flash;
+    [SerializeField] private Knockback knockback;
     
     public event Action<int,int>  OnHealthChange;
 
@@ -29,7 +31,6 @@ public class PlayerHP : MonoBehaviour
         OnHealthChange -= UpdateUI;
     }
     
-
     public void SetMaxHealth(int amount)
     {
         maxHealth =  amount;
@@ -53,9 +54,12 @@ public class PlayerHP : MonoBehaviour
         health_text.text = current + "/" + max;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Vector2 attacker_position)
     {
+        HitStop.Instance.Stop(0.08f);
+        hit_flash.OnDamage();
         SetHealth(-damage);
+        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f, 0.5f);
     }
 
     public void SetHealth(int amount)

@@ -30,14 +30,14 @@ public class Enemy : MonoBehaviour
     private float Health = 60;
     
     [SerializeField] private EnemyHP healthBarEnemy;
-
+    private HitFlash hit_flash;
+    private Knockback knockback;
+    
     private void Awake()
     {
         healthBarEnemy = GetComponentInChildren<EnemyHP>();
-        if (healthBarEnemy == null)
-        {
-            Debug.LogWarning("MinionHP component not found in children of " + gameObject.name);
-        }
+        hit_flash = GetComponent<HitFlash>();
+        knockback = GetComponent<Knockback>();
     }
     
     void Start()
@@ -119,10 +119,13 @@ public class Enemy : MonoBehaviour
         }
     }
     
-    public void TakeDamage(float damageAmount)
+    public void TakeDamage(float damageAmount, Vector2 attacker_position)
     {
+        hit_flash.OnDamage();
+        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.5f);
         taken_damage = true;
         SetHealth(-damageAmount);
+        
     }
 
     public void SetHealth(float healthChange)
@@ -187,7 +190,7 @@ public class Enemy : MonoBehaviour
 
     public void DamageToPlayer()
     {
-        player_health.TakeDamage(attack_damage);
+        player_health.TakeDamage(attack_damage, transform.position);
     }
 
     private IEnumerator AttackPlayer()
