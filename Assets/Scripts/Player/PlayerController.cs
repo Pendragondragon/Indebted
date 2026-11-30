@@ -29,7 +29,8 @@ public class PlayerController : MonoBehaviour
     private float dashing_power = 10.0f;
     private float dashing_time = 0.2f;
     private float dashing_cooldown = 2.0f;
-
+    private TrailRenderer dash_trail;
+    
     private bool can_griffin_strike = true;
     private float griffin_strike_cooldown = 4.0f;
     [SerializeField] private Cooldown dash_cooldown_ui;
@@ -87,7 +88,8 @@ public class PlayerController : MonoBehaviour
         jump_force = 8.0f;
         ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         default_gravity_scale = rb.gravityScale;
-
+        dash_trail = GetComponent<TrailRenderer>();
+        
         checkpointPos = transform.position;
     }
 
@@ -223,7 +225,10 @@ public class PlayerController : MonoBehaviour
         
         can_dash = false;
         is_dashing = true;
-
+        
+        dash_trail.Clear();
+        dash_trail.emitting  = true;
+        
         dash_cooldown_ui.StartCooldown(dashing_cooldown);
         
         combat.ResetDashHit();
@@ -240,6 +245,7 @@ public class PlayerController : MonoBehaviour
         }
         
         rb.gravityScale = original_gravity;
+        dash_trail.emitting  = false;
         is_dashing = false;
         yield return new WaitForSeconds(dashing_cooldown);
         can_dash = true;
