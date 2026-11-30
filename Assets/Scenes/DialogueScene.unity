@@ -602,7 +602,6 @@ MonoBehaviour:
   tax_collector: {fileID: 2042343040}
   door_point: {fileID: 1693114883}
   speed: 3
-  interaction_detector: {fileID: 963316980}
 --- !u!4 &589702003
 Transform:
   m_ObjectHideFlags: 0
@@ -798,7 +797,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionDetector
   interaction_icon: {fileID: 1564397577}
-  player_interact: 1
 --- !u!58 &963316981
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -868,7 +866,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Npc
   dialogue_data: {fileID: 11400000, guid: fccb24a0d57e5d84198b380f912c6030, type: 2}
-  interaction_detector: {fileID: 963316980}
 --- !u!61 &1135533290
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1151,7 +1148,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!212 &1226551629
 SpriteRenderer:
   serializedVersion: 2
@@ -1220,7 +1217,7 @@ Transform:
   m_GameObject: {fileID: 1226551624}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.9373, y: -4.3, z: 0}
+  m_LocalPosition: {x: 0.9373, y: -4.57, z: 0}
   m_LocalScale: {x: 9.150544, y: 7.487721, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1962,7 +1959,7 @@ GameObject:
   - component: {fileID: 2042343039}
   - component: {fileID: 2042343041}
   - component: {fileID: 2042343040}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Npc
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2055,7 +2052,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.1
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -2083,7 +2080,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPC
   dialogue_data: {fileID: 11400000, guid: 680216909bb41304eb8aaec8c3d15ab2, type: 2}
-  interaction_detector: {fileID: 963316980}
 --- !u!61 &2042343041
 BoxCollider2D:
   m_ObjectHideFlags: 0

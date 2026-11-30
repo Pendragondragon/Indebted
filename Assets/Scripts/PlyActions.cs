@@ -287,7 +287,7 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""84b750ba-4f87-44fe-aefa-346d79536f13"",
-                    ""path"": ""<Keyboard>/shift"",
+                    ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -309,7 +309,7 @@ public partial class @PlyActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""0112732a-3d87-4ea2-8364-567af0c34d1c"",
-                    ""path"": ""<Keyboard>/1"",
+                    ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

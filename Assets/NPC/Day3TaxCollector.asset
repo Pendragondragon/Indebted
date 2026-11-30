@@ -24,7 +24,7 @@ MonoBehaviour:
     speaker_name: Tax Collector
     speaker_sprite: {fileID: 8854350446823503971, guid: d96205f093fb8794496e14a32b65c0b3, type: 3}
     dialogue_text: "Very well, only one more contract left and you\u2019re free.
-      There\u2019s this ogre and minions approaching the forest, crush them all. "
+      There\u2019s this goblins approaching the forest, crush them all. "
     is_narrator: 0
     clip: {fileID: 0}
   - dialogue_index: 2

@@ -22,8 +22,9 @@ public class Enemy : MonoBehaviour
     private bool is_attacking;
     [SerializeField] private Transform player;
     private int attack_damage;
+    private float attack_range;
+    private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
-    //public static event Action<Enemy> OnEnemyKilled;
     
     private int MaxHealth = 100;
     private float Health = 60;
@@ -44,6 +45,7 @@ public class Enemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         speed = 2.0f;
         attack_damage = 5;
+        attack_range = 1.8f;
         moving_right = true;
         ground_check_layer = LayerMask.GetMask("Ground");
         player_check_layer = LayerMask.GetMask("Player");
@@ -103,7 +105,9 @@ public class Enemy : MonoBehaviour
             if (player_info != null && player_info.CompareTag("Player"))
             {
                 player_found = true;
-                if (!is_attacking)
+                float distance = Mathf.Abs(player_check_transform.position.x - transform.position.x);
+                
+                if (distance <= attack_range && !is_attacking && can_attack)
                 {
                     StartCoroutine(AttackPlayer());   
                 }
@@ -158,14 +162,22 @@ public class Enemy : MonoBehaviour
     
     private void ChasePlayer()
     {
-        bool turn = player.position.x > transform.position.x;
-        rb.linearVelocity = new Vector2((turn ? 1 : -1) * speed, rb.linearVelocity.y);
+        float distance = player.position.x - transform.position.x;
+        bool turn = distance > 0;
         
-        if (turn != moving_right)
+        if(turn != moving_right)
         {
             Flip();
         }
 
+        if (Mathf.Abs(distance) <= attack_range || is_attacking)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+        }
+        
+        rb.linearVelocity = new Vector2((turn ? 1 : -1) * speed, rb.linearVelocity.y);
+        
         if (Vector2.Distance(transform.position, player.position) > 2)
         {
             player_found = false;
@@ -181,8 +193,13 @@ public class Enemy : MonoBehaviour
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;
+        can_attack = false;
         animator.SetBool("Attacking", true);
-        yield return new WaitForSeconds(2.0f);
+        yield return new WaitForSeconds(0.35f);
+        is_attacking = false;
+        animator.SetBool("Attacking", false);
+        yield return new WaitForSeconds(1.0f);
+        can_attack  = true;
     }
 
     private void OnDrawGizmosSelected()

@@ -8,6 +8,8 @@ public class SkillsTree : MonoBehaviour
 {
     [SerializeField] private ProgressionMenu  progression_menu;
     [SerializeField] private TMP_Text points_text;
+    [SerializeField] private Image dash_icon;
+    [SerializeField] private Image griffin_icon;
     
     private Attributes base_attributes => progression_menu.base_attributes;
     
@@ -18,6 +20,7 @@ public class SkillsTree : MonoBehaviour
             Debug.Log("Unlocked");
             progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.Dash);
+            dash_icon.gameObject.SetActive(true);
             RefreshPoints();
             progression_menu.RefreshUI();
         }
@@ -29,6 +32,7 @@ public class SkillsTree : MonoBehaviour
         {
             progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.GriffinStrike);
+            griffin_icon.gameObject.SetActive(true);
             RefreshPoints();
             progression_menu.RefreshUI();
         }

@@ -20,7 +20,7 @@ MonoBehaviour:
     dialogue_text: "You are still owing me a lot of gold ! You are lucky, I\u2019m
       in a good mood today, so I\u2019ll offer you the chance to fulfill a few contracts
       to reduce your debt. You start tomorrow at night in the forest, and you'll
-      hunt down a few ghouls."
+      hunt down a few goblins."
     is_narrator: 0
     clip: {fileID: 0}
   dialogue_choices: []

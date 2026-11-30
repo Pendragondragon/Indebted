@@ -1063,7 +1063,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &590598374
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1911,7 +1911,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &815295411
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2268,6 +2268,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillsTree
   progression_menu: {fileID: 1766567969}
   points_text: {fileID: 2033794823}
+  dash_icon: {fileID: 590598375}
+  griffin_icon: {fileID: 815295412}
 --- !u!1 &878297275
 GameObject:
   m_ObjectHideFlags: 0
