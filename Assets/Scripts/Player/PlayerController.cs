@@ -35,8 +35,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Cooldown dash_cooldown_ui;
     [SerializeField] private Cooldown strike_cooldown_ui;
     
-    public Animator animator;
-    public Combat combat;
+    private Animator animator;
+    private Combat combat;
+    private Knockback knockback;
     
     [SerializeField] private MenuController  menu;
 
@@ -48,6 +49,9 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         actions = new PlyActions();
+        animator = GetComponent<Animator>();
+        combat = GetComponent<Combat>();
+        knockback = GetComponent<Knockback>();
     }
 
     void OnEnable()
@@ -92,6 +96,12 @@ public class PlayerController : MonoBehaviour
         if (is_dashing)
         {
             return;
+        }
+
+        if (knockback.IsStunned())
+        {
+            animator.SetBool("IsRunning", false);
+            return; 
         }
         
         if (PauseController.IsGamePaused)

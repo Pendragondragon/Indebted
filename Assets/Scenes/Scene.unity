@@ -2958,6 +2958,50 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1095868772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1095868774}
+  - component: {fileID: 1095868773}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1095868773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095868772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11ea5b049866f443b1159fdd2a486a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitStop
+--- !u!4 &1095868774
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095868772}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -43.9947, y: -21.82113, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1110553300
 GameObject:
   m_ObjectHideFlags: 0
@@ -3259,6 +3303,8 @@ GameObject:
   - component: {fileID: 1169943979}
   - component: {fileID: 1169943980}
   - component: {fileID: 1169943981}
+  - component: {fileID: 1169943982}
+  - component: {fileID: 1169943983}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -3282,8 +3328,6 @@ MonoBehaviour:
   ground_check_radius: 0.93
   dash_cooldown_ui: {fileID: 590598377}
   strike_cooldown_ui: {fileID: 815295414}
-  animator: {fileID: 1169943979}
-  combat: {fileID: 1169943981}
   menu: {fileID: 641753182}
   playerHP: {fileID: 1680885291}
 --- !u!61 &1169943975
@@ -3489,6 +3533,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   damage_popup: {fileID: 4381715108725494541, guid: 921cd1b12e5e28b488dcda509af30eac, type: 3}
+--- !u!114 &1169943982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169943973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01697d26e3ab3f48b08db38b0482dd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+  damage_mat: {fileID: 2100000, guid: edeeee0e48d8c8c4fa8bc1734d91e1e1, type: 2}
+--- !u!114 &1169943983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169943973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbda7fc05c90b949acd409be9d260ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knockback
 --- !u!1 &1238548986
 GameObject:
   m_ObjectHideFlags: 0
@@ -5459,6 +5528,8 @@ MonoBehaviour:
   slider: {fileID: 1680885290}
   health_text: {fileID: 619117095}
   player: {fileID: 1169943974}
+  hit_flash: {fileID: 1169943982}
+  knockback: {fileID: 1169943983}
 --- !u!1 &1726881204
 GameObject:
   m_ObjectHideFlags: 0
@@ -7268,7 +7339,7 @@ PrefabInstance:
       objectReference: {fileID: 1680885291}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 3
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 3605788913188898802, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_Name
@@ -7544,3 +7615,4 @@ SceneRoots:
   - {fileID: 238974231}
   - {fileID: 1238548988}
   - {fileID: 878297278}
+  - {fileID: 1095868774}
