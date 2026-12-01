@@ -231,7 +231,6 @@ public class PlayerController : MonoBehaviour
         
         dash_cooldown_ui.StartCooldown(dashing_cooldown);
         
-        combat.ResetDashHit();
         float original_gravity =  rb.gravityScale;
         rb.gravityScale = 0;
         rb.linearVelocity = new Vector2(transform.localScale.x * dashing_power, 0.0f);

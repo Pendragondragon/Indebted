@@ -19,13 +19,11 @@ public class Combat : MonoBehaviour
     public GameObject damage_popup;
     
     private int dash_damage;
-    private HashSet<Collider2D> dash_enemies_hit;
     
     private void Start()
     {
         enemy_layer = LayerMask.GetMask("Enemy");
         dash_damage = Mathf.RoundToInt(attack_damage * 1.5f);
-        dash_enemies_hit = new HashSet<Collider2D>();
     }
 
     public void Attack()
@@ -121,11 +119,6 @@ public class Combat : MonoBehaviour
     {
         this.attack_damage = dmg;
         this.crit_chance = crit_ch;
-    }
-
-    public void ResetDashHit()
-    {
-        dash_enemies_hit.Clear();
     }
     
     private void OnDrawGizmosSelected()

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine.UI;
 
 public class Enemy : MonoBehaviour
@@ -156,10 +157,11 @@ public class Enemy : MonoBehaviour
         {
             boxCol.enabled = false;
         }
-        // Stop this script from running further updates
+        
         enabled = false;
-        // Destroy the entire enemy GameObject after 3.5 seconds
         Destroy(gameObject, 0.5f);
+        //NarrativeManager.Instance.CombatCompleted();   
+        
     }
     
     

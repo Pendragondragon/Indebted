@@ -38,11 +38,13 @@ public class DialogueController : MonoBehaviour
         {
             name_text.text = "";
             image.sprite = null;
+            image.enabled = false;
         }
         else
         {
             name_text.text = npc_name;
-            image.sprite = npc_sprite;   
+            image.sprite = npc_sprite;
+            image.enabled = true;
         }
         
     }
