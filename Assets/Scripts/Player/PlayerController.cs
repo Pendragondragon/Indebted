@@ -53,6 +53,9 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
         combat = GetComponent<Combat>();
         knockback = GetComponent<Knockback>();
+        rb = GetComponent<Rigidbody2D>();
+        box_col = GetComponent<BoxCollider2D>();
+        dash_trail = GetComponent<TrailRenderer>();
     }
 
     void OnEnable()
@@ -82,13 +85,10 @@ public class PlayerController : MonoBehaviour
     
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        box_col = GetComponent<BoxCollider2D>();
+        ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         speed = 8.0f;
         jump_force = 8.0f;
-        ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         default_gravity_scale = rb.gravityScale;
-        dash_trail = GetComponent<TrailRenderer>();
         
         checkpointPos = transform.position;
     }

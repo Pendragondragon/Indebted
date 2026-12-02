@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: 5453863c328db834284859fbedfb2872
+guid: 7939a9673aab6db45b0c8c76701773ed
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2122837972990275081
-    second: emote22_0
+      213: 684797517546301504
+    second: Death_enemy_0
+  - first:
+      213: -1150611323566513588
+    second: Death_enemy_1
+  - first:
+      213: -9127685114994621568
+    second: Death_enemy_2
+  - first:
+      213: 9091531116476677596
+    second: Death_enemy_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -73,9 +82,9 @@ TextureImporter:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
-    resizeAlgorithm: 1
+    resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,23 +122,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: emote22_0
+      name: Death_enemy_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 14
-        height: 13
+        x: 40
+        y: 63
+        width: 37
+        height: 45
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7f154306c1a2a82e0800000000000000
-      internalID: -2122837972990275081
+      spriteID: 048aa68c6b3e08900800000000000000
+      internalID: 684797517546301504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_enemy_1
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 63
+        width: 45
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42a640f8153800f0800000000000000
+      internalID: -1150611323566513588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_enemy_2
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 0
+        width: 51
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083002b9fb2f35180800000000000000
+      internalID: -9127685114994621568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_enemy_3
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 0
+        width: 61
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cddb006a16b9b2e70800000000000000
+      internalID: 9091531116476677596
       vertices: []
       indices: 
       edges: []
@@ -138,7 +213,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c7dd5525a1fd43144b33a5a67718ee2a
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      emote22_0: -2122837972990275081
+      Death_enemy_0: 684797517546301504
+      Death_enemy_1: -1150611323566513588
+      Death_enemy_2: -9127685114994621568
+      Death_enemy_3: 9091531116476677596
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

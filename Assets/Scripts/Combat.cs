@@ -39,18 +39,27 @@ public class Combat : MonoBehaviour
         {
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attack_check_transform.position, attack_range, enemy_layer);
 
-            foreach (Collider2D enemyCollider in hitEnemies)
+            foreach (Collider2D enemy_collider in hitEnemies)
             {
-                Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
-                if (enemyScript != null)
+                Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
+                MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+                if (enemyScript != null || boss != null)
                 {
                     int real_damage = attack_damage;
                     if (Random.value < crit_chance)
                     {
                         real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
                     }
+
+                    if (boss != null)
+                    {
+                        boss.TakeDamage(real_damage, transform.position);
+                    }
+                    else
+                    {
+                        enemyScript.TakeDamage(real_damage, transform.position);    
+                    }
                     
-                    enemyScript.TakeDamage(real_damage, transform.position);
                     HitStop.Instance.Stop(0.08f);
                     
                     if (damage_popup != null)
@@ -59,6 +68,7 @@ public class Combat : MonoBehaviour
                         popup.GetComponent<PopUp>().Setup(real_damage);
                     }
                 }
+                
             }
         }
     }
@@ -70,9 +80,17 @@ public class Combat : MonoBehaviour
         foreach (Collider2D enemy_collider in hit_enemies)
         {
             Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
-            if (enemyScript != null)
+            MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+            if (enemyScript != null || boss != null)
             {
-                enemyScript.TakeDamage(dash_damage, transform.position);
+                if (boss != null)
+                {
+                    boss.TakeDamage(dash_damage, transform.position);
+                }
+                else
+                {
+                    enemyScript.TakeDamage(dash_damage, transform.position);   
+                }
                 HitStop.Instance.Stop(0.1f);
 
                 if (damage_popup != null)
@@ -81,7 +99,7 @@ public class Combat : MonoBehaviour
                     popup.GetComponent<PopUp>().Setup(dash_damage);
                 }
             }
-
+            
         }
     }
 
@@ -91,18 +109,26 @@ public class Combat : MonoBehaviour
         {
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attack_check_transform.position, attack_range, enemy_layer);
 
-            foreach (Collider2D enemyCollider in hitEnemies)
+            foreach (Collider2D enemy_collider in hitEnemies)
             {
-                Enemy enemyScript = enemyCollider.GetComponent<Enemy>();
-                if (enemyScript != null)
+                Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
+                MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+                if (enemyScript != null || boss != null)
                 {
                     int real_damage = Mathf.RoundToInt(attack_damage * 4.25f);
                     if (Random.value < crit_chance)
                     {
                         real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
                     }
-                    
-                    enemyScript.TakeDamage(real_damage, transform.position);
+
+                    if (boss != null)
+                    {
+                        boss.TakeDamage(real_damage, transform.position);
+                    }
+                    else
+                    {
+                        enemyScript.TakeDamage(real_damage, transform.position);   
+                    }
                     HitStop.Instance.Stop(0.1f);
                     
                     if (damage_popup != null)
@@ -111,6 +137,7 @@ public class Combat : MonoBehaviour
                         popup.GetComponent<PopUp>().Setup(real_damage);
                     }
                 }
+                
             }
         } 
     }
