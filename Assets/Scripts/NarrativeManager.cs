@@ -79,11 +79,6 @@ public class NarrativeManager : MonoBehaviour
         Time.timeScale = 1f;
         dialogue_runner.Dialogue(dialogue);
     }
-
-    private void LoadScene(string scene_name)
-    {
-        SceneManager.LoadScene(scene_name);
-    }
     
     public void RegisterDialogue(Npc npc)
     {
@@ -105,7 +100,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night1_badu);
                 break;
             case Story.Night1Combat:
-                LoadScene(night1_scene);
+                SceneManager.LoadScene(night1_scene);
                 break;
             case Story.Night1Ending:
                 StartDialogue(night1_ending);
@@ -123,7 +118,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night2);
                 break;
             case Story.Night2Combat:
-                LoadScene(night2_scene);
+                SceneManager.LoadScene(night2_scene);
                 break;
             case Story.Night2Ending:
                 StartDialogue(night2_ending);
@@ -138,7 +133,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night3);
                 break;
             case Story.Night3Combat:
-                LoadScene(night3_scene);
+                SceneManager.LoadScene(night3_scene);
                 break;
             case Story.Night3Final:
                 StartDialogue(night3_final);
@@ -209,7 +204,7 @@ public class NarrativeManager : MonoBehaviour
                 break;
         }
         
-        LoadScene(dialogue_scene);
+        SceneManager.LoadScene(dialogue_scene);
     }
     
 }

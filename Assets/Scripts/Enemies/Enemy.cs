@@ -27,8 +27,8 @@ public class Enemy : MonoBehaviour
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
     
-    private int MaxHealth = 100;
-    private float Health = 60;
+    [SerializeField] private int MaxHealth = 100;
+    [SerializeField] private float Health = 60;
     
     [SerializeField] private EnemyHP healthBarEnemy;
     private HitFlash hit_flash;
@@ -160,7 +160,7 @@ public class Enemy : MonoBehaviour
         
         enabled = false;
         Destroy(gameObject, 0.5f);
-        //NarrativeManager.Instance.CombatCompleted();   
+        NarrativeManager.Instance.CombatCompleted();   
         
     }
     
