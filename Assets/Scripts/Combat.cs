@@ -12,9 +12,7 @@ public class Combat : MonoBehaviour
     private float crit_multiplier = 1.5f;
     private float attack_range = 0.5f;
     private float attack_cooldown = 0.5f;
-    private float next_attack_time;
     public LayerMask enemy_layer;
-    public bool can_attack => Time.time >= next_attack_time;
 
     public GameObject damage_popup;
     
@@ -28,12 +26,6 @@ public class Combat : MonoBehaviour
 
     public void Attack()
     {
-        if (!can_attack)
-        {
-            return;
-        }
-        
-        next_attack_time = Time.time + attack_cooldown;
         
         if (attack_check_transform != null)
         {
@@ -91,7 +83,7 @@ public class Combat : MonoBehaviour
                 {
                     enemyScript.TakeDamage(dash_damage, transform.position);   
                 }
-                HitStop.Instance.Stop(0.1f);
+                HitStop.Instance.Stop(0.08f);
 
                 if (damage_popup != null)
                 {

@@ -69,19 +69,23 @@ MonoBehaviour:
     - "Badu, lower your weapon it\u2019s me."
     - Badu, what are you doing?
     next_dialogue_index: 0100000001000000
+    ending_choice: 
   - dialogue_index: 1
     choices:
     - I didn't know, it was a contract.
     - Is that what you really want?
     next_dialogue_index: 0200000005000000
+    ending_choice: 
   - dialogue_index: 2
     choices:
     - "It's true I can\u2019t fight you, you're my son now."
     - "It means we\u2019ll fight?"
     next_dialogue_index: 0300000004000000
+    ending_choice: 0100000000000000
   - dialogue_index: 5
     choices:
     - "It's true I can\u2019t fight you, you're my son now."
     - "It means we\u2019ll fight?"
     next_dialogue_index: 0600000007000000
+    ending_choice: 0100000000000000
   end_dialogue_lines: 0000000101000101

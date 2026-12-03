@@ -13,6 +13,7 @@ public class Npc : MonoBehaviour
     private bool is_typing;
     private bool is_dialogue_active;
     private bool is_choosing;
+    private bool pacifist_ending;
     private Coroutine typing_coroutine;
     
     private PlyActions actions;
@@ -52,6 +53,7 @@ public class Npc : MonoBehaviour
         is_typing = false;
         is_choosing = false;
         is_dialogue_active = true;
+        pacifist_ending = false;
         
         dialogue_ui.ClearChoices();
         dialogue_ui.ShowDialogueUI(true);
@@ -101,13 +103,26 @@ public class Npc : MonoBehaviour
         for (int i = 0; i < choice.choices.Length; i++)
         {
             int next_index = choice.next_dialogue_index[i];
-            dialogue_ui.CreateChoiceButton(choice.choices[i],() => ChooseOption(next_index));
+            DialogueEndingChoice ending_choice = DialogueEndingChoice.Combat;
+
+            if (choice.ending_choice != null && i < choice.ending_choice.Length)
+            {
+                ending_choice = choice.ending_choice[i];
+            }
+            
+            dialogue_ui.CreateChoiceButton(choice.choices[i], () => ChooseOption(next_index, ending_choice));
         }
     }
 
-    void ChooseOption(int next_index)
+    void ChooseOption(int next_index, DialogueEndingChoice  choice)
     {
         is_choosing  = false;
+
+        if (choice == DialogueEndingChoice.Pacifist)
+        {
+            pacifist_ending = true;
+        }
+        
         dialogue_index = next_index;
         dialogue_ui.ClearChoices();
         DisplayCurrentLine();
@@ -140,8 +155,16 @@ public class Npc : MonoBehaviour
         dialogue_ui.ClearChoices();
         dialogue_ui.SetDialogueText("");
         dialogue_ui.ShowDialogueUI(false);
-        
-        NarrativeManager.Instance.DialogueFinished();
+
+        if (pacifist_ending)
+        {
+            pacifist_ending = false;
+            NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Pacifist);
+        }
+        else
+        {
+            NarrativeManager.Instance.DialogueFinished();   
+        }
         
     }
 

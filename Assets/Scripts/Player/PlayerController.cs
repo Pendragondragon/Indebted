@@ -14,9 +14,9 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private BoxCollider2D box_col;
     
-    [UnityEngine.Range(0.0f, 1.0f)]private float jump_multiplier = 0.5f;
-    private float fall_multiplier = 1.0f;
-    private float low_jump_multiplier = 1.0f;
+    [UnityEngine.Range(0.0f, 1.0f)]private float jump_multiplier;
+    private float fall_multiplier;
+    private float low_jump_multiplier;
     private float default_gravity_scale;
     
     public Transform ground_check_transform;
@@ -24,15 +24,15 @@ public class PlayerController : MonoBehaviour
     private LayerMask ground_layer;
     private bool is_grounded;
  
-    private bool can_dash = true;
+    private bool can_dash;
     private bool is_dashing;
-    private float dashing_power = 10.0f;
-    private float dashing_time = 0.2f;
-    private float dashing_cooldown = 2.0f;
+    private float dashing_power;
+    private float dashing_time;
+    private float dashing_cooldown;
     private TrailRenderer dash_trail;
     
-    private bool can_griffin_strike = true;
-    private float griffin_strike_cooldown = 4.0f;
+    private bool can_griffin_strike;
+    private float griffin_strike_cooldown;
     [SerializeField] private Cooldown dash_cooldown_ui;
     [SerializeField] private Cooldown strike_cooldown_ui;
     
@@ -88,8 +88,18 @@ public class PlayerController : MonoBehaviour
         ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
         speed = 8.0f;
         jump_force = 8.0f;
-        default_gravity_scale = rb.gravityScale;
+        jump_multiplier = 0.5f;
+        fall_multiplier = 1.0f;
+        low_jump_multiplier = 1.0f;
         
+        dashing_power = 10.0f;
+        dashing_time = 0.2f;
+        dashing_cooldown = 2.0f;
+        can_dash = true;
+        can_griffin_strike = true;
+        griffin_strike_cooldown = 4.0f;
+        
+        default_gravity_scale = rb.gravityScale;
         checkpointPos = transform.position;
     }
 
@@ -151,13 +161,9 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat != null && combat.can_attack && !PauseController.IsGamePaused && !menu.is_menu_open)
+        if (ctx.performed && combat != null && !PauseController.IsGamePaused && !menu.is_menu_open)
         {
             animator.SetBool("IsAttacking", true);
-        }
-        else
-        {
-            animator.SetBool("IsAttacking", false);
         }
     }
 
@@ -214,6 +220,20 @@ public class PlayerController : MonoBehaviour
         enabled = false;
         box_col.enabled = false;
         rb.simulated = false;
+    }
+
+    public void OnDeathAnimationFinished()
+    {
+        if (NarrativeManager.Instance.IsFinalCombat())
+        {
+            NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
+        }
+        
+    }
+
+    public void OnAttackAnimationFinished()
+    {
+        animator.SetBool("IsAttacking", false);
     }
     
     private IEnumerator Dash()

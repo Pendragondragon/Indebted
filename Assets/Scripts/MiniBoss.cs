@@ -17,8 +17,8 @@ public class MiniBoss : MonoBehaviour
     private bool is_dead;
     private bool is_attacking;
     [SerializeField] private Transform player;
-    private int attack_damage;
-    private float attack_range;
+    [SerializeField] private int attack_damage;
+    [SerializeField] private float attack_range;
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
     
@@ -27,6 +27,16 @@ public class MiniBoss : MonoBehaviour
     [SerializeField] private GameObject health_panel ;
     [SerializeField] private TMP_Text health_text;
     [SerializeField] private Slider health_slider;
+    
+    private bool can_dash;
+    private bool is_dashing;
+    private float dashing_power;
+    private float dashing_time;
+    private float dashing_cooldown;
+    private float dash_min_distance;
+    private float dash_max_distance;
+    private LayerMask ply_layer;
+    [SerializeField] private bool uses_dash;
     
     private HitFlash hit_flash;
     private Knockback knockback;
@@ -43,20 +53,33 @@ public class MiniBoss : MonoBehaviour
     void Start()
     {
         speed = 2.0f;
-        attack_damage = 5;
-        attack_range = 3.0f;
         moving_right = true;
         is_attacking = false;
         
         Health = MaxHealth;
         health_panel.SetActive(false);
-       
+        
+        can_dash = true;
+        dashing_power = 10.0f;
+        dashing_time = 0.2f;
+        dashing_cooldown = 5.0f;
+        dash_min_distance = 1.0f;
+        dash_max_distance = 5.0f;
+        ply_layer = LayerMask.GetMask("Player");
+        
     }
     
     private void FixedUpdate()
     {
-        if (!fight_started || is_dead || knockback.IsStunned())
+        if (!fight_started || is_dead || knockback.IsStunned() || is_dashing)
         {
+            return;
+        }
+        
+        float distance = Mathf.Abs(player.position.x - transform.position.x);
+        if (uses_dash && can_dash && !is_attacking && distance >= dash_min_distance && distance <= dash_max_distance)
+        {
+            StartCoroutine(Dash());
             return;
         }
         
@@ -192,6 +215,46 @@ public class MiniBoss : MonoBehaviour
         animator.SetBool("Attacking", false);
         yield return new WaitForSeconds(1.0f);
         can_attack  = true;
+    }
+
+    private IEnumerator Dash()
+    {
+        can_dash = false;
+        is_dashing = true;
+        
+        float original_gravity =  rb.gravityScale;
+        rb.gravityScale = 0;
+        rb.linearVelocity = new Vector2(transform.localScale.x * dashing_power, 0.0f);
+        
+        float elapsed =  0.0f;
+        int hits_applied = 0;
+        while (elapsed < dashing_time)
+        {
+            Collider2D[] hit_ply = Physics2D.OverlapCircleAll(transform.position, 0.8f, ply_layer);
+            foreach (Collider2D hit in hit_ply)
+            {
+                if (hit != null && hits_applied < 5)
+                {
+                    player_health.TakeDamage(attack_damage, transform.position);
+                    hits_applied++;
+                }
+
+                if (hits_applied == 1)
+                {
+                    HitStop.Instance.Stop(0.08f);
+                }
+                
+            }
+            
+            elapsed += Time.deltaTime;
+            yield return null;    
+        }
+        
+        rb.gravityScale = original_gravity;
+        is_dashing = false;
+        yield return new WaitForSeconds(dashing_cooldown);
+        can_dash = true;
+        
     }
     
 }

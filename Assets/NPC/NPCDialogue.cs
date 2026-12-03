@@ -21,10 +21,17 @@ public struct DialogueLine
     public AudioClip clip;
 }
 
+public enum DialogueEndingChoice
+{
+    Combat,
+    Pacifist
+}
+
 [System.Serializable]
 public class DialogueChoice
 {
     public int dialogue_index;
     public String[] choices;
     public int[] next_dialogue_index;
+    public DialogueEndingChoice[] ending_choice;
 }
