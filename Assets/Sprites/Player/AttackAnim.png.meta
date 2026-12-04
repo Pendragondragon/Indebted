@@ -8,6 +8,24 @@ TextureImporter:
   - first:
       213: 3891457086891549629
     second: AttackAnim_1
+  - first:
+      213: -2780686311224249042
+    second: AttackAnim_2
+  - first:
+      213: -5685984072628331206
+    second: AttackAnim_3
+  - first:
+      213: -1812623022686730503
+    second: AttackAnim_4
+  - first:
+      213: -8242182934170482387
+    second: AttackAnim_5
+  - first:
+      213: -4675774382251401641
+    second: AttackAnim_6
+  - first:
+      213: 5798435691818786023
+    second: AttackAnim_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -120,11 +138,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 315
-        height: 622
+        y: 0
+        width: 412
+        height: 751
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -141,12 +159,12 @@ TextureImporter:
       name: AttackAnim_1
       rect:
         serializedVersion: 2
-        x: 346
+        x: 632
         y: 0
-        width: 315
-        height: 622
+        width: 409
+        height: 751
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -159,11 +177,143 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: AttackAnim_2
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 0
+        width: 408
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25ffab58840969d0800000000000000
+      internalID: -2780686311224249042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AttackAnim_3
+      rect:
+        serializedVersion: 2
+        x: 2115
+        y: 0
+        width: 392
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d95709c935711b0800000000000000
+      internalID: -5685984072628331206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AttackAnim_4
+      rect:
+        serializedVersion: 2
+        x: 2859
+        y: 0
+        width: 400
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6001de6f448d6e0800000000000000
+      internalID: -1812623022686730503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AttackAnim_5
+      rect:
+        serializedVersion: 2
+        x: 3507
+        y: 0
+        width: 719
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d294bf25a42ed9d80800000000000000
+      internalID: -8242182934170482387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AttackAnim_6
+      rect:
+        serializedVersion: 2
+        x: 4342
+        y: 0
+        width: 645
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e980009ff4c1fb0800000000000000
+      internalID: -4675774382251401641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AttackAnim_7
+      rect:
+        serializedVersion: 2
+        x: 5096
+        y: 0
+        width: 459
+        height: 751
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec1ecf4a8e287050800000000000000
+      internalID: 5798435691818786023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f939b38a34dcb25438c7a76e4385153d
     internalID: 0
     vertices: []
     indices: 
@@ -175,6 +325,12 @@ TextureImporter:
     nameFileIdTable:
       AttackAnim_0: -3899216832185169033
       AttackAnim_1: 3891457086891549629
+      AttackAnim_2: -2780686311224249042
+      AttackAnim_3: -5685984072628331206
+      AttackAnim_4: -1812623022686730503
+      AttackAnim_5: -8242182934170482387
+      AttackAnim_6: -4675774382251401641
+      AttackAnim_7: 5798435691818786023
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

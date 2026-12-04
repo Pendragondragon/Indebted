@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 454305239400582553}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.203, y: -0.317, z: 0}
+  m_LocalPosition: {x: 0.74, y: -1.426, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -198,7 +198,7 @@ RectTransform:
   m_GameObject: {fileID: 3605788913188898802}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 8.281899, y: 6.7728243, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3681234426749303702}
@@ -260,9 +260,9 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4138826484207176711, guid: 9b99c67c78bd14c4fa846cc32b19c565, type: 3}
+  m_Sprite: {fileID: 1056819093101323932, guid: f6381647d56881141a54e3d9d7c65fcc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -315,6 +315,7 @@ MonoBehaviour:
   animator: {fileID: 283659485778689735}
   player: {fileID: 0}
   player_health: {fileID: 0}
+  MaxHealth: 100
   healthBarEnemy: {fileID: 2203749327459609050}
 --- !u!95 &283659485778689735
 Animator:
@@ -372,8 +373,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.03858461, y: 0}
-  m_Size: {x: 0.21283075, y: 0.48999998}
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 2.7199998, y: 3.5703511}
   m_Direction: 0
 --- !u!114 &-8172852011799099108
 MonoBehaviour:
@@ -425,7 +426,7 @@ Transform:
   m_GameObject: {fileID: 8344458335414508928}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.044, y: 0.035, z: 0}
+  m_LocalPosition: {x: -1.05, y: 0.196, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

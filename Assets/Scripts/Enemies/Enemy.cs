@@ -198,7 +198,7 @@ public class Enemy : MonoBehaviour
         is_attacking = true;
         can_attack = false;
         animator.SetBool("Attacking", true);
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.50f);
         is_attacking = false;
         animator.SetBool("Attacking", false);
         yield return new WaitForSeconds(1.0f);
