@@ -10,7 +10,6 @@ public class TransitionController : MonoBehaviour
     
     private Animator animator;
     
-    
     private void Awake()
     {
         Instance = this;
@@ -33,7 +32,7 @@ public class TransitionController : MonoBehaviour
     private IEnumerator CircleWipe(string scene_name)
     {
         animator.SetTrigger("WipeIn");
-        yield return new WaitForSecondsRealtime(1f);
+        yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(scene_name);
         animator.SetTrigger("WipeOut");
     }
