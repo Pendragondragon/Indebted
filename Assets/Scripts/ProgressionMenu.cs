@@ -20,36 +20,13 @@ public class ProgressionMenu : MonoBehaviour
 
     private void Awake()
     {
-        if (base_attributes == null)
-        {
-            base_attributes = new Attributes();
-        }
-        if (preview_attributes == null)
-        {
-            preview_attributes = base_attributes.Clone();
-        }
+        EnsureAttributesInitialized();
+        starting_points = available_points;
     }
 
     public void Start()
     {
-        if (GameManager.Instance != null && GameManager.Instance.HasPersistentPoints)
-        {
-            base_attributes = GameManager.Instance.PersistentAttributes.Clone();
-            preview_attributes = base_attributes.Clone();
-            available_points = GameManager.Instance.PersistentAvailablePoints;
-        }
-        else
-        {
-            if (base_attributes == null)
-            {
-                base_attributes = new Attributes();
-            }
-            if (preview_attributes == null)
-            {
-                preview_attributes = base_attributes.Clone();
-            }
-        }
-
+        EnsureAttributesInitialized();
         starting_points = available_points;
 
         if (slots != null)
@@ -64,6 +41,25 @@ public class ProgressionMenu : MonoBehaviour
         }
 
         RefreshUI();
+    }
+
+    private void OnEnable()
+    {
+        EnsureAttributesInitialized();
+        RefreshUI();
+    }
+
+    private void EnsureAttributesInitialized()
+    {
+        if (base_attributes == null)
+        {
+            base_attributes = new Attributes();
+        }
+
+        if (preview_attributes == null)
+        {
+            preview_attributes = base_attributes.Clone();
+        }
     }
 
     public void RefreshUI()
@@ -89,43 +85,61 @@ public class ProgressionMenu : MonoBehaviour
 
     public int GetAttributeValue(AttributeType type, bool is_preview)
     {
-        if (is_preview && preview_attributes != null)
+        EnsureAttributesInitialized();
+
+        if (is_preview)
         {
             return preview_attributes.Get(type);
         }
 
-        return base_attributes != null ? base_attributes.Get(type) : 0;
+        return base_attributes.Get(type);
     }
 
     public void ModifyAttributeValue(AttributeType type, int amount)
     {
+        if (amount == 0)
+        {
+            return;
+        }
+
+        EnsureAttributesInitialized();
+
         int current_preview = preview_attributes.Get(type);
-
-        if (amount > 0 && available_points <= 0)
-        {
-            return;
-        }
-
         int permanent_base = base_attributes.Get(type);
-        if (amount < 0 && current_preview <= permanent_base)
+
+        if (amount > 0)
         {
-            return;
+            if (available_points <= 0)
+            {
+                return;
+            }
+
+            int applied = Mathf.Min(amount, available_points);
+            preview_attributes.Set(type, current_preview + applied);
+            available_points -= applied;
+        }
+        else
+        {
+            int removable = current_preview - permanent_base;
+            if (removable <= 0)
+            {
+                return;
+            }
+
+            int removed = Mathf.Min(-amount, removable);
+            preview_attributes.Set(type, current_preview - removed);
+            available_points += removed;
         }
 
-        preview_attributes.Set(type, current_preview + amount);
-        available_points -= amount;
         RefreshUI();
     }
 
     public void ConfirmChanges()
     {
+        EnsureAttributesInitialized();
+
         base_attributes = preview_attributes.Clone();
         starting_points = available_points;
-
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.CommitFromMenu(base_attributes, available_points);
-        }
 
         RefreshUI();
         on_stats_changed?.Invoke();
@@ -133,6 +147,8 @@ public class ProgressionMenu : MonoBehaviour
 
     public void CancelChanges()
     {
+        EnsureAttributesInitialized();
+
         preview_attributes = base_attributes.Clone();
         available_points = starting_points;
         RefreshUI();
@@ -140,10 +156,12 @@ public class ProgressionMenu : MonoBehaviour
 
     public void RefreshStatsMenu()
     {
-        if (stats_slots == null || stats_slots.Length < 3 || base_attributes == null || preview_attributes == null)
+        if (stats_slots == null || stats_slots.Length < 3)
         {
             return;
         }
+
+        EnsureAttributesInitialized();
 
         if (stats_slots[0] != null)
         {
@@ -161,10 +179,7 @@ public class ProgressionMenu : MonoBehaviour
 
     public void SyncPreviewFromBase()
     {
-        if (base_attributes == null)
-        {
-            base_attributes = new Attributes();
-        }
+        EnsureAttributesInitialized();
 
         preview_attributes = base_attributes.Clone();
         starting_points = available_points;
@@ -172,23 +187,13 @@ public class ProgressionMenu : MonoBehaviour
         on_stats_changed?.Invoke();
     }
 
-    public void SetPointsFromPersistent(int points)
+    public void SetAvailablePoints(int points)
     {
-        available_points = points;
-        starting_points = points;
+        EnsureAttributesInitialized();
+
+        available_points = Mathf.Max(0, points);
+        starting_points = available_points;
         preview_attributes = base_attributes.Clone();
         RefreshUI();
     }
-
-    private void OnEnable()
-    {
-        if (preview_attributes == null && base_attributes != null)
-        {
-            preview_attributes = base_attributes.Clone();
-        }
-
-        RefreshUI();
-    }
-
-    
 }

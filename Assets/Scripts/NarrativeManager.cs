@@ -37,8 +37,6 @@ public class NarrativeManager : MonoBehaviour
     public static NarrativeManager Instance;
     private Story current_story;
     private Endings current_ending;
-    
-    [SerializeField] private int points_per_night_scene = 5;
 
     [SerializeField] private NPCDialogue day1_tax_collector;
     [SerializeField] private NPCDialogue day1_badu;
@@ -88,16 +86,6 @@ public class NarrativeManager : MonoBehaviour
         ending_scene = "EndingScene";
     }
 
-    private void LoadSceneWithPoints(string sceneName, int bonusPoints)
-    {
-        if (GameManager.Instance != null && bonusPoints > 0)
-        {
-            GameManager.Instance.AwardScenePoints(bonusPoints);
-        }
-
-        TransitionController.Instance.LoadWithCircleWipe(sceneName);
-    }
-
     private void StartDialogue(NPCDialogue dialogue)
     {
         Time.timeScale = 1f;
@@ -124,7 +112,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night1_badu);
                 break;
             case Story.Night1Combat:
-                LoadSceneWithPoints(night1_scene, points_per_night_scene);
+                TransitionController.Instance.LoadWithCircleWipe(night1_scene);
                 break;
             case Story.Night1Ending:
                 StartDialogue(night1_ending);
@@ -142,8 +130,8 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night2);
                 break;
             case Story.Night2Combat:
-                LoadSceneWithPoints(night2_scene, points_per_night_scene);
-                break;
+                TransitionController.Instance.LoadWithCircleWipe(night2_scene);
+                break;    
             case Story.Night2Ending:
                 StartDialogue(night2_ending);
                 break;
@@ -153,11 +141,11 @@ public class NarrativeManager : MonoBehaviour
             case Story.Day3BaduTavern:
                 StartDialogue(day3_badu);
                 break;
+            case Story.Night3Combat:
+                TransitionController.Instance.LoadWithCircleWipe(night3_scene);
+                break;
             case Story.Night3:
                 StartDialogue(night3);
-                break;
-            case Story.Night3Combat:
-                LoadSceneWithPoints(night3_scene, points_per_night_scene);
                 break;
             case Story.Night3Final:
                 StartDialogue(night3_final);
