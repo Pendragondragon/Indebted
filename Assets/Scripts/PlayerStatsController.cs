@@ -1,44 +1,52 @@
-using System;
 using UnityEngine;
 
 public class PlayerStatsController : MonoBehaviour
 {
-    public ProgressionMenu  progression_menu;
-    
     public PlayerHP health;
     public Combat combat;
-    
-    private Attributes base_attributes => progression_menu.base_attributes;
-    
-    void Start()
+
+    private Attributes base_attributes => PlayerProgressionState.Instance.BaseAttributes;
+
+    private void Start()
     {
         ApplyAllStats();
     }
 
     private void OnEnable()
     {
-        progression_menu.on_stats_changed += ApplyAllStats;
+        PlayerProgressionState.Instance.Changed += ApplyAllStats;
+        ApplyAllStats();
     }
 
     private void OnDisable()
     {
-        progression_menu.on_stats_changed -= ApplyAllStats;
+        PlayerProgressionState.Instance.Changed -= ApplyAllStats;
     }
-    
+
     private void ApplyAllStats()
     {
+        if (base_attributes == null)
+        {
+            return;
+        }
+
         ApplyHealthStats();
         ApplyDamageStats();
     }
 
     private void ApplyHealthStats()
     {
-        health.SetMaxHealth(Stats.max_health(base_attributes));
+        if (health != null)
+        {
+            health.SetMaxHealth(Stats.max_health(base_attributes));
+        }
     }
 
     private void ApplyDamageStats()
     {
-        combat.ApplyDamage(Stats.attack_damage(base_attributes), Stats.crit_chance(base_attributes));
+        if (combat != null)
+        {
+            combat.ApplyDamage(Stats.attack_damage(base_attributes), Stats.crit_chance(base_attributes));
+        }
     }
-    
 }

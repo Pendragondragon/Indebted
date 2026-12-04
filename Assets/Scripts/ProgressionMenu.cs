@@ -1,9 +1,12 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ProgressionMenu : MonoBehaviour
 {
+    private const int NightSceneBonusPoints = 5;
+
     public event Action on_stats_changed;
 
     [Header("UI References")]
@@ -15,19 +18,32 @@ public class ProgressionMenu : MonoBehaviour
     public int available_points;
     private int starting_points;
 
+    [Tooltip("Scene names that grant 5 attribute points. Leave as-is or match your exact Night 2 / Night 3 scene names.")]
+    public string[] five_point_scenes = new string[]
+    {
+        "Night2",
+        "Night3",
+        "Night 2",
+        "Night 3",
+        "SecondNight",
+        "ThirdNight"
+    };
+
+    private string last_granted_scene = string.Empty;
+
     public Attributes base_attributes = new Attributes();
     public Attributes preview_attributes = new Attributes();
 
     private void Awake()
     {
-        EnsureAttributesInitialized();
-        starting_points = available_points;
+        ApplyNightScenePointsIfNeeded();
+        SyncFromSharedState();
     }
 
     public void Start()
     {
-        EnsureAttributesInitialized();
-        starting_points = available_points;
+        ApplyNightScenePointsIfNeeded();
+        SyncFromSharedState();
 
         if (slots != null)
         {
@@ -45,21 +61,72 @@ public class ProgressionMenu : MonoBehaviour
 
     private void OnEnable()
     {
-        EnsureAttributesInitialized();
+        PlayerProgressionState.Instance.Changed += HandleExternalStateChanged;
+        ApplyNightScenePointsIfNeeded();
+        SyncFromSharedState();
         RefreshUI();
     }
 
-    private void EnsureAttributesInitialized()
+    private void OnDisable()
     {
-        if (base_attributes == null)
+        PlayerProgressionState.Instance.Changed -= HandleExternalStateChanged;
+    }
+
+    private void HandleExternalStateChanged()
+    {
+        SyncFromSharedState();
+        RefreshUI();
+    }
+
+    private void ApplyNightScenePointsIfNeeded()
+    {
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (string.IsNullOrEmpty(sceneName) || sceneName == last_granted_scene)
         {
-            base_attributes = new Attributes();
+            return;
         }
 
-        if (preview_attributes == null)
+        if (!IsSecondOrThirdNightScene(sceneName))
         {
-            preview_attributes = base_attributes.Clone();
+            return;
         }
+
+        last_granted_scene = sceneName;
+
+        // Sets the player to 5 points on the 2nd/3rd night scene; change to AddPoints(NightSceneBonusPoints) if they should stack.
+        PlayerProgressionState.Instance.SetAvailablePoints(NightSceneBonusPoints);
+    }
+
+    private bool IsSecondOrThirdNightScene(string sceneName)
+    {
+        if (five_point_scenes != null)
+        {
+            foreach (string configuredName in five_point_scenes)
+            {
+                if (!string.IsNullOrWhiteSpace(configuredName) &&
+                    string.Equals(sceneName, configuredName.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+        }
+
+        string lower = sceneName.ToLowerInvariant();
+        return lower.Contains("night2") ||
+               lower.Contains("night 2") ||
+               lower.Contains("secondnight") ||
+               lower.Contains("night3") ||
+               lower.Contains("night 3") ||
+               lower.Contains("thirdnight");
+    }
+
+    private void SyncFromSharedState()
+    {
+        var state = PlayerProgressionState.Instance;
+        base_attributes = state.BaseAttributes != null ? state.BaseAttributes.Clone() : new Attributes();
+        available_points = state.AvailablePoints;
+        starting_points = available_points;
+        preview_attributes = base_attributes.Clone();
     }
 
     public void RefreshUI()
@@ -85,14 +152,12 @@ public class ProgressionMenu : MonoBehaviour
 
     public int GetAttributeValue(AttributeType type, bool is_preview)
     {
-        EnsureAttributesInitialized();
-
-        if (is_preview)
+        if (is_preview && preview_attributes != null)
         {
             return preview_attributes.Get(type);
         }
 
-        return base_attributes.Get(type);
+        return base_attributes != null ? base_attributes.Get(type) : 0;
     }
 
     public void ModifyAttributeValue(AttributeType type, int amount)
@@ -102,7 +167,14 @@ public class ProgressionMenu : MonoBehaviour
             return;
         }
 
-        EnsureAttributesInitialized();
+        if (base_attributes == null)
+        {
+            base_attributes = new Attributes();
+        }
+        if (preview_attributes == null)
+        {
+            preview_attributes = base_attributes.Clone();
+        }
 
         int current_preview = preview_attributes.Get(type);
         int permanent_base = base_attributes.Get(type);
@@ -136,10 +208,15 @@ public class ProgressionMenu : MonoBehaviour
 
     public void ConfirmChanges()
     {
-        EnsureAttributesInitialized();
+        if (preview_attributes == null)
+        {
+            preview_attributes = base_attributes != null ? base_attributes.Clone() : new Attributes();
+        }
 
         base_attributes = preview_attributes.Clone();
         starting_points = available_points;
+
+        PlayerProgressionState.Instance.Commit(base_attributes, available_points);
 
         RefreshUI();
         on_stats_changed?.Invoke();
@@ -147,7 +224,10 @@ public class ProgressionMenu : MonoBehaviour
 
     public void CancelChanges()
     {
-        EnsureAttributesInitialized();
+        if (base_attributes == null)
+        {
+            base_attributes = new Attributes();
+        }
 
         preview_attributes = base_attributes.Clone();
         available_points = starting_points;
@@ -156,12 +236,10 @@ public class ProgressionMenu : MonoBehaviour
 
     public void RefreshStatsMenu()
     {
-        if (stats_slots == null || stats_slots.Length < 3)
+        if (stats_slots == null || stats_slots.Length < 3 || base_attributes == null || preview_attributes == null)
         {
             return;
         }
-
-        EnsureAttributesInitialized();
 
         if (stats_slots[0] != null)
         {
@@ -179,7 +257,10 @@ public class ProgressionMenu : MonoBehaviour
 
     public void SyncPreviewFromBase()
     {
-        EnsureAttributesInitialized();
+        if (base_attributes == null)
+        {
+            base_attributes = new Attributes();
+        }
 
         preview_attributes = base_attributes.Clone();
         starting_points = available_points;
@@ -189,11 +270,6 @@ public class ProgressionMenu : MonoBehaviour
 
     public void SetAvailablePoints(int points)
     {
-        EnsureAttributesInitialized();
-
-        available_points = Mathf.Max(0, points);
-        starting_points = available_points;
-        preview_attributes = base_attributes.Clone();
-        RefreshUI();
+        PlayerProgressionState.Instance.SetAvailablePoints(points);
     }
 }
