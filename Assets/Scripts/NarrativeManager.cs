@@ -141,11 +141,11 @@ public class NarrativeManager : MonoBehaviour
             case Story.Day3BaduTavern:
                 StartDialogue(day3_badu);
                 break;
-            case Story.Night3Combat:
-                TransitionController.Instance.LoadWithCircleWipe(night3_scene);
-                break;
             case Story.Night3:
                 StartDialogue(night3);
+                break;
+            case Story.Night3Combat:
+                TransitionController.Instance.LoadWithCircleWipe(night3_scene);
                 break;
             case Story.Night3Final:
                 StartDialogue(night3_final);

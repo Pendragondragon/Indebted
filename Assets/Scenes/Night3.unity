@@ -942,6 +942,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3448706836149586162, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 1680885291}
+    - target: {fileID: 3448706836149586162, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: progression_menu
+      value: 
+      objectReference: {fileID: 1766567969}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: menu
+      value: 
+      objectReference: {fileID: 641753182}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: playerHP
+      value: 
+      objectReference: {fileID: 1680885291}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: dash_cooldown_ui
+      value: 
+      objectReference: {fileID: 590598377}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: strike_cooldown_ui
+      value: 
+      objectReference: {fileID: 815295414}
     - target: {fileID: 8468978932863953934, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_Name
       value: Player
@@ -996,6 +1020,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
   m_PrefabInstance: {fileID: 369513426}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &369513428 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4229600943119552776, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 369513426}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbda7fc05c90b949acd409be9d260ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knockback
+--- !u!114 &369513429 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 758089012191159178, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 369513426}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01697d26e3ab3f48b08db38b0482dd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+--- !u!114 &369513430 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 369513426}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4ed6d07f272d3469a906de77c4460d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &434702203
 GameObject:
   m_ObjectHideFlags: 0
@@ -5493,9 +5550,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHP
   slider: {fileID: 1680885290}
   health_text: {fileID: 619117095}
-  player: {fileID: 0}
-  hit_flash: {fileID: 0}
-  knockback: {fileID: 0}
+  player: {fileID: 369513430}
+  hit_flash: {fileID: 369513429}
+  knockback: {fileID: 369513428}
 --- !u!1 &1726881204
 GameObject:
   m_ObjectHideFlags: 0
