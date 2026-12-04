@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -11,25 +10,37 @@ public class StatSlot : MonoBehaviour
 
     private void Awake()
     {
-        name_text.text = display_name;
+        if (name_text != null)
+        {
+            name_text.text = display_name;
+        }
     }
 
     public void Refresh(float base_value, float preview_value)
     {
-        value_text.text = preview_value.ToString("F1");
+        if (value_text != null)
+        {
+            value_text.text = preview_value.ToString("F1");
+        }
+
+        if (preview_text == null)
+        {
+            return;
+        }
+
         float diff = preview_value - base_value;
 
-        if (diff > 0)
+        if (diff > 0f)
         {
             preview_text.text = "+" + diff.ToString("F1");
-        }else if (diff < 0)
+        }
+        else if (diff < 0f)
         {
-            preview_text.text = "-" + diff.ToString("F1");
+            preview_text.text = diff.ToString("F1");
         }
         else
         {
             preview_text.text = "";
         }
     }
-
 }

@@ -46,50 +46,79 @@ public class PlayerController : MonoBehaviour
     private bool isRespawning;
 
     [SerializeField] private PlayerHP playerHP;
+
+    private void EnsureActionsCreated()
+    {
+        if (actions == null)
+        {
+            actions = new PlyActions();
+        }
+    }
     
     private void Awake()
     {
-        actions = new PlyActions();
+        EnsureActionsCreated();
         animator = GetComponent<Animator>();
         combat = GetComponent<Combat>();
         knockback = GetComponent<Knockback>();
+        rb = GetComponent<Rigidbody2D>();
+        box_col = GetComponent<BoxCollider2D>();
     }
 
     void OnEnable()
     {
+        EnsureActionsCreated();
         actions.Player.Enable();
         actions.Player.Move.performed += Movement;
         actions.Player.Jump.performed += Jumping;
         actions.Player.Attack.performed += Attacking;
         actions.Player.Dash.performed += Dashing;
         actions.Player.GriffinStrike.performed += UsingGriffinStrike;
-        
+
         actions.Player.Attack.canceled += Attacking;
         actions.Player.Move.canceled += Movement;
         actions.Player.Jump.canceled += Jumping;
-        
     }
 
     void OnDisable()
     {
+        if (actions == null)
+        {
+            return;
+        }
+
         actions.Player.Disable();
         actions.Player.Move.performed -= Movement;
         actions.Player.Jump.performed -= Jumping;
         actions.Player.Attack.performed -= Attacking;
         actions.Player.Dash.performed -= Dashing;
         actions.Player.GriffinStrike.performed -= UsingGriffinStrike;
+
+        actions.Player.Attack.canceled -= Attacking;
+        actions.Player.Move.canceled -= Movement;
+        actions.Player.Jump.canceled -= Jumping;
     }
     
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        box_col = GetComponent<BoxCollider2D>();
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody2D>();
+        }
+        if (box_col == null)
+        {
+            box_col = GetComponent<BoxCollider2D>();
+        }
+
         speed = 8.0f;
         jump_force = 8.0f;
         ground_layer = LayerMask.GetMask("Ground", "OneWayPlatform");
-        default_gravity_scale = rb.gravityScale;
+        if (rb != null)
+        {
+            default_gravity_scale = rb.gravityScale;
+        }
         dash_trail = GetComponent<TrailRenderer>();
-        
+
         checkpointPos = transform.position;
     }
 
@@ -195,10 +224,16 @@ public class PlayerController : MonoBehaviour
 
     private void ApplyBetterGravity()
     {
+        if (rb == null || actions == null)
+        {
+            return;
+        }
+
         if (rb.gravityScale < 0.0f)
         {
             rb.gravityScale = default_gravity_scale * fall_multiplier;
-        }else if (rb.gravityScale > 0.0f && actions.Player.Jump.IsPressed())
+        }
+        else if (rb.gravityScale > 0.0f && actions.Player.Jump.IsPressed())
         {
             rb.gravityScale = default_gravity_scale * low_jump_multiplier;
         }
@@ -325,5 +360,24 @@ public class PlayerController : MonoBehaviour
         enabled = true;
         isRespawning = false;
     }
-    
+
+
+
+    #region Save and Load 
+    public void Save(ref PlayerSaveData data)
+    {
+        data.Position = transform.position;
+    }
+
+    public void Load(PlayerSaveData data)
+    {
+        transform.position = data.Position;
+    }
+    #endregion
+}
+
+[System.Serializable]
+public struct PlayerSaveData
+{
+    public Vector3 Position;
 }

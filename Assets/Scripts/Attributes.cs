@@ -1,11 +1,12 @@
-[System.Serializable]
+using UnityEngine;
 
+[System.Serializable]
 public class Attributes
 {
     public int vitality = 10;
     public int strength = 10;
     public int dexterity = 10;
-    
+
     public Attributes Clone()
     {
         return new Attributes
@@ -23,6 +24,7 @@ public class Attributes
             AttributeType.Vitality => vitality,
             AttributeType.Strength => strength,
             AttributeType.Dexterity => dexterity,
+            // when its other is 0
             _ => 0
         };
     }
@@ -42,7 +44,22 @@ public class Attributes
                 break;
         }
     }
-    
+
+    #region Save and Load
+    public void Save(ref AttributesSaveData data)
+    {
+        data.vitality = vitality;
+        data.strength = strength;
+        data.dexterity = dexterity;
+    }
+
+    public void Load(AttributesSaveData data)
+    {
+        vitality = data.vitality;
+        strength = data.strength;
+        dexterity = data.dexterity;
+    }
+    #endregion
 }
 
 public enum AttributeType
@@ -50,4 +67,12 @@ public enum AttributeType
     Vitality,
     Strength,
     Dexterity,
+}
+
+[System.Serializable]
+public struct AttributesSaveData
+{
+    public int vitality;
+    public int strength;
+    public int dexterity;
 }

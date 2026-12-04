@@ -6,16 +6,16 @@ using UnityEngine.UI;
 
 public class SkillsTree : MonoBehaviour
 {
-    [SerializeField] private ProgressionMenu  progression_menu;
+    [SerializeField] private ProgressionMenu progression_menu;
     [SerializeField] private TMP_Text points_text;
     [SerializeField] private Image dash_icon;
     [SerializeField] private Image griffin_icon;
-    
-    private Attributes base_attributes => progression_menu.base_attributes;
-    
+
+    private Attributes preview_attributes => progression_menu.preview_attributes;
+
     public void DashSkill()
     {
-        if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash) && base_attributes.dexterity >= 14 && progression_menu.available_points > 0)
+        if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash) && preview_attributes.dexterity >= 14 && progression_menu.available_points > 0)
         {
             Debug.Log("Unlocked");
             progression_menu.available_points--;
@@ -28,7 +28,7 @@ public class SkillsTree : MonoBehaviour
 
     public void GriffinStrikeSkill()
     {
-        if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike) &&base_attributes.strength >= 13 && progression_menu.available_points > 0)
+        if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike) && preview_attributes.strength >= 13 && progression_menu.available_points > 0)
         {
             progression_menu.available_points--;
             Skills.Instance.UnlockSkill(Skills.Skill.GriffinStrike);
@@ -42,5 +42,24 @@ public class SkillsTree : MonoBehaviour
     {
         points_text.text = progression_menu.available_points.ToString();
     }
-    
+
+    public void RefreshUI()
+    {
+        if (dash_icon != null)
+        {
+            dash_icon.gameObject.SetActive(Skills.Instance.IsUnlocked(Skills.Skill.Dash));
+        }
+
+        if (griffin_icon != null)
+        {
+            griffin_icon.gameObject.SetActive(Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike));
+        }
+
+        RefreshPoints();
+    }
+
+    private void OnEnable()
+    {
+        RefreshUI();
+    }
 }

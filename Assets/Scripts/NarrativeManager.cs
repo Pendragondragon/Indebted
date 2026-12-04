@@ -11,46 +11,49 @@ public class NarrativeManager : MonoBehaviour
         Night1Badu,
         Night1Combat,
         Night1Ending,
-        
+
         Day2TaxCollector,
         Day2Badu,
         Day2BaduPart2,
         Night2,
         Night2Combat,
         Night2Ending,
-        
+
         Day3TaxCollector,
         Day3BaduTavern,
         Night3,
         Night3Combat,
         Night3Final
     }
-    
+
     public static NarrativeManager Instance;
-    
+
     private Story current_story;
+
+    [Header("Points Per Night Scene")]
+    [SerializeField] private int points_per_night_scene = 5;
 
     [SerializeField] private NPCDialogue day1_tax_collector;
     [SerializeField] private NPCDialogue day1_badu;
     [SerializeField] private NPCDialogue night1_badu;
     [SerializeField] private NPCDialogue night1_ending;
-    
+
     [SerializeField] private NPCDialogue day2_tax_collector;
     [SerializeField] private NPCDialogue day2_badu;
     [SerializeField] private NPCDialogue day2_badu_part2;
     [SerializeField] private NPCDialogue night2;
     [SerializeField] private NPCDialogue night2_ending;
-    
+
     [SerializeField] private NPCDialogue day3_tax_collector;
     [SerializeField] private NPCDialogue day3_badu;
     [SerializeField] private NPCDialogue night3;
     [SerializeField] private NPCDialogue night3_final;
 
-     private string dialogue_scene;
-     private string night1_scene;
-     private string night2_scene;
-     private string night3_scene;
-    
+    private string dialogue_scene;
+    private string night1_scene;
+    private string night2_scene;
+    private string night3_scene;
+
     private Npc dialogue_runner;
 
     private void Awake()
@@ -60,7 +63,7 @@ public class NarrativeManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
@@ -74,12 +77,22 @@ public class NarrativeManager : MonoBehaviour
         night3_scene = "Night3";
     }
 
+    private void LoadSceneWithPoints(string sceneName, int bonusPoints)
+    {
+        if (GameManager.Instance != null && bonusPoints > 0)
+        {
+            GameManager.Instance.AwardScenePoints(bonusPoints);
+        }
+
+        SceneManager.LoadScene(sceneName);
+    }
+
     private void StartDialogue(NPCDialogue dialogue)
     {
         Time.timeScale = 1f;
         dialogue_runner.Dialogue(dialogue);
     }
-    
+
     public void RegisterDialogue(Npc npc)
     {
         dialogue_runner = npc;
@@ -100,7 +113,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night1_badu);
                 break;
             case Story.Night1Combat:
-                SceneManager.LoadScene(night1_scene);
+                LoadSceneWithPoints(night1_scene, points_per_night_scene);
                 break;
             case Story.Night1Ending:
                 StartDialogue(night1_ending);
@@ -118,7 +131,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night2);
                 break;
             case Story.Night2Combat:
-                SceneManager.LoadScene(night2_scene);
+                LoadSceneWithPoints(night2_scene, points_per_night_scene);
                 break;
             case Story.Night2Ending:
                 StartDialogue(night2_ending);
@@ -133,12 +146,11 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night3);
                 break;
             case Story.Night3Combat:
-                SceneManager.LoadScene(night3_scene);
+                LoadSceneWithPoints(night3_scene, points_per_night_scene);
                 break;
             case Story.Night3Final:
                 StartDialogue(night3_final);
                 break;
-            
         }
     }
 
@@ -184,7 +196,6 @@ public class NarrativeManager : MonoBehaviour
                 break;
             case Story.Night3Final:
                 return;
-                
         }
         StartCurrentPart();
     }
@@ -200,11 +211,10 @@ public class NarrativeManager : MonoBehaviour
                 current_story = Story.Night2Ending;
                 break;
             case Story.Night3Combat:
-                current_story =  Story.Night3Final;
+                current_story = Story.Night3Final;
                 break;
         }
-        
+
         SceneManager.LoadScene(dialogue_scene);
     }
-    
 }

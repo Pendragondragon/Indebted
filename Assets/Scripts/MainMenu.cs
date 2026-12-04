@@ -10,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public void LoadOptionsScene()
     {
-        SceneManager.LoadScene("Options");
+        SceneManager.LoadScene("OptionMenu");
     }
 
     public void QuitGame()
