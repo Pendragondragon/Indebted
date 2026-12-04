@@ -8,24 +8,6 @@ TextureImporter:
   - first:
       213: 3891457086891549629
     second: AttackAnim_1
-  - first:
-      213: -2780686311224249042
-    second: AttackAnim_2
-  - first:
-      213: -5685984072628331206
-    second: AttackAnim_3
-  - first:
-      213: -1812623022686730503
-    second: AttackAnim_4
-  - first:
-      213: -8242182934170482387
-    second: AttackAnim_5
-  - first:
-      213: -4675774382251401641
-    second: AttackAnim_6
-  - first:
-      213: 5798435691818786023
-    second: AttackAnim_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -138,19 +120,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 691
-        height: 751
+        y: 1
+        width: 315
+        height: 622
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 9bfb4e73d588721479ba8a7da641fcf6
-      internalID: 961618537
+      spriteID: 77b016733f233e9c0800000000000000
+      internalID: -3899216832185169033
       vertices: []
       indices: 
       edges: []
@@ -159,152 +141,20 @@ TextureImporter:
       name: AttackAnim_1
       rect:
         serializedVersion: 2
-        x: 691
+        x: 346
         y: 0
-        width: 691
-        height: 751
+        width: 315
+        height: 622
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 04ab49365bbb971408e2ea0840892957
-      internalID: -945554887
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_2
-      rect:
-        serializedVersion: 2
-        x: 1382
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d01f49b504445354abf50f6a7991e0ae
-      internalID: 1544270260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_3
-      rect:
-        serializedVersion: 2
-        x: 2073
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 180c2e854d54a1246b6341e617d65c6d
-      internalID: 85065574
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_4
-      rect:
-        serializedVersion: 2
-        x: 2764
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dabcac82326e8994f9502b593f3118fd
-      internalID: 1466135466
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_5
-      rect:
-        serializedVersion: 2
-        x: 3455
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 15dcf4b6ec2424d4fb4147e06f79e8a1
-      internalID: -241378402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_6
-      rect:
-        serializedVersion: 2
-        x: 4146
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 55381bfe2e0f0a94a8c8379c3a5b8469
-      internalID: -1979627046
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AttackAnim_7
-      rect:
-        serializedVersion: 2
-        x: 4837
-        y: 0
-        width: 691
-        height: 751
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 85d9473390f6f93469b350ab49368114
-      internalID: 1781730491
+      spriteID: db3e8da4a9b310630800000000000000
+      internalID: 3891457086891549629
       vertices: []
       indices: 
       edges: []
@@ -313,7 +163,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8dfd11d00c3473e4ab5aa18d5f13c00d
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -321,18 +171,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":691.0,"y":751.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      AttackAnim_0: 961618537
-      AttackAnim_1: -945554887
-      AttackAnim_2: 1544270260
-      AttackAnim_3: 85065574
-      AttackAnim_4: 1466135466
-      AttackAnim_5: -241378402
-      AttackAnim_6: -1979627046
-      AttackAnim_7: 1781730491
+      AttackAnim_0: -3899216832185169033
+      AttackAnim_1: 3891457086891549629
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

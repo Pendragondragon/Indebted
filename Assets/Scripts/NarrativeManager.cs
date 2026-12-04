@@ -237,7 +237,7 @@ public class NarrativeManager : MonoBehaviour
                 return;
         }
 
-        SceneManager.LoadScene(dialogue_scene);
+        TransitionController.Instance.LoadWithCircleWipe(dialogue_scene);
     }
 
     public void StartEnding(Endings ending)
