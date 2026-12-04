@@ -26,7 +26,7 @@ public class Knockback : MonoBehaviour
         is_stunned = true;
         
         rb.linearVelocity = Vector2.zero;
-        rb.AddForce(new Vector2(direction.x * forceX, forceY), ForceMode2D.Impulse);
+        rb.AddForce(new Vector2(knockback_direction * forceX, forceY), ForceMode2D.Impulse);
 
         
         stunned = StartCoroutine(KnockbackCoroutine(duration));

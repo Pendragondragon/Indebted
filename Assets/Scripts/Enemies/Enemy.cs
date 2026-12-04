@@ -10,13 +10,13 @@ public class Enemy : MonoBehaviour
     private Rigidbody2D rb;
     private float speed;
     private bool moving_right;
-    public Transform ground_check_transform;
+    [SerializeField] private Transform ground_check_transform;
     private LayerMask ground_check_layer;
-    public Transform player_check_transform;
+    [SerializeField] private Transform player_check_transform;
     private LayerMask player_check_layer;
     [SerializeField] private float player_check_radius;
-    
-    public Animator animator;
+
+    [SerializeField] private Animator animator;
 
     private bool player_found;
     private bool taken_damage;
@@ -28,7 +28,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private PlayerHP player_health;
     
     [SerializeField] private int MaxHealth = 100;
-    [SerializeField] private float Health = 60;
+    private float Health;
     
     [SerializeField] private EnemyHP healthBarEnemy;
     private HitFlash hit_flash;
@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
     
     private void Awake()
     {
+        rb = GetComponent<Rigidbody2D>();
         healthBarEnemy = GetComponentInChildren<EnemyHP>();
         hit_flash = GetComponent<HitFlash>();
         knockback = GetComponent<Knockback>();
@@ -43,13 +44,12 @@ public class Enemy : MonoBehaviour
     
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        ground_check_layer = LayerMask.GetMask("Ground");
+        player_check_layer = LayerMask.GetMask("Player");
         speed = 2.0f;
         attack_damage = 5;
         attack_range = 1.8f;
         moving_right = true;
-        ground_check_layer = LayerMask.GetMask("Ground");
-        player_check_layer = LayerMask.GetMask("Player");
         is_attacking = false;
         
         Health = MaxHealth;
@@ -160,8 +160,6 @@ public class Enemy : MonoBehaviour
         
         enabled = false;
         Destroy(gameObject, 0.5f);
-        NarrativeManager.Instance.CombatCompleted();   
-        
     }
     
     

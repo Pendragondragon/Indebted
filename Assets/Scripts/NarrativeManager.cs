@@ -23,12 +23,20 @@ public class NarrativeManager : MonoBehaviour
         Day3BaduTavern,
         Night3,
         Night3Combat,
-        Night3Final
+        Night3Final,
+        Night3BaduCombat
+    }
+
+    public enum Endings
+    {
+        Pacifist,
+        Victory,
+        Defeat
     }
 
     public static NarrativeManager Instance;
-
     private Story current_story;
+    private Endings current_ending;
 
     [Header("Points Per Night Scene")]
     [SerializeField] private int points_per_night_scene = 5;
@@ -53,6 +61,8 @@ public class NarrativeManager : MonoBehaviour
     private string night1_scene;
     private string night2_scene;
     private string night3_scene;
+    private string badu_combat;
+    private string ending_scene;
 
     private Npc dialogue_runner;
 
@@ -70,11 +80,13 @@ public class NarrativeManager : MonoBehaviour
 
     private void Start()
     {
-        current_story = Story.Day1TaxCollector;
+        current_story = Story.Day3TaxCollector;
         dialogue_scene = "DialogueScene";
         night1_scene = "Night1";
         night2_scene = "Night2";
         night3_scene = "Night3";
+        badu_combat = "FinalBoss";
+        ending_scene = "EndingScene";
     }
 
     private void LoadSceneWithPoints(string sceneName, int bonusPoints)
@@ -151,6 +163,11 @@ public class NarrativeManager : MonoBehaviour
             case Story.Night3Final:
                 StartDialogue(night3_final);
                 break;
+            case Story.Night3BaduCombat:
+                SceneManager.LoadScene(badu_combat);
+                break;
+            
+
         }
     }
 
@@ -195,7 +212,10 @@ public class NarrativeManager : MonoBehaviour
                 current_story = Story.Night3Combat;
                 break;
             case Story.Night3Final:
-                return;
+                current_story = Story.Night3BaduCombat;
+                break;
+                
+
         }
         StartCurrentPart();
     }
@@ -213,8 +233,24 @@ public class NarrativeManager : MonoBehaviour
             case Story.Night3Combat:
                 current_story = Story.Night3Final;
                 break;
+            case  Story.Night3BaduCombat:
+                StartEnding(Endings.Victory);
+                return;
         }
 
         SceneManager.LoadScene(dialogue_scene);
     }
+
+    public void StartEnding(Endings ending)
+    {
+        current_ending = ending;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(ending_scene);
+    }
+
+    public bool IsFinalCombat()
+    {
+        return current_story == Story.Night3BaduCombat;
+    }
+    
 }

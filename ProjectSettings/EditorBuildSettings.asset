@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: f54e0e5d6740ae246a6c5fca0786a1ce
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: f54e0e5d6740ae246a6c5fca0786a1ce
+  - enabled: 1
     path: Assets/Scenes/DialogueScene.unity
     guid: 4ae3a93fa288572478526ecb79586b81
   - enabled: 1
@@ -23,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Night3.unity
     guid: 1082d1b80fde3ba44a13fd146e150162
+  - enabled: 1
+    path: Assets/Scenes/FinalBoss.unity
+    guid: 84512faaf10ccda49b03f53e0c7ebd78
+  - enabled: 1
+    path: Assets/Scenes/EndingScene.unity
+    guid: 8c3fd35c8f87dad4fafa9d7da2847769
   - enabled: 1
     path: Assets/Scenes/Defeat.unity
     guid: b7f6c7af537a0df408233153db78605f

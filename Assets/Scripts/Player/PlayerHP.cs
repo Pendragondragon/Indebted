@@ -71,6 +71,11 @@ public class PlayerHP : MonoBehaviour
 
         if (health <= 0)
         {
+            if (NarrativeManager.Instance.IsFinalCombat())
+            {
+                return;
+            }
+            
             isDead = true;
             player.Death();
             player.TriggerRespawn(1.0f);
