@@ -37,8 +37,7 @@ public class NarrativeManager : MonoBehaviour
     public static NarrativeManager Instance;
     private Story current_story;
     private Endings current_ending;
-
-    [Header("Points Per Night Scene")]
+    
     [SerializeField] private int points_per_night_scene = 5;
 
     [SerializeField] private NPCDialogue day1_tax_collector;
@@ -80,7 +79,7 @@ public class NarrativeManager : MonoBehaviour
 
     private void Start()
     {
-        current_story = Story.Day3TaxCollector;
+        current_story = Story.Day1TaxCollector;
         dialogue_scene = "DialogueScene";
         night1_scene = "Night1";
         night2_scene = "Night2";
@@ -96,7 +95,7 @@ public class NarrativeManager : MonoBehaviour
             GameManager.Instance.AwardScenePoints(bonusPoints);
         }
 
-        SceneManager.LoadScene(sceneName);
+        TransitionController.Instance.LoadWithCircleWipe(sceneName);
     }
 
     private void StartDialogue(NPCDialogue dialogue)

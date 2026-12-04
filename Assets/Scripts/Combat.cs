@@ -11,7 +11,6 @@ public class Combat : MonoBehaviour
     private float crit_chance;
     private float crit_multiplier = 1.5f;
     private float attack_range = 0.5f;
-    private float attack_cooldown = 0.5f;
     public LayerMask enemy_layer;
 
     public GameObject damage_popup;

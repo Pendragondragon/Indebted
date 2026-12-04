@@ -12,7 +12,7 @@ public class ProgressionMenu : MonoBehaviour
     public StatSlot[] stats_slots;
 
     [Header("Settings")]
-    public int available_points = 5;
+    public int available_points;
     private int starting_points;
 
     public Attributes base_attributes = new Attributes();

@@ -23,7 +23,8 @@ public class PlayerController : MonoBehaviour
     public float ground_check_radius;
     private LayerMask ground_layer;
     private bool is_grounded;
- 
+    private bool is_attacking;
+    
     private bool can_dash;
     private bool is_dashing;
     private float dashing_power;
@@ -117,6 +118,7 @@ public class PlayerController : MonoBehaviour
         jump_multiplier = 0.5f;
         fall_multiplier = 1.0f;
         low_jump_multiplier = 1.0f;
+        is_attacking = false;
         dashing_power = 10.0f;
         dashing_time = 0.2f;
         dashing_cooldown = 2.0f;
@@ -191,8 +193,9 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat != null && !PauseController.IsGamePaused && !menu.is_menu_open)
+        if (ctx.performed && combat != null && !is_attacking && !PauseController.IsGamePaused && !menu.is_menu_open)
         {
+            is_attacking = true;
             animator.SetBool("IsAttacking", true);
         }
     }
@@ -269,6 +272,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttackAnimationFinished()
     {
+        is_attacking = false;
         animator.SetBool("IsAttacking", false);
     }
     

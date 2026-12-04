@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Persistent Progression")]
     public Attributes PersistentAttributes = new Attributes();
-    public int PersistentAvailablePoints = 5;
+    public int PersistentAvailablePoints = 0;
     public bool HasPersistentPoints = false;
 
     private void Awake()
