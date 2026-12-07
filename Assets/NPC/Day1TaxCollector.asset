@@ -26,6 +26,6 @@ MonoBehaviour:
       hunt down a few goblins."
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   dialogue_choices: []
   end_dialogue_lines: 01

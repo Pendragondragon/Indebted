@@ -20,7 +20,13 @@ public class Enemy : MonoBehaviour
 
     private bool player_found;
     private bool taken_damage;
+    [SerializeField] private AudioSource audioSourceHurtE;
+    [SerializeField] private AudioClip hurtEAudio;
+
     private bool is_attacking;
+    [SerializeField] private AudioSource audioSourceAttackE;
+    [SerializeField] private AudioClip attackEAudio;
+
     [SerializeField] private Transform player;
     private int attack_damage;
     private float attack_range;
@@ -127,6 +133,10 @@ public class Enemy : MonoBehaviour
         taken_damage = true;
         SetHealth(-damageAmount);
         
+        if (audioSourceHurtE != null && hurtEAudio != null)
+        {
+            audioSourceHurtE.PlayOneShot(hurtEAudio);
+        }
     }
 
     public void SetHealth(float healthChange)
@@ -198,6 +208,12 @@ public class Enemy : MonoBehaviour
         is_attacking = true;
         can_attack = false;
         animator.SetBool("Attacking", true);
+
+        if (audioSourceAttackE != null && attackEAudio != null)
+        {
+            audioSourceAttackE.PlayOneShot(attackEAudio);
+        }
+
         yield return new WaitForSeconds(0.50f);
         is_attacking = false;
         animator.SetBool("Attacking", false);

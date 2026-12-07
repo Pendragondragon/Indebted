@@ -18,6 +18,9 @@ public class PlayerHP : MonoBehaviour
     private bool isDead;
     [SerializeField] private HitFlash hit_flash;
     [SerializeField] private Knockback knockback;
+
+    [SerializeField] private AudioSource audioSourceHurt;
+    [SerializeField] private AudioClip hurtAudio;
     
     public event Action<int,int>  OnHealthChange;
 
@@ -60,6 +63,11 @@ public class PlayerHP : MonoBehaviour
         hit_flash.OnDamage();
         SetHealth(-damage);
         knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f, 0.5f);
+
+        if (audioSourceHurt != null && hurtAudio != null)
+        {
+            audioSourceHurt.PlayOneShot(hurtAudio);
+        }
     }
 
     public void SetHealth(int amount)

@@ -16,9 +16,13 @@ public class MiniBoss : MonoBehaviour
     private bool fight_started;
     private bool is_dead;
     private bool is_attacking;
+    [SerializeField] private AudioSource audioSourceAttackB;
+    [SerializeField] private AudioClip attackBAudio;
+
     [SerializeField] private Transform player;
     [SerializeField] private int attack_damage;
     [SerializeField] private float attack_range;
+    
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
     
@@ -27,6 +31,9 @@ public class MiniBoss : MonoBehaviour
     [SerializeField] private GameObject health_panel ;
     [SerializeField] private TMP_Text health_text;
     [SerializeField] private Slider health_slider;
+
+    [SerializeField] private AudioSource audioSourceHurtB;
+    [SerializeField] private AudioClip hurtBAudio;
     
     private bool can_dash;
     private bool is_dashing;
@@ -112,6 +119,10 @@ public class MiniBoss : MonoBehaviour
         knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.5f);
         SetHealth(-damageAmount);
         
+        if (audioSourceHurtB != null && hurtBAudio != null)
+        {
+            audioSourceHurtB.PlayOneShot(hurtBAudio);
+        }
     }
 
     public void SetHealth(float healthChange)
@@ -210,6 +221,12 @@ public class MiniBoss : MonoBehaviour
         is_attacking = true;
         can_attack = false;
         animator.SetBool("Attacking", true);
+
+        if (audioSourceAttackB != null && attackBAudio != null)
+        {
+            audioSourceAttackB.PlayOneShot(attackBAudio);
+        }
+
         yield return new WaitForSeconds(0.35f);
         is_attacking = false;
         animator.SetBool("Attacking", false);
