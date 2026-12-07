@@ -13,23 +13,29 @@ MonoBehaviour:
   m_Name: Day2Badu
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   typing_speed: 0
+  dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+  dialogue_volume: 1
+  loop_dialogue_audio: 0
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: 
     speaker_sprite: {fileID: 0}
     dialogue_text: '*After the tax collector is gone, Badu wakes up.*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   - dialogue_index: 1
     speaker_name: Badu
     speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     dialogue_text: Ok!
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   dialogue_choices:
   - dialogue_index: 0
     choices:
     - Badu lets go to the market!
     - Badu lets go to the fountain!
     next_dialogue_index: 0100000001000000
+    ending_choice: 
   end_dialogue_lines: 

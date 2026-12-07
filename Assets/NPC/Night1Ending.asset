@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Night1Ending
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   typing_speed: 0
+  dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+  dialogue_volume: 1
+  loop_dialogue_audio: 0
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: 
@@ -20,23 +23,27 @@ MonoBehaviour:
     dialogue_text: '*Once he comes back, he sees Badu sleeping on the floor/chair,
       the knife is dropped on the ground.*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   - dialogue_index: 1
     speaker_name: 
     speaker_sprite: {fileID: 0}
     dialogue_text: '*You put Badu on the bed*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   - dialogue_index: 2
     speaker_name: 
     speaker_sprite: {fileID: 0}
     dialogue_text: '*You cover Badu with a blanket*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   dialogue_choices:
   - dialogue_index: 0
     choices:
     - Put Badu on a bed
     - Cover Badu with a blanket
     next_dialogue_index: 0100000002000000
+    ending_choice: 
   end_dialogue_lines: 000101

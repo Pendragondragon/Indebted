@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Day2TaxCollector
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   typing_speed: 0
+  dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+  dialogue_volume: 1
+  loop_dialogue_audio: 0
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: 
     speaker_sprite: {fileID: 0}
     dialogue_text: '*In the morning there is a knock on the door. The player opens*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   - dialogue_index: 1
     speaker_name: Tax Collector
     speaker_sprite: {fileID: 4317148381600032680, guid: d96205f093fb8794496e14a32b65c0b3, type: 3}
@@ -27,6 +31,7 @@ MonoBehaviour:
       I have another contract for you, there\u2019s a group of goblins nearby outside
       the city, slay them. "
     is_narrator: 0
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   dialogue_choices: []
   end_dialogue_lines: 0001
