@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Night2Ending
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   typing_speed: 0
+  dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+  dialogue_volume: 1
+  loop_dialogue_audio: 0
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: 
     speaker_sprite: {fileID: 0}
     dialogue_text: '*comes back home and Badu is sleeping in bed*'
     is_narrator: 1
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   dialogue_choices: []
   end_dialogue_lines: 01

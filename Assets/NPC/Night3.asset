@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Night3
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
   typing_speed: 0
+  dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+  dialogue_volume: 1
+  loop_dialogue_audio: 0
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: Player
     speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
     dialogue_text: "Be safe I\u2019ll come later"
     is_narrator: 0
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 0
   dialogue_choices: []
   end_dialogue_lines: 
