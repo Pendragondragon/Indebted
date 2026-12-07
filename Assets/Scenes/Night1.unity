@@ -1309,7 +1309,6 @@ GameObject:
   - component: {fileID: 641753179}
   - component: {fileID: 641753178}
   - component: {fileID: 641753182}
-  - component: {fileID: 641753183}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1418,20 +1417,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
   skills_tree: {fileID: 863226023}
---- !u!114 &641753183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 641753177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 550c261b8a2db6a42b131a9cf0e53493, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Pause
-  isPaused: 0
-  PausePanel: {fileID: 0}
 --- !u!1 &653551315
 GameObject:
   m_ObjectHideFlags: 0
@@ -5597,6 +5582,13 @@ MonoBehaviour:
   - {fileID: 1669238982}
   - {fileID: 838236003}
   available_points: 0
+  five_point_scenes:
+  - Night2
+  - Night3
+  - Night 2
+  - Night 3
+  - SecondNight
+  - ThirdNight
   base_attributes:
     vitality: 10
     strength: 10
@@ -7318,6 +7310,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1169943978}
@@ -7354,12 +7350,20 @@ PrefabInstance:
       value: MiniBoss
       objectReference: {fileID: 0}
     - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 42.69
       objectReference: {fileID: 0}
     - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -23.56
+      value: -22.76
       objectReference: {fileID: 0}
     - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7392,6 +7396,22 @@ PrefabInstance:
     - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Size.x
+      value: 64.779755
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Size.y
+      value: 2.1809912
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Offset.x
+      value: -15.404404
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.81563586
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

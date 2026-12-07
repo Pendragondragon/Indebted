@@ -33,7 +33,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 42.69, y: -23.56, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6279546559743661198}
@@ -88,12 +88,12 @@ SpriteRenderer:
   m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4138826484207176711, guid: 9b99c67c78bd14c4fa846cc32b19c565, type: 3}
+  m_Sprite: {fileID: 4758846436224334927, guid: 26fb88cdbbe23fa47aae0965ac10d52a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 8.34, y: 10.495381}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -124,7 +124,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!70 &2642179196729243178
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -160,7 +160,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.29, y: 0.49}
+  m_Size: {x: 8.342947, y: 10.48}
   m_Direction: 0
 --- !u!114 &1382834686996812700
 MonoBehaviour:
@@ -174,13 +174,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 207a306333bc2d240b37dd12a2e0f97d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniBoss
+  speed: 0
   fight_trigger: {fileID: 7525102298849122234}
   player: {fileID: 0}
+  attack_damage: 0
+  attack_range: 0
   player_health: {fileID: 0}
   MaxHealth: 200
   health_panel: {fileID: 0}
   health_text: {fileID: 0}
   health_slider: {fileID: 0}
+  uses_dash: 0
 --- !u!95 &5687552549904320888
 Animator:
   serializedVersion: 7
@@ -254,7 +258,7 @@ Transform:
   m_GameObject: {fileID: 6565660454212243877}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.06, y: -4.03, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

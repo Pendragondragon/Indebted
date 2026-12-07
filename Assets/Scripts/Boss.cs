@@ -4,10 +4,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MiniBoss : MonoBehaviour
+public class Boss : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private float speed;
+    [SerializeField] private float speed;
     private bool moving_right;
     private Animator animator;
     private Collider2D col;
@@ -52,7 +52,6 @@ public class MiniBoss : MonoBehaviour
     
     void Start()
     {
-        speed = 2.0f;
         moving_right = true;
         is_attacking = false;
         
@@ -60,7 +59,7 @@ public class MiniBoss : MonoBehaviour
         health_panel.SetActive(false);
         
         can_dash = true;
-        dashing_power = 10.0f;
+        dashing_power = 30.0f;
         dashing_time = 0.2f;
         dashing_cooldown = 5.0f;
         dash_min_distance = 1.0f;
@@ -179,6 +178,7 @@ public class MiniBoss : MonoBehaviour
         fight_started = true;
         health_panel.SetActive(true);
         UpdateHealthUI();
+        animator.SetBool("Walk", true);
     }
     
     private void OnTriggerEnter2D(Collider2D other)
@@ -255,6 +255,11 @@ public class MiniBoss : MonoBehaviour
         yield return new WaitForSeconds(dashing_cooldown);
         can_dash = true;
         
+    }
+
+    public void OnBaduDeathAnimation()
+    {
+        NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Victory);
     }
     
 }

@@ -33,7 +33,7 @@ public class Combat : MonoBehaviour
             foreach (Collider2D enemy_collider in hitEnemies)
             {
                 Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
-                MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+                Boss boss = enemy_collider.GetComponent<Boss>();
                 if (enemyScript != null || boss != null)
                 {
                     int real_damage = attack_damage;
@@ -71,7 +71,7 @@ public class Combat : MonoBehaviour
         foreach (Collider2D enemy_collider in hit_enemies)
         {
             Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
-            MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+            Boss boss = enemy_collider.GetComponent<Boss>();
             if (enemyScript != null || boss != null)
             {
                 if (boss != null)
@@ -103,7 +103,7 @@ public class Combat : MonoBehaviour
             foreach (Collider2D enemy_collider in hitEnemies)
             {
                 Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
-                MiniBoss boss = enemy_collider.GetComponent<MiniBoss>();
+                Boss boss = enemy_collider.GetComponent<Boss>();
                 if (enemyScript != null || boss != null)
                 {
                     int real_damage = Mathf.RoundToInt(attack_damage * 4.25f);
