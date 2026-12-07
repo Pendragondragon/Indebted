@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 367df8ea9b13f1c4bb9cbf8486fe2087
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6737066352917203558
+    second: baduWalk_0
+  - first:
+      213: 3328021666480022223
+    second: baduWalk_1
+  - first:
+      213: 8821217034782820489
+    second: baduWalk_2
+  - first:
+      213: -8889538912182077497
+    second: baduWalk_3
+  - first:
+      213: 2254275834468868317
+    second: baduWalk_4
+  - first:
+      213: -7470826212957904621
+    second: baduWalk_5
+  - first:
+      213: 8463271466165582108
+    second: baduWalk_6
+  - first:
+      213: -477870546228397423
+    second: baduWalk_7
+  - first:
+      213: 2734312410760148077
+    second: baduWalk_8
+  - first:
+      213: -6507238377194413369
+    second: baduWalk_9
+  - first:
+      213: 4549289436406609406
+    second: baduWalk_10
+  - first:
+      213: -3594743963321563242
+    second: baduWalk_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: baduWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 240
+        height: 387
+      alignment: 9
+      pivot: {x: 0.5220748, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a953226b8d12182a0800000000000000
+      internalID: -6737066352917203558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_1
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 0
+        width: 273
+        height: 377
+      alignment: 9
+      pivot: {x: 0.4029674, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc26853b2128f2e20800000000000000
+      internalID: 3328021666480022223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_2
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 258
+        height: 377
+      alignment: 9
+      pivot: {x: 0.52053475, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988cad408224b6a70800000000000000
+      internalID: 8821217034782820489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_3
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 309
+        height: 371
+      alignment: 9
+      pivot: {x: 0.4742815, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c7ff5a457302a480800000000000000
+      internalID: -8889538912182077497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_4
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 0
+        width: 233
+        height: 371
+      alignment: 9
+      pivot: {x: 0.61369044, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0a3438debc84f10800000000000000
+      internalID: 2254275834468868317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_5
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 0
+        width: 375
+        height: 353
+      alignment: 9
+      pivot: {x: 0.49293554, y: 0.5000002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311a7f5342b425890800000000000000
+      internalID: -7470826212957904621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_6
+      rect:
+        serializedVersion: 2
+        x: 2175
+        y: 0
+        width: 355
+        height: 332
+      alignment: 9
+      pivot: {x: 0.41791785, y: 0.4999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19bf72ee84937570800000000000000
+      internalID: 8463271466165582108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_7
+      rect:
+        serializedVersion: 2
+        x: 2566
+        y: 0
+        width: 396
+        height: 279
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a3f6325434e59f0800000000000000
+      internalID: -477870546228397423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_8
+      rect:
+        serializedVersion: 2
+        x: 3017
+        y: 0
+        width: 350
+        height: 297
+      alignment: 9
+      pivot: {x: 0.5378425, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d64fc4c86aa32f520800000000000000
+      internalID: 2734312410760148077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_9
+      rect:
+        serializedVersion: 2
+        x: 3479
+        y: 0
+        width: 318
+        height: 372
+      alignment: 9
+      pivot: {x: 0.6166201, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2a98a3c25a1b5a0800000000000000
+      internalID: -6507238377194413369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_10
+      rect:
+        serializedVersion: 2
+        x: 3858
+        y: 0
+        width: 312
+        height: 409
+      alignment: 9
+      pivot: {x: 0.6273538, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5f375a3a2522f30800000000000000
+      internalID: 4549289436406609406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: baduWalk_11
+      rect:
+        serializedVersion: 2
+        x: 4253
+        y: 0
+        width: 272
+        height: 447
+      alignment: 9
+      pivot: {x: 0.58765006, y: 0.50000006}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6970dbf3967ec1ec0800000000000000
+      internalID: -3594743963321563242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bbf87ad267a60d342849a714b93e794e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      baduWalk_0: -6737066352917203558
+      baduWalk_1: 3328021666480022223
+      baduWalk_10: 4549289436406609406
+      baduWalk_11: -3594743963321563242
+      baduWalk_2: 8821217034782820489
+      baduWalk_3: -8889538912182077497
+      baduWalk_4: 2254275834468868317
+      baduWalk_5: -7470826212957904621
+      baduWalk_6: 8463271466165582108
+      baduWalk_7: -477870546228397423
+      baduWalk_8: 2734312410760148077
+      baduWalk_9: -6507238377194413369
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,350 @@
+fileFormatVersion: 2
+guid: c2cb4cec6cd3af246adf6863c8c7eb72
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6862136162737268479
+    second: ataqueGoblinboss2_0
+  - first:
+      213: -7544265587054618685
+    second: ataqueGoblinboss2_1
+  - first:
+      213: -6356083435896416654
+    second: ataqueGoblinboss2_2
+  - first:
+      213: -3716183609231294275
+    second: ataqueGoblinboss2_3
+  - first:
+      213: 2925853005684457708
+    second: ataqueGoblinboss2_4
+  - first:
+      213: 575516395685434672
+    second: ataqueGoblinboss2_5
+  - first:
+      213: -2786362773030123044
+    second: ataqueGoblinboss2_6
+  - first:
+      213: 8381397111438396268
+    second: ataqueGoblinboss2_7
+  - first:
+      213: -2495897624458683782
+    second: ataqueGoblinboss2_8
+  - first:
+      213: 3692546645706316996
+    second: ataqueGoblinboss2_9
+  - first:
+      213: 6501840819839313539
+    second: ataqueGoblinboss2_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1738
+        height: 1089
+      alignment: 9
+      pivot: {x: 0.82861537, y: 0.60341376}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27656a08ac7aac7a0800000000000000
+      internalID: -6356083435896416654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_3
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 0
+        width: 1810
+        height: 1089
+      alignment: 9
+      pivot: {x: 0.82887644, y: 0.6181872}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0c3a352b67d6cc0800000000000000
+      internalID: -3716183609231294275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_4
+      rect:
+        serializedVersion: 2
+        x: 4144
+        y: 0
+        width: 1818
+        height: 1089
+      alignment: 9
+      pivot: {x: 0.83185375, y: 0.59602714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0c4dc8ec7ba9820800000000000000
+      internalID: 2925853005684457708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_5
+      rect:
+        serializedVersion: 2
+        x: 6533
+        y: 0
+        width: 1681
+        height: 1089
+      alignment: 9
+      pivot: {x: 0.8110462, y: 0.58125365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0355e37dc15acf700800000000000000
+      internalID: 575516395685434672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_6
+      rect:
+        serializedVersion: 2
+        x: 8371
+        y: 0
+        width: 1444
+        height: 1089
+      alignment: 9
+      pivot: {x: 0.7841067, y: 0.59602743}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9ca2a12d9d459d0800000000000000
+      internalID: -2786362773030123044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_7
+      rect:
+        serializedVersion: 2
+        x: 10064
+        y: 0
+        width: 1126
+        height: 1421
+      alignment: 9
+      pivot: {x: 0.73046964, y: 0.47169533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b45cc2444b05470800000000000000
+      internalID: 8381397111438396268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_8
+      rect:
+        serializedVersion: 2
+        x: 11504
+        y: 0
+        width: 853
+        height: 1605
+      alignment: 9
+      pivot: {x: 0.6678234, y: 0.3797139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a166a955acc5dd0800000000000000
+      internalID: -2495897624458683782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ataqueGoblinboss2_9
+      rect:
+        serializedVersion: 2
+        x: 12823
+        y: 0
+        width: 918
+        height: 1446
+      alignment: 9
+      pivot: {x: 0.6051507, y: 0.42768067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc92ed3c9f8e3330800000000000000
+      internalID: 3692546645706316996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d38b1d5690e4b2e41b9aea6ad73f76e5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ataqueGoblinboss2_0: -6862136162737268479
+      ataqueGoblinboss2_1: -7544265587054618685
+      ataqueGoblinboss2_10: 6501840819839313539
+      ataqueGoblinboss2_2: -6356083435896416654
+      ataqueGoblinboss2_3: -3716183609231294275
+      ataqueGoblinboss2_4: 2925853005684457708
+      ataqueGoblinboss2_5: 575516395685434672
+      ataqueGoblinboss2_6: -2786362773030123044
+      ataqueGoblinboss2_7: 8381397111438396268
+      ataqueGoblinboss2_8: -2495897624458683782
+      ataqueGoblinboss2_9: 3692546645706316996
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

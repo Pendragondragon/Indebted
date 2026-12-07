@@ -1,0 +1,442 @@
+fileFormatVersion: 2
+guid: 26fb88cdbbe23fa47aae0965ac10d52a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4758846436224334927
+    second: goblinBossIdle_0
+  - first:
+      213: -4672906174270680466
+    second: goblinBossIdle_1
+  - first:
+      213: 8393522998363618104
+    second: goblinBossIdle_2
+  - first:
+      213: -3568756036958100070
+    second: goblinBossIdle_3
+  - first:
+      213: 2853313057229554251
+    second: goblinBossIdle_4
+  - first:
+      213: -2281465026975433006
+    second: goblinBossIdle_5
+  - first:
+      213: 2651507763791216546
+    second: goblinBossIdle_6
+  - first:
+      213: -3655072114951053404
+    second: goblinBossIdle_7
+  - first:
+      213: -2105137726434166674
+    second: goblinBossIdle_8
+  - first:
+      213: -8332149862927456179
+    second: goblinBossIdle_9
+  - first:
+      213: 334069901415393686
+    second: goblinBossIdle_10
+  - first:
+      213: 8013646195551810237
+    second: goblinBossIdle_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: goblinBossIdle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 834
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.5318755, y: 0.5084636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cf8cbce91da0240800000000000000
+      internalID: 4758846436224334927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_1
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 0
+        width: 939
+        height: 1047
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62ddd5b790862fb0800000000000000
+      internalID: -4672906174270680466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_2
+      rect:
+        serializedVersion: 2
+        x: 2153
+        y: 0
+        width: 948
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.4719573, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83bf88b32b8cb7470800000000000000
+      internalID: 8393522998363618104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_3
+      rect:
+        serializedVersion: 2
+        x: 3274
+        y: 0
+        width: 1180
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.6426832, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95e41fda4b397ec0800000000000000
+      internalID: -3568756036958100070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_4
+      rect:
+        serializedVersion: 2
+        x: 4750
+        y: 0
+        width: 1062
+        height: 1043
+      alignment: 9
+      pivot: {x: 0.6668809, y: 0.5000002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b42c629ab11099720800000000000000
+      internalID: 2853313057229554251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_5
+      rect:
+        serializedVersion: 2
+        x: 6073
+        y: 0
+        width: 1147
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.6545131, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2def6ab45ab9650e0800000000000000
+      internalID: -2281465026975433006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_6
+      rect:
+        serializedVersion: 2
+        x: 7392
+        y: 0
+        width: 1365
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.64282066, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af37fb434c0cc420800000000000000
+      internalID: 2651507763791216546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_7
+      rect:
+        serializedVersion: 2
+        x: 9017
+        y: 0
+        width: 1347
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.677622, y: 0.5000002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4af18efd643964dc0800000000000000
+      internalID: -3655072114951053404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_8
+      rect:
+        serializedVersion: 2
+        x: 10466
+        y: 0
+        width: 1180
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.6351736, y: 0.5000002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e683e9c246c09c2e0800000000000000
+      internalID: -2105137726434166674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_9
+      rect:
+        serializedVersion: 2
+        x: 12057
+        y: 0
+        width: 948
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.4813052, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48a3e468d14e5c80800000000000000
+      internalID: -8332149862927456179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_10
+      rect:
+        serializedVersion: 2
+        x: 13187
+        y: 0
+        width: 991
+        height: 1047
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699a30c2ecad2a400800000000000000
+      internalID: 334069901415393686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossIdle_11
+      rect:
+        serializedVersion: 2
+        x: 14303
+        y: 0
+        width: 834
+        height: 1047
+      alignment: 9
+      pivot: {x: 0.5425004, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2b689b1c0363f60800000000000000
+      internalID: 8013646195551810237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: da273d5c4f2b56c468e433015a0a1c4e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      goblinBossIdle_0: 4758846436224334927
+      goblinBossIdle_1: -4672906174270680466
+      goblinBossIdle_10: 334069901415393686
+      goblinBossIdle_11: 8013646195551810237
+      goblinBossIdle_2: 8393522998363618104
+      goblinBossIdle_3: -3568756036958100070
+      goblinBossIdle_4: 2853313057229554251
+      goblinBossIdle_5: -2281465026975433006
+      goblinBossIdle_6: 2651507763791216546
+      goblinBossIdle_7: -3655072114951053404
+      goblinBossIdle_8: -2105137726434166674
+      goblinBossIdle_9: -8332149862927456179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

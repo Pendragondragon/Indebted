@@ -157,6 +157,7 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
+        animator.SetTrigger("Death");
         if (rb != null)
         {
             rb.simulated = false;
@@ -169,7 +170,7 @@ public class Enemy : MonoBehaviour
         }
         
         enabled = false;
-        Destroy(gameObject, 0.5f);
+        Destroy(gameObject, 2.5f);
     }
     
     

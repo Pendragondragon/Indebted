@@ -4439,6 +4439,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: speed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1488871008}
@@ -4529,6 +4533,22 @@ PrefabInstance:
     - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Size.x
+      value: 90.32114
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Size.y
+      value: 1.6558328
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Offset.x
+      value: -21.069778
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.5530566
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

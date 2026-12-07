@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 8929219afa305f14cbf879c8080eee70
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5537263241898687237
+    second: goblinBossWalk_0
+  - first:
+      213: -2470712776830845803
+    second: goblinBossWalk_1
+  - first:
+      213: 7117620521533987227
+    second: goblinBossWalk_2
+  - first:
+      213: 942524331375037977
+    second: goblinBossWalk_3
+  - first:
+      213: 4800849819394380015
+    second: goblinBossWalk_4
+  - first:
+      213: 136820919400393237
+    second: goblinBossWalk_5
+  - first:
+      213: -7435350364194053432
+    second: goblinBossWalk_6
+  - first:
+      213: 4860201589722947282
+    second: goblinBossWalk_7
+  - first:
+      213: -3450467169116719546
+    second: goblinBossWalk_8
+  - first:
+      213: -8264686553988636188
+    second: goblinBossWalk_9
+  - first:
+      213: -8895753855392637424
+    second: goblinBossWalk_10
+  - first:
+      213: -4931307135787713807
+    second: goblinBossWalk_11
+  - first:
+      213: 4998872258676113320
+    second: goblinBossWalk_12
+  - first:
+      213: -6543307162492221145
+    second: goblinBossWalk_13
+  - first:
+      213: -7136560049732245657
+    second: goblinBossWalk_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: goblinBossWalk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1272
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.3566569, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bf231b49f48dc40800000000000000
+      internalID: 5537263241898687237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_1
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 0
+        width: 1043
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.32518467, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c7af2e1d346bdd0800000000000000
+      internalID: -2470712776830845803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_2
+      rect:
+        serializedVersion: 2
+        x: 2438
+        y: 0
+        width: 983
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.30523986, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b995010572ed6c260800000000000000
+      internalID: 7117620521533987227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_3
+      rect:
+        serializedVersion: 2
+        x: 3481
+        y: 0
+        width: 831
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.37932226, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91e85cbb2e4841d00800000000000000
+      internalID: 942524331375037977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_4
+      rect:
+        serializedVersion: 2
+        x: 4368
+        y: 0
+        width: 964
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.30140123, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe01009897b00a240800000000000000
+      internalID: 4800849819394380015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_5
+      rect:
+        serializedVersion: 2
+        x: 5398
+        y: 0
+        width: 1061
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.3109652, y: 0.48333332}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ae3bab6e516e100800000000000000
+      internalID: 136820919400393237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_6
+      rect:
+        serializedVersion: 2
+        x: 6483
+        y: 0
+        width: 1053
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.3095281, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c264a9ec3450d890800000000000000
+      internalID: -7435350364194053432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_7
+      rect:
+        serializedVersion: 2
+        x: 7592
+        y: 0
+        width: 708
+        height: 1094
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de993c6897e27340800000000000000
+      internalID: 4860201589722947282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_8
+      rect:
+        serializedVersion: 2
+        x: 8356
+        y: 0
+        width: 707
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.6160521, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64676ab146a7d10d0800000000000000
+      internalID: -3450467169116719546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_9
+      rect:
+        serializedVersion: 2
+        x: 9179
+        y: 0
+        width: 855
+        height: 1094
+      alignment: 9
+      pivot: {x: 0.6279525, y: 0.49999994}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e16f890e5fed4d80800000000000000
+      internalID: -8264686553988636188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_10
+      rect:
+        serializedVersion: 2
+        x: 10138
+        y: 0
+        width: 1010
+        height: 1059
+      alignment: 9
+      pivot: {x: 0.77079016, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e9200100feb8480800000000000000
+      internalID: -8895753855392637424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_11
+      rect:
+        serializedVersion: 2
+        x: 11236
+        y: 0
+        width: 1039
+        height: 1059
+      alignment: 9
+      pivot: {x: 0.74568206, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa3605894a709bb0800000000000000
+      internalID: -4931307135787713807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_12
+      rect:
+        serializedVersion: 2
+        x: 12379
+        y: 0
+        width: 1061
+        height: 1059
+      alignment: 9
+      pivot: {x: 0.6890334, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8afb1f785df8f5540800000000000000
+      internalID: 4998872258676113320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_13
+      rect:
+        serializedVersion: 2
+        x: 13617
+        y: 0
+        width: 1029
+        height: 1059
+      alignment: 9
+      pivot: {x: 0.67719245, y: 0.5000001}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729c16bbdc08135a0800000000000000
+      internalID: -6543307162492221145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: goblinBossWalk_14
+      rect:
+        serializedVersion: 2
+        x: 14740
+        y: 0
+        width: 833
+        height: 1049
+      alignment: 9
+      pivot: {x: 0.5984968, y: 0.49999988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76727752278d5fc90800000000000000
+      internalID: -7136560049732245657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 728e2133859d6994087901560ed25396
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      goblinBossWalk_0: 5537263241898687237
+      goblinBossWalk_1: -2470712776830845803
+      goblinBossWalk_10: -8895753855392637424
+      goblinBossWalk_11: -4931307135787713807
+      goblinBossWalk_12: 4998872258676113320
+      goblinBossWalk_13: -6543307162492221145
+      goblinBossWalk_14: -7136560049732245657
+      goblinBossWalk_2: 7117620521533987227
+      goblinBossWalk_3: 942524331375037977
+      goblinBossWalk_4: 4800849819394380015
+      goblinBossWalk_5: 136820919400393237
+      goblinBossWalk_6: -7435350364194053432
+      goblinBossWalk_7: 4860201589722947282
+      goblinBossWalk_8: -3450467169116719546
+      goblinBossWalk_9: -8264686553988636188
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

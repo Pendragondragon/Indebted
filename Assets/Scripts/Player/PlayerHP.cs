@@ -81,7 +81,7 @@ public class PlayerHP : MonoBehaviour
         {
             if (NarrativeManager.Instance.IsFinalCombat())
             {
-                return;
+                NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
             }
             
             isDead = true;

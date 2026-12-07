@@ -1320,7 +1320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -5594,95 +5594,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1001 &2000462156
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1169943978}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: uses_dash
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: health_text
-      value: 
-      objectReference: {fileID: 970649091}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: attack_range
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: health_panel
-      value: 
-      objectReference: {fileID: 129890099}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: attack_damage
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: health_slider
-      value: 
-      objectReference: {fileID: 129890101}
-    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: player_health
-      value: 
-      objectReference: {fileID: 1680885291}
-    - target: {fileID: 3885525124956927355, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_Name
-      value: Badu
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -25.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -23.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6140001160359842377, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
 --- !u!1 &2027475018
 GameObject:
   m_ObjectHideFlags: 0
@@ -6227,6 +6138,103 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107772505}
   m_CullTransparentMesh: 1
+--- !u!1001 &6964152668212965726
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -25.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -23.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 370361711368747065, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069257549111016906, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_Size.x
+      value: 84.625725
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069257549111016906, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_Size.y
+      value: 3.6365485
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069257549111016906, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_Offset.x
+      value: -39.319637
+      objectReference: {fileID: 0}
+    - target: {fileID: 4069257549111016906, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_Offset.y
+      value: -2.0150013
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1169943978}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: health_text
+      value: 
+      objectReference: {fileID: 970649091}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: health_panel
+      value: 
+      objectReference: {fileID: 129890099}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: health_slider
+      value: 
+      objectReference: {fileID: 129890101}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: player_health
+      value: 
+      objectReference: {fileID: 1680885291}
+    - target: {fileID: 7348264933988998923, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: m_Name
+      value: Badu
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
 --- !u!1001 &7940520558524947193
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6564,4 +6572,4 @@ SceneRoots:
   - {fileID: 238974231}
   - {fileID: 1238548988}
   - {fileID: 1095868774}
-  - {fileID: 2000462156}
+  - {fileID: 6964152668212965726}
