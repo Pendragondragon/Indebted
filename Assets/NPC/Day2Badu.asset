@@ -23,14 +23,14 @@ MonoBehaviour:
     dialogue_text: '*After the tax collector is gone, Badu wakes up.*'
     is_narrator: 1
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   - dialogue_index: 1
     speaker_name: Badu
     speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     dialogue_text: Ok!
     is_narrator: 1
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   dialogue_choices:
   - dialogue_index: 0
     choices:

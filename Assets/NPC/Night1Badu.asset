@@ -24,21 +24,21 @@ MonoBehaviour:
       this to protect yourself if you can\u2019t sleep *small knife*"
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   - dialogue_index: 1
     speaker_name: Badu
     speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     dialogue_text: "Don\u2019t touch me I hate you "
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   - dialogue_index: 2
     speaker_name: Badu
     speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     dialogue_text: "You\u2019ll pay"
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
-    clip_volume: 0
+    clip_volume: 1
   dialogue_choices:
   - dialogue_index: 0
     choices:

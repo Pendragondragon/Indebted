@@ -14,6 +14,24 @@ public class NPCDialogue : ScriptableObject
     public DialogueLine[] dialogue_lines;
     public DialogueChoice[] dialogue_choices;
     public bool[] end_dialogue_lines;
+
+    public bool TryGetLineByIndex(int targetIndex, out DialogueLine foundLine)
+    {
+        if (dialogue_lines != null)
+        {
+            for (int i = 0; i < dialogue_lines.Length; i++)
+            {
+                if (dialogue_lines[i].dialogue_index == targetIndex)
+                {
+                    foundLine = dialogue_lines[i];
+                    return true;
+                }
+            }
+        }
+
+        foundLine = default;
+        return false;
+    }
 }
 
 [System.Serializable]

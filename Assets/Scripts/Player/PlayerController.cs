@@ -10,7 +10,13 @@ public class PlayerController : MonoBehaviour
     public PlyActions actions;
     private float speed;
     private float jump_force;
+    [SerializeField] private AudioSource audioSourceJump;
+    [SerializeField] private AudioClip jumpAudio;
+    
     private float move;
+    [SerializeField] private AudioSource audioSourceMove;
+    [SerializeField] private AudioClip moveAudio;
+
     private Rigidbody2D rb;
     private BoxCollider2D box_col;
     
@@ -23,19 +29,26 @@ public class PlayerController : MonoBehaviour
     public float ground_check_radius;
     private LayerMask ground_layer;
     private bool is_grounded;
+
     private bool is_attacking;
-    
+    [SerializeField] private AudioSource audioSourceAttack;
+    [SerializeField] private AudioClip attackAudio;
+
     private bool can_dash;
     private bool is_dashing;
     private float dashing_power;
     private float dashing_time;
     private float dashing_cooldown;
+    [SerializeField] private Cooldown dash_cooldown_ui;
     private TrailRenderer dash_trail;
+    [SerializeField] private AudioSource audioSourceDash;
+    [SerializeField] private AudioClip dashAudio;
     
     private bool can_griffin_strike;
     private float griffin_strike_cooldown;
-    [SerializeField] private Cooldown dash_cooldown_ui;
     [SerializeField] private Cooldown strike_cooldown_ui;
+    [SerializeField] private AudioSource audioSourceGS;
+    [SerializeField] private AudioClip gsAudio;
     
     private Animator animator;
     private Combat combat;
@@ -178,6 +191,11 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("IsRunning", false);
         }
+
+        if (audioSourceMove != null && moveAudio != null)
+        {
+            audioSourceMove.PlayOneShot(moveAudio);
+        }
     }
     
     void Jumping(InputAction.CallbackContext ctx)
@@ -189,6 +207,11 @@ public class PlayerController : MonoBehaviour
         {
             CutJump();
         }
+
+        if (audioSourceJump != null && jumpAudio != null)
+        {
+            audioSourceJump.PlayOneShot(jumpAudio);
+        }
     }
 
     void Attacking(InputAction.CallbackContext ctx)
@@ -197,6 +220,11 @@ public class PlayerController : MonoBehaviour
         {
             is_attacking = true;
             animator.SetBool("IsAttacking", true);
+        }
+
+        if (audioSourceAttack != null && attackAudio != null)
+        {
+            audioSourceAttack.PlayOneShot(attackAudio);
         }
     }
 
@@ -210,6 +238,11 @@ public class PlayerController : MonoBehaviour
             }
             StartCoroutine(Dash());
         }
+
+        if (audioSourceDash != null && dashAudio != null)
+        {
+            audioSourceDash.PlayOneShot(dashAudio);
+        }
     }
 
     void UsingGriffinStrike(InputAction.CallbackContext ctx)
@@ -221,6 +254,11 @@ public class PlayerController : MonoBehaviour
                 return;
             }
             StartCoroutine(GriffinStrike());
+        }
+
+        if (audioSourceGS != null && gsAudio != null)
+        {
+            audioSourceGS.PlayOneShot(gsAudio);
         }
     }
 
