@@ -232,6 +232,9 @@ public class NarrativeManager : MonoBehaviour
     {
         current_ending = ending;
         Time.timeScale = 1f;
+
+        current_story = Story.Day1TaxCollector;
+
         SceneManager.LoadScene(ending_scene);
     }
 
