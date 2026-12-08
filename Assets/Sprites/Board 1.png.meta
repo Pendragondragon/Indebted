@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9a58767015f2604459921a8ef1d53827
+guid: ab840ead177521243a8c942c1255b1c7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5988896432366170147
-    second: Contract 1_0
+      213: 1971373418195114960
+    second: Board 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Contract 1_0
+      name: Board 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3203acf1395dc1350800000000000000
-      internalID: 5988896432366170147
+      spriteID: 0dbda27dda9bb5b10800000000000000
+      internalID: 1971373418195114960
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Contract 1_0: 5988896432366170147
+      Board 1_0: 1971373418195114960
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
