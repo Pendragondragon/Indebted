@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class TransitionController : MonoBehaviour
+public class CircleWipeController : MonoBehaviour
 {
-    public static TransitionController Instance;
+    public static CircleWipeController Instance;
     
     private Animator animator;
     
@@ -17,12 +17,6 @@ public class TransitionController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
     
-
-    public void ToMainMenu()
-    {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
-    }
 
     public void LoadWithCircleWipe(string scene_name)
     {

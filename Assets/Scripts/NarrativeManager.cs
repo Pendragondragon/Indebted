@@ -112,7 +112,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night1_badu);
                 break;
             case Story.Night1Combat:
-                TransitionController.Instance.LoadWithCircleWipe(night1_scene);
+                CircleWipeController.Instance.LoadWithCircleWipe(night1_scene);
                 break;
             case Story.Night1Ending:
                 StartDialogue(night1_ending);
@@ -130,7 +130,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night2);
                 break;
             case Story.Night2Combat:
-                TransitionController.Instance.LoadWithCircleWipe(night2_scene);
+                CircleWipeController.Instance.LoadWithCircleWipe(night2_scene);
                 break;    
             case Story.Night2Ending:
                 StartDialogue(night2_ending);
@@ -145,7 +145,7 @@ public class NarrativeManager : MonoBehaviour
                 StartDialogue(night3);
                 break;
             case Story.Night3Combat:
-                TransitionController.Instance.LoadWithCircleWipe(night3_scene);
+                CircleWipeController.Instance.LoadWithCircleWipe(night3_scene);
                 break;
             case Story.Night3Final:
                 StartDialogue(night3_final);
@@ -225,7 +225,7 @@ public class NarrativeManager : MonoBehaviour
                 return;
         }
 
-        TransitionController.Instance.LoadWithCircleWipe(dialogue_scene);
+        CircleWipeController.Instance.LoadWithCircleWipe(dialogue_scene);
     }
 
     public void StartEnding(Endings ending)

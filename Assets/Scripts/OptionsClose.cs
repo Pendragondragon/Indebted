@@ -5,6 +5,6 @@ public class OptionsClose : MonoBehaviour
 {
     public void MainMenuScene()
     {
-        TransitionController.Instance.LoadWithCircleWipe("MainMenu");
+        CircleWipeController.Instance.LoadWithCircleWipe("MainMenu");
     }
 }

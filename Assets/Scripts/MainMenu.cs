@@ -5,12 +5,12 @@ public class MainMenu : MonoBehaviour
 {
     public void LoadDialogueScene()
     {
-        TransitionController.Instance.LoadWithCircleWipe("DialogueScene");
+        CircleWipeController.Instance.LoadWithCircleWipe("DialogueScene");
     }
 
     public void LoadOptionsScene()
     {
-        TransitionController.Instance.LoadWithCircleWipe("OptionMenu");
+        CircleWipeController.Instance.LoadWithCircleWipe("OptionMenu");
     }
 
     public void QuitGame()
