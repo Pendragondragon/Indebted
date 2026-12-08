@@ -13,6 +13,11 @@ public class MainMenu : MonoBehaviour
         CircleWipeController.Instance.LoadWithCircleWipe("OptionMenu");
     }
 
+    public void LoadOCreditsScene()
+    {
+        CircleWipeController.Instance.LoadWithCircleWipe("CreditsMenu");
+    }
+
     public void QuitGame()
     {
     #if UNITY_EDITOR
