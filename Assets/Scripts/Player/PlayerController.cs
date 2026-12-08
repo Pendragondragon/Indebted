@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private AudioClip jumpAudio;
     
     private float move;
+    private bool can_move;
     [SerializeField] private AudioSource audioSourceMove;
     [SerializeField] private AudioClip moveAudio;
 
@@ -29,7 +30,7 @@ public class PlayerController : MonoBehaviour
     public float ground_check_radius;
     private LayerMask ground_layer;
     private bool is_grounded;
-
+    
     private bool is_attacking;
     [SerializeField] private AudioSource audioSourceAttack;
     [SerializeField] private AudioClip attackAudio;
@@ -137,6 +138,7 @@ public class PlayerController : MonoBehaviour
         dashing_cooldown = 2.0f;
         can_dash = true;
         can_griffin_strike = true;
+        can_move = true;
         griffin_strike_cooldown = 4.0f;
         if (rb != null)
         {
@@ -152,6 +154,13 @@ public class PlayerController : MonoBehaviour
     {
         if (is_dashing)
         {
+            return;
+        }
+
+        if (!can_move)
+        {
+            move = 0f;
+            animator.SetBool("IsRunning", false);
             return;
         }
 
@@ -178,6 +187,13 @@ public class PlayerController : MonoBehaviour
 
     void Movement(InputAction.CallbackContext ctx)
     {
+        if (!can_move)
+        {
+            move = 0f;
+            animator.SetBool("IsRunning", false);
+            return;
+        }
+        
         Vector3 scale = transform.localScale;
         move = ctx.ReadValue<Vector2>().x;
 
@@ -216,10 +232,9 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat != null && !is_attacking && !PauseController.IsGamePaused && !menu.is_menu_open)
+        if (ctx.performed && combat != null && is_grounded && !is_attacking && !PauseController.IsGamePaused && can_move && !menu.is_menu_open)
         {
-            is_attacking = true;
-            animator.SetBool("IsAttacking", true);
+            StartCoroutine(Attack());
         }
 
         if (audioSourceAttack != null && attackAudio != null)
@@ -230,7 +245,7 @@ public class PlayerController : MonoBehaviour
 
     void Dashing(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && can_dash && !PauseController.IsGamePaused && !menu.is_menu_open)
+        if (ctx.performed && can_dash && is_grounded && !PauseController.IsGamePaused && can_move && !menu.is_menu_open)
         {
             if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash))
             {
@@ -247,7 +262,7 @@ public class PlayerController : MonoBehaviour
 
     void UsingGriffinStrike(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && !PauseController.IsGamePaused && !is_dashing && can_griffin_strike && !menu.is_menu_open)
+        if (ctx.performed && !PauseController.IsGamePaused && can_move && is_grounded && !is_dashing && can_griffin_strike && !menu.is_menu_open)
         {
             if (!Skills.Instance.IsUnlocked(Skills.Skill.GriffinStrike))
             {
@@ -307,11 +322,16 @@ public class PlayerController : MonoBehaviour
         }
         
     }
-
-    public void OnAttackAnimationFinished()
+    
+    private IEnumerator Attack()
     {
+        is_attacking = true;
+        can_move = false;
+        animator.SetBool("IsAttacking", true);
+        yield return new WaitForSeconds(0.1f);
         is_attacking = false;
         animator.SetBool("IsAttacking", false);
+        can_move = true;
     }
     
     private IEnumerator Dash()
@@ -320,7 +340,8 @@ public class PlayerController : MonoBehaviour
         {
             yield break;
         }
-        
+
+        can_move = false;
         can_dash = false;
         is_dashing = true;
         
@@ -344,6 +365,8 @@ public class PlayerController : MonoBehaviour
         rb.gravityScale = original_gravity;
         dash_trail.emitting  = false;
         is_dashing = false;
+        yield return new WaitForSeconds(dashing_time);
+        can_move =  true;
         yield return new WaitForSeconds(dashing_cooldown);
         can_dash = true;
 
@@ -357,11 +380,12 @@ public class PlayerController : MonoBehaviour
         }
         
         can_griffin_strike = false;
+        can_move = false;
         strike_cooldown_ui.StartCooldown(griffin_strike_cooldown);
-        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("IsGriffinStriking", true);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1.1f);
         animator.SetBool("IsGriffinStriking", false);
+        can_move = true;
         yield return new WaitForSeconds(griffin_strike_cooldown);
         can_griffin_strike = true;
     }

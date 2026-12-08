@@ -1,37 +1,37 @@
 fileFormatVersion: 2
-guid: b374ab355ebe0414fbf51f8a9003e0ae
+guid: 011c75510f7ea29499345e8b2f9e396d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6017132089964116820
-    second: morteGoblin_0
+      213: 7264749932897001254
+    second: GoblinDeath_0
   - first:
-      213: 6770982663895076123
-    second: morteGoblin_1
+      213: 7719655533578980898
+    second: GoblinDeath_1
   - first:
-      213: 7960341649199751164
-    second: morteGoblin_2
+      213: 8015956545635888607
+    second: GoblinDeath_2
   - first:
-      213: -7990858955756168483
-    second: morteGoblin_3
+      213: 2851477063956131496
+    second: GoblinDeath_3
   - first:
-      213: 8526473994498795994
-    second: morteGoblin_4
+      213: -4122015349980614039
+    second: GoblinDeath_4
   - first:
-      213: 1296529715446090663
-    second: morteGoblin_5
+      213: 703463474102290270
+    second: GoblinDeath_5
   - first:
-      213: 4226142910871128847
-    second: morteGoblin_6
+      213: -8336900217887061395
+    second: GoblinDeath_6
   - first:
-      213: 7619640534216298715
-    second: morteGoblin_7
+      213: -4379765090374020241
+    second: GoblinDeath_7
   - first:
-      213: 3816442191376839107
-    second: morteGoblin_8
+      213: 951913072434488506
+    second: GoblinDeath_8
   - first:
-      213: 709219788509543468
-    second: morteGoblin_9
+      213: -3938504503350236852
+    second: GoblinDeath_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,73 +140,73 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: morteGoblin_0
+      name: GoblinDeath_0
       rect:
         serializedVersion: 2
         x: 1063
         y: 0
-        width: 874
+        width: 872
         height: 404
       alignment: 9
-      pivot: {x: 0.37643746, y: 0.83153594}
+      pivot: {x: 0.3498041, y: 0.6572865}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ca4c51b8e3ade7ca0800000000000000
-      internalID: -6017132089964116820
+      spriteID: 62f5e5cd29391d460800000000000000
+      internalID: 7264749932897001254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: morteGoblin_1
+      name: GoblinDeath_1
       rect:
         serializedVersion: 2
-        x: 2083
+        x: 2080
         y: 0
-        width: 681
-        height: 503
+        width: 691
+        height: 499
       alignment: 9
-      pivot: {x: 0.4898784, y: 0.37200758}
+      pivot: {x: 0.48337406, y: 0.37522268}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b1d4bcdcbdc57fd50800000000000000
-      internalID: 6770982663895076123
+      spriteID: 22e8a5baec9b12b60800000000000000
+      internalID: 7719655533578980898
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: morteGoblin_3
+      name: GoblinDeath_3
       rect:
         serializedVersion: 2
-        x: 2794
+        x: 2796
         y: 0
         width: 451
         height: 598
       alignment: 9
-      pivot: {x: 0.55094796, y: 0.42315266}
+      pivot: {x: 0.52547455, y: 0.5000002}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dda97ebfd14ca1190800000000000000
-      internalID: -7990858955756168483
+      spriteID: 8ae674a284b729720800000000000000
+      internalID: 2851477063956131496
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: morteGoblin_5
+      name: GoblinDeath_5
       rect:
         serializedVersion: 2
         x: 3358
@@ -214,59 +214,59 @@ TextureImporter:
         width: 229
         height: 568
       alignment: 9
-      pivot: {x: 0.6204061, y: 0.5000001}
+      pivot: {x: 0.6003386, y: 0.5000001}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ab07e928e23ef110800000000000000
-      internalID: 1296529715446090663
+      spriteID: e5744567d4433c900800000000000000
+      internalID: 703463474102290270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: morteGoblin_6
+      name: GoblinDeath_6
       rect:
         serializedVersion: 2
         x: 3697
         y: 0
         width: 228
         height: 394
-      alignment: 9
-      pivot: {x: 0.6007787, y: 0.50000024}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f0b428c169646aa30800000000000000
-      internalID: 4226142910871128847
+      spriteID: d6a07f03c616d4c80800000000000000
+      internalID: -8336900217887061395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: morteGoblin_7
+      name: GoblinDeath_7
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 963
+        width: 951
         height: 259
       alignment: 9
-      pivot: {x: 0.3735411, y: 1.0617021}
+      pivot: {x: 0.29704508, y: 1.0470812}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd0512ef1b66eb960800000000000000
-      internalID: 7619640534216298715
+      spriteID: f639994fad2f733c0800000000000000
+      internalID: -4379765090374020241
       vertices: []
       indices: 
       edges: []
@@ -275,7 +275,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c1c5345e0375ab248968c65cae117f38
+    spriteID: 53e087e20ebd6ad47bd3dbdab0fd9eba
     internalID: 0
     vertices: []
     indices: 
@@ -285,16 +285,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      morteGoblin_0: -6017132089964116820
-      morteGoblin_1: 6770982663895076123
-      morteGoblin_2: 7960341649199751164
-      morteGoblin_3: -7990858955756168483
-      morteGoblin_4: 8526473994498795994
-      morteGoblin_5: 1296529715446090663
-      morteGoblin_6: 4226142910871128847
-      morteGoblin_7: 7619640534216298715
-      morteGoblin_8: 3816442191376839107
-      morteGoblin_9: 709219788509543468
+      GoblinDeath_0: 7264749932897001254
+      GoblinDeath_1: 7719655533578980898
+      GoblinDeath_2: 8015956545635888607
+      GoblinDeath_3: 2851477063956131496
+      GoblinDeath_4: -4122015349980614039
+      GoblinDeath_5: 703463474102290270
+      GoblinDeath_6: -8336900217887061395
+      GoblinDeath_7: -4379765090374020241
+      GoblinDeath_8: 951913072434488506
+      GoblinDeath_9: -3938504503350236852
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

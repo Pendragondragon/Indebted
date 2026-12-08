@@ -1,19 +1,13 @@
 fileFormatVersion: 2
-guid: e890168ffbb07534bb076093b2d1ce95
+guid: 648c2b0ae0a4f974ea673ebc49e29544
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2643665694843358594
-    second: morteGoblinBoss2_0
+      213: 3452003437791708593
+    second: Rock_0
   - first:
-      213: -6563472879920561744
-    second: morteGoblinBoss2_1
-  - first:
-      213: -1459293133647760983
-    second: morteGoblinBoss2_2
-  - first:
-      213: -6377404125079427130
-    second: morteGoblinBoss2_3
+      213: 709247535313551666
+    second: Rock_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -122,45 +116,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: morteGoblinBoss2_0
+      name: Rock_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 2870
-        height: 565
-      alignment: 9
-      pivot: {x: 0.28581282, y: 1.0268152}
+        width: 230
+        height: 195
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e72b9f9ae00df4bd0800000000000000
-      internalID: -2643665694843358594
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: morteGoblinBoss2_2
-      rect:
-        serializedVersion: 2
-        x: 3370
-        y: 0
-        width: 2735
-        height: 626
-      alignment: 9
-      pivot: {x: 0.3052956, y: 1.0081158}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9a132c960ac8fbbe0800000000000000
-      internalID: -1459293133647760983
+      spriteID: 1b5800156daf7ef20800000000000000
+      internalID: 3452003437791708593
       vertices: []
       indices: 
       edges: []
@@ -169,7 +141,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8215c054dea47a64eac39a68c6d8fde1
+    spriteID: d2f780c534c04f242b1cc89e6730add0
     internalID: 0
     vertices: []
     indices: 
@@ -179,10 +151,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      morteGoblinBoss2_0: -2643665694843358594
-      morteGoblinBoss2_1: -6563472879920561744
-      morteGoblinBoss2_2: -1459293133647760983
-      morteGoblinBoss2_3: -6377404125079427130
+      Rock_0: 3452003437791708593
+      Rock_1: 709247535313551666
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

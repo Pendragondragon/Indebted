@@ -70,16 +70,24 @@ public class Enemy : MonoBehaviour
     
     private void FixedUpdate()
     {
+        if (knockback.IsStunned())
+        {
+            animator.SetBool("Walking", false);
+            speed = 0.0f;
+        }
+        else
+        {
+            speed = 2.0f;
+            Patrol();
+        }
+        
         Attacking();
         
         if (player_found || taken_damage)
         {
             ChasePlayer();
         }
-        else
-        {
-            Patrol();
-        } 
+        
     }
     
     void Flip()
@@ -92,7 +100,7 @@ public class Enemy : MonoBehaviour
 
     private void Patrol()
     {
-        is_attacking = false;
+        animator.SetBool("Walking", true);
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
         
@@ -106,7 +114,7 @@ public class Enemy : MonoBehaviour
     
     void Attacking()
     { 
-        if (player_check_transform != null)
+        if (player_check_transform != null && !knockback.IsStunned())
         {
             Collider2D player_info = Physics2D.OverlapCircle(player_check_transform.position, player_check_radius, player_check_layer);
             if (player_info != null && player_info.CompareTag("Player"))
@@ -115,7 +123,7 @@ public class Enemy : MonoBehaviour
                 float distance = Mathf.Abs(player_check_transform.position.x - transform.position.x);
                 
                 if (distance <= attack_range && !is_attacking && can_attack)
-                {
+                { 
                     StartCoroutine(AttackPlayer());   
                 }
             }
@@ -128,8 +136,9 @@ public class Enemy : MonoBehaviour
     
     public void TakeDamage(float damageAmount, Vector2 attacker_position)
     {
+        CancelAttack();
         hit_flash.OnDamage();
-        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.5f);
+        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.8f);
         taken_damage = true;
         SetHealth(-damageAmount);
         
@@ -202,6 +211,15 @@ public class Enemy : MonoBehaviour
     public void DamageToPlayer()
     {
         player_health.TakeDamage(attack_damage, transform.position);
+    }
+
+    private void CancelAttack()
+    {
+        StopCoroutine(AttackPlayer());
+        is_attacking = false;
+        can_attack = true;
+        animator.SetBool("Attacking", false);
+
     }
 
     private IEnumerator AttackPlayer()
