@@ -198,7 +198,7 @@ RectTransform:
   m_GameObject: {fileID: 3605788913188898802}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3681234426749303702}
@@ -313,6 +313,10 @@ MonoBehaviour:
   player_check_transform: {fileID: 3207619494707676898}
   player_check_radius: 0
   animator: {fileID: 283659485778689735}
+  audioSourceHurtE: {fileID: 0}
+  hurtEAudio: {fileID: 0}
+  audioSourceAttackE: {fileID: 0}
+  attackEAudio: {fileID: 0}
   player: {fileID: 0}
   player_health: {fileID: 0}
   MaxHealth: 100
@@ -374,7 +378,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 2.7199998, y: 3.5703511}
+  m_Size: {x: 2.12, y: 3.4953358}
   m_Direction: 0
 --- !u!114 &-8172852011799099108
 MonoBehaviour:
@@ -426,7 +430,7 @@ Transform:
   m_GameObject: {fileID: 8344458335414508928}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.05, y: 0.196, z: 0}
+  m_LocalPosition: {x: 0.22, y: 0.196, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
