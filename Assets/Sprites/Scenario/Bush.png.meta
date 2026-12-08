@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: fd7e07ca30bf1074eb200af2d13bde3b
+guid: aae86ab6e5db8ae4b80fb200c9d82d39
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5616254913004763402
-    second: Asset 10_0
-  - first:
-      213: 803607791719490315
-    second: Asset 10_1
-  - first:
-      213: -7523825032533028273
-    second: Asset 10_2
+      213: 4296193443984631328
+    second: Bush_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,35 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Asset 10_0
-      rect:
-        serializedVersion: 2
-        x: 4616
-        y: 390
-        width: 1025
-        height: 216
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a09f0b15612f0fd40800000000000000
-      internalID: 5616254913004763402
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Asset 10_1
+      name: Bush_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 4273
-        height: 217
+        width: 527
+        height: 189
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,30 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b032d24670df62b00800000000000000
-      internalID: 803607791719490315
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Asset 10_2
-      rect:
-        serializedVersion: 2
-        x: 5913
-        y: 0
-        width: 3402
-        height: 217
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f425dafeef0069790800000000000000
-      internalID: -7523825032533028273
+      spriteID: 026e013dc252f9b30800000000000000
+      internalID: 4296193443984631328
       vertices: []
       indices: 
       edges: []
@@ -188,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -198,9 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Asset 10_0: 5616254913004763402
-      Asset 10_1: 803607791719490315
-      Asset 10_2: -7523825032533028273
+      Bush_0: 4296193443984631328
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
