@@ -22,6 +22,8 @@ public class Boss : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private int attack_damage;
     [SerializeField] private float attack_range;
+    [SerializeField] private float attack_time;
+    [SerializeField] private float attack_cooldown;
     
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
@@ -177,10 +179,12 @@ public class Boss : MonoBehaviour
         if (Mathf.Abs(distance) <= attack_range || is_attacking)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            animator.SetBool("Walk", false);
             return;
         }
         
         rb.linearVelocity = new Vector2((turn ? 1 : -1) * speed, rb.linearVelocity.y);
+        animator.SetBool("Walk", true);
         
     }
 
@@ -220,6 +224,7 @@ public class Boss : MonoBehaviour
     {
         is_attacking = true;
         can_attack = false;
+        animator.SetBool("Walk", false);
         animator.SetBool("Attacking", true);
 
         if (audioSourceAttackB != null && attackBAudio != null)
@@ -227,10 +232,10 @@ public class Boss : MonoBehaviour
             audioSourceAttackB.PlayOneShot(attackBAudio);
         }
 
-        yield return new WaitForSeconds(2.20f);
+        yield return new WaitForSeconds(attack_time);
         is_attacking = false;
         animator.SetBool("Attacking", false);
-        yield return new WaitForSeconds(3.0f);
+        yield return new WaitForSeconds(attack_cooldown);
         can_attack  = true;
     }
 
