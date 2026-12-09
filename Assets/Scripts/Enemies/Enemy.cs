@@ -28,7 +28,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private AudioClip attackEAudio;
 
     [SerializeField] private Transform player;
-    private int attack_damage;
+    [SerializeField] private int attack_damage;
     private float attack_range;
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
@@ -53,7 +53,6 @@ public class Enemy : MonoBehaviour
         ground_check_layer = LayerMask.GetMask("Ground");
         player_check_layer = LayerMask.GetMask("Player");
         speed = 2.0f;
-        attack_damage = 5;
         attack_range = 1.8f;
         moving_right = true;
         is_attacking = false;
