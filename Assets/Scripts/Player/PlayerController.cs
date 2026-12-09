@@ -4,6 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
@@ -61,6 +62,8 @@ public class PlayerController : MonoBehaviour
     private bool isRespawning;
 
     [SerializeField] private PlayerHP playerHP;
+
+    private bool isPointerOverUI;
 
     private void EnsureActionsCreated()
     {
@@ -183,6 +186,8 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocityX = move * speed;
         
         ApplyBetterGravity();
+
+        isPointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }
 
     void Movement(InputAction.CallbackContext ctx)
@@ -232,7 +237,10 @@ public class PlayerController : MonoBehaviour
 
     void Attacking(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && combat != null && is_grounded && !is_attacking && !PauseController.IsGamePaused && can_move && !menu.is_menu_open)
+        bool isMenuOpen = menu != null && menu.is_menu_open;
+
+        if (ctx.performed && combat != null && is_grounded && !is_attacking &&
+            !PauseController.IsGamePaused && can_move && !isMenuOpen && !isPointerOverUI)
         {
             StartCoroutine(Attack());
         }

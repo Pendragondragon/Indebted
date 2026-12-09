@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/CreditsMenu.unity
     guid: c3905cf0b2d5cb24983e11a736abef2b
   - enabled: 1
+    path: Assets/Scenes/PlayMenu.unity
+    guid: 9b36877a66e062c40aa70637c26f7fad
+  - enabled: 1
     path: Assets/Scenes/DialogueScene.unity
     guid: 4ae3a93fa288572478526ecb79586b81
   - enabled: 1

@@ -60,7 +60,7 @@ public class PlayMenu : MonoBehaviour
 
         if (scene.name == pendingSaveToApply.savedSceneName && pendingSaveToApply.hasPlayerPosition)
         {
-            PlayerController player = FindObjectOfType<PlayerController>();
+            PlayerController player = FindFirstObjectByType<PlayerController>();
             if (player != null)
             {
                 player.transform.position = new Vector3(
@@ -98,10 +98,8 @@ public class PlayMenu : MonoBehaviour
     public void QuitGame()
     {
     #if UNITY_EDITOR
-        // If it's in the editor, stop the play mode
         UnityEditor.EditorApplication.isPlaying = false;
     #else
-        // If it's in a built game, close the application
         Application.Quit();
     #endif
         Debug.Log("Quit.");

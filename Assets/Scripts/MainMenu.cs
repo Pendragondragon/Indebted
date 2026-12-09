@@ -3,9 +3,9 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public void LoadDialogueScene()
+    public void LoadPlayScene()
     {
-        CircleWipeController.Instance.LoadWithCircleWipe("DialogueScene");
+        CircleWipeController.Instance.LoadWithCircleWipe("PlayMenu");
     }
 
     public void LoadOptionsScene()
@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
         CircleWipeController.Instance.LoadWithCircleWipe("OptionMenu");
     }
 
-    public void LoadOCreditsScene()
+    public void LoadCreditsScene()
     {
         CircleWipeController.Instance.LoadWithCircleWipe("CreditsMenu");
     }

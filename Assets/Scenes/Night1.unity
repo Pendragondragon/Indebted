@@ -4676,6 +4676,13 @@ MonoBehaviour:
   windowedHeight: 720
   optionsSceneName: OptionMenu
   mainMenuSceneName: MainMenu
+  pausePanelObjectName: PausePanel
+  resumeButtonName: ResumeButton
+  saveButtonName: SaveButton
+  controlsButtonName: Controls
+  mainMenuButtonName: MainMenuButton
+  quitButtonName: QuitButton
+  enableDebugLogs: 1
   pausePanel: {fileID: 1112634004}
 --- !u!4 &984334955
 Transform:

@@ -349,7 +349,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 279516889}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: LoadDialogueScene
+        m_MethodName: LoadPlayScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2041,6 +2041,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscapeFullscreen
   windowedWidth: 1280
   windowedHeight: 720
+  optionsSceneName: OptionMenu
+  mainMenuSceneName: MainMenu
+  pausePanelObjectName: PausePanel
+  pausePanel: {fileID: 0}
 --- !u!4 &1807947284
 Transform:
   m_ObjectHideFlags: 0
