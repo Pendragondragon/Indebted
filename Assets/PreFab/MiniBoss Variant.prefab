@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: attack_damage
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 1445736839010664303, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2642179196729243178, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Size.x
       value: 2.28
