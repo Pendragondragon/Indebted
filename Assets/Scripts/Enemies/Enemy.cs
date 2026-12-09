@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour
     private LayerMask player_check_layer;
     [SerializeField] private float player_check_radius;
     [SerializeField] private Transform wall_check_transform;
-    
+    private LayerMask wall_check_layer;
     
     [SerializeField] private Animator animator;
 
@@ -54,6 +54,7 @@ public class Enemy : MonoBehaviour
     {
         ground_check_layer = LayerMask.GetMask("Ground");
         player_check_layer = LayerMask.GetMask("Player");
+        wall_check_layer =  LayerMask.GetMask("Wall");
         speed = 2.0f;
         attack_range = 1.8f;
         moving_right = true;
@@ -104,7 +105,7 @@ public class Enemy : MonoBehaviour
         animator.SetBool("Walking", true);
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
-        RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, Vector2.right, 0.2f, ground_check_layer);
+        RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, Vector2.right, 0.2f, wall_check_layer);
         
         if (ground_info.collider == false)
         {
