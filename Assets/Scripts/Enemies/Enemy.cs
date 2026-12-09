@@ -15,7 +15,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Transform player_check_transform;
     private LayerMask player_check_layer;
     [SerializeField] private float player_check_radius;
-
+    [SerializeField] private Transform wall_check_transform;
+    
+    
     [SerializeField] private Animator animator;
 
     private bool player_found;
@@ -102,13 +104,22 @@ public class Enemy : MonoBehaviour
         animator.SetBool("Walking", true);
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
+        RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, Vector2.right, 0.2f, ground_check_layer);
         
         if (ground_info.collider == false)
         {
             player_found = false;
             taken_damage = false;
             Flip();
-        } 
+        }
+
+        if (wall_info.collider == true)
+        {
+            player_found = false;
+            taken_damage = false;
+            Flip();
+        }
+        
     }
     
     void Attacking()
@@ -245,6 +256,12 @@ public class Enemy : MonoBehaviour
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(player_check_transform.position, player_check_radius);
+        }
+
+        if (wall_check_transform != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawRay(wall_check_transform.position, Vector2.right);
         }
     }
 }

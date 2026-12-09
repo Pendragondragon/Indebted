@@ -203,6 +203,7 @@ RectTransform:
   m_Children:
   - {fileID: 3681234426749303702}
   - {fileID: 3207619494707676898}
+  - {fileID: 3558256644890720349}
   - {fileID: 7300167804484166125}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -296,7 +297,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &2249490088033242600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,12 +313,14 @@ MonoBehaviour:
   ground_check_transform: {fileID: 3681234426749303702}
   player_check_transform: {fileID: 3207619494707676898}
   player_check_radius: 0
+  wall_check_transform: {fileID: 3558256644890720349}
   animator: {fileID: 283659485778689735}
   audioSourceHurtE: {fileID: 0}
   hurtEAudio: {fileID: 0}
   audioSourceAttackE: {fileID: 0}
   attackEAudio: {fileID: 0}
   player: {fileID: 0}
+  attack_damage: 0
   player_health: {fileID: 0}
   MaxHealth: 100
   healthBarEnemy: {fileID: 2203749327459609050}
@@ -377,7 +380,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.043273684, y: -2.231998}
+  m_Offset: {x: -0.06491079, y: -0.628426}
   m_Size: {x: 2.12, y: 3.4953358}
   m_Direction: 0
 --- !u!114 &-8172852011799099108
@@ -405,6 +408,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afbda7fc05c90b949acd409be9d260ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Knockback
+--- !u!1 &7604895333659045971
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3558256644890720349}
+  m_Layer: 6
+  m_Name: WallCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3558256644890720349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7604895333659045971}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.86, y: -0.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 76201595387067276}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8344458335414508928
 GameObject:
   m_ObjectHideFlags: 0

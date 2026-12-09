@@ -124,7 +124,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!70 &2642179196729243178
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -176,14 +176,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiniBoss
   speed: 0
   fight_trigger: {fileID: 7525102298849122234}
+  audioSourceAttackB: {fileID: 0}
+  attackBAudio: {fileID: 0}
   player: {fileID: 0}
   attack_damage: 0
   attack_range: 0
+  attack_time: 0
+  attack_cooldown: 0
   player_health: {fileID: 0}
   MaxHealth: 200
   health_panel: {fileID: 0}
   health_text: {fileID: 0}
   health_slider: {fileID: 0}
+  audioSourceHurtB: {fileID: 0}
+  hurtBAudio: {fileID: 0}
   uses_dash: 0
 --- !u!95 &5687552549904320888
 Animator:

@@ -249,10 +249,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da4ed6d07f272d3469a906de77c4460d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  audioSourceJump: {fileID: 0}
+  jumpAudio: {fileID: 0}
+  audioSourceMove: {fileID: 0}
+  moveAudio: {fileID: 0}
   ground_check_transform: {fileID: 1808263834438423084}
-  ground_check_radius: 0.93
+  ground_check_radius: 0.43
+  audioSourceAttack: {fileID: 0}
+  attackAudio: {fileID: 0}
   dash_cooldown_ui: {fileID: 0}
+  audioSourceDash: {fileID: 0}
+  dashAudio: {fileID: 0}
   strike_cooldown_ui: {fileID: 0}
+  audioSourceGS: {fileID: 0}
+  gsAudio: {fileID: 0}
   menu: {fileID: 0}
   playerHP: {fileID: 0}
 --- !u!95 &3414019443339033949
@@ -289,7 +299,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc16ca55a760b4747828f0776c2aebf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatsController
-  progression_menu: {fileID: 0}
   health: {fileID: 0}
   combat: {fileID: 5236182540870496538}
 --- !u!114 &5236182540870496538
