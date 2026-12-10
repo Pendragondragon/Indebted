@@ -212,7 +212,7 @@ public class ProgressionMenu : MonoBehaviour
         {
             preview_attributes = base_attributes != null ? base_attributes.Clone() : new Attributes();
         }
-
+        
         base_attributes = preview_attributes.Clone();
         starting_points = available_points;
 

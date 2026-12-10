@@ -1461,7 +1461,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1766567969}
         m_TargetAssemblyTypeName: ProgressionMenu, Assembly-CSharp
         m_MethodName: ConfirmChanges
         m_Mode: 1
@@ -1473,7 +1473,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1548432423}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
         m_Mode: 1
@@ -8313,13 +8313,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProgressionMenu
   points_text: {fileID: 0}
   slots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
   stats_slots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
   available_points: 5
   five_point_scenes:
   - Night2
@@ -8799,7 +8799,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1766567969}
         m_TargetAssemblyTypeName: ProgressionMenu, Assembly-CSharp
         m_MethodName: CancelChanges
         m_Mode: 1
@@ -8811,7 +8811,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1548432423}
         m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
         m_MethodName: Play
         m_Mode: 1
