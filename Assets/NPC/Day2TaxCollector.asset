@@ -26,7 +26,7 @@ MonoBehaviour:
     clip_volume: 1
   - dialogue_index: 1
     speaker_name: Tax Collector
-    speaker_sprite: {fileID: 4317148381600032680, guid: d96205f093fb8794496e14a32b65c0b3, type: 3}
+    speaker_sprite: {fileID: -3225121513549288644, guid: d294a6515fbc70f43a9b58242e9a680f, type: 3}
     dialogue_text: "You did well on your last contract, oh you adopted a child. Anyways
       I have another contract for you, there\u2019s a group of goblins nearby outside
       the city, slay them. "

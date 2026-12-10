@@ -26,7 +26,7 @@ MonoBehaviour:
     clip_volume: 1
   - dialogue_index: 1
     speaker_name: Tax Collector
-    speaker_sprite: {fileID: 8854350446823503971, guid: d96205f093fb8794496e14a32b65c0b3, type: 3}
+    speaker_sprite: {fileID: -3225121513549288644, guid: d294a6515fbc70f43a9b58242e9a680f, type: 3}
     dialogue_text: "Very well, only one more contract left and you\u2019re free.
       There\u2019s this goblins approaching the forest, crush them all. "
     is_narrator: 0
@@ -41,7 +41,7 @@ MonoBehaviour:
     clip_volume: 1
   - dialogue_index: 3
     speaker_name: Player
-    speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
+    speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "Badu let\u2019s go to the tavern."
     is_narrator: 1
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}

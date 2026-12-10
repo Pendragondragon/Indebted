@@ -19,7 +19,7 @@ MonoBehaviour:
   dialogue_lines:
   - dialogue_index: 0
     speaker_name: Tax Collector
-    speaker_sprite: {fileID: -4138826484207176711, guid: 9b99c67c78bd14c4fa846cc32b19c565, type: 3}
+    speaker_sprite: {fileID: -3225121513549288644, guid: d294a6515fbc70f43a9b58242e9a680f, type: 3}
     dialogue_text: "You are still owing me a lot of gold ! You are lucky, I\u2019m
       in a good mood today, so I\u2019ll offer you the chance to fulfill a few contracts
       to reduce your debt. You start tomorrow at night in the forest, and you'll

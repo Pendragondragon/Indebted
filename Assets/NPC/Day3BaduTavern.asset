@@ -26,14 +26,14 @@ MonoBehaviour:
     clip_volume: 1
   - dialogue_index: 1
     speaker_name: Badu
-    speaker_sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: "I\u2019ll think about it"
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 2
     speaker_name: Player
-    speaker_sprite: {fileID: 3204480812468917802, guid: 82f18ab3f01b99c4ba0b8591f06a7b9a, type: 3}
+    speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "Let\u2019s train, you need to be stronger to avenge your parents."
     is_narrator: 0
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
