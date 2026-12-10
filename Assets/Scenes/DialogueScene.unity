@@ -198,8 +198,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -268, y: -52}
-  m_SizeDelta: {x: 220, y: 250}
+  m_AnchoredPosition: {x: -213.22, y: -49.359}
+  m_SizeDelta: {x: 329.5585, y: 327.4093}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &418428572
 MonoBehaviour:
@@ -1418,6 +1418,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EscFullscreen
   windowedWidth: 1280
   windowedHeight: 720
+  optionsSceneName: OptionMenu
+  mainMenuSceneName: MainMenu
+  pausePanelObjectName: PausePanel
+  resumeButtonName: Resume
+  saveButtonName: Save
+  controlsButtonName: Controls
+  mainMenuButtonName: MainMenu
+  quitButtonName: Quit
+  enableDebugLogs: 1
   pausePanel: {fileID: 1546735947}
 --- !u!4 &1358988388
 Transform:
