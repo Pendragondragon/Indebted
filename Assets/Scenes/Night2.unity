@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 10772543}
   - component: {fileID: 10772545}
   - component: {fileID: 10772544}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -830,7 +830,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -854,11 +854,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -877,7 +877,7 @@ GameObject:
   - component: {fileID: 55572200}
   - component: {fileID: 55572199}
   - component: {fileID: 55572198}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1846,7 +1846,7 @@ GameObject:
   - component: {fileID: 124289517}
   - component: {fileID: 124289516}
   - component: {fileID: 124289515}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4879,7 +4879,7 @@ GameObject:
   - component: {fileID: 460570250}
   - component: {fileID: 460570249}
   - component: {fileID: 460570248}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5843,7 +5843,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5867,11 +5867,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6589,11 +6589,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -95.4
+      value: 155
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -59.87
+      value: -34.8
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7690,7 +7690,7 @@ GameObject:
   - component: {fileID: 738669947}
   - component: {fileID: 738669948}
   - component: {fileID: 738669949}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9392,7 +9392,7 @@ GameObject:
   - component: {fileID: 875867758}
   - component: {fileID: 875867757}
   - component: {fileID: 875867756}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9626,7 +9626,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 898796820}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: WallPlatform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11461,8 +11461,8 @@ Transform:
   m_GameObject: {fileID: 1070456691}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 201.7, y: 7.9, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalPosition: {x: 202.1119, y: 7.9, z: 0}
+  m_LocalScale: {x: 2.2738, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1034800158}
@@ -11797,7 +11797,7 @@ GameObject:
   - component: {fileID: 1104120302}
   - component: {fileID: 1104120301}
   - component: {fileID: 1104120300}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12439,7 +12439,7 @@ Transform:
   m_GameObject: {fileID: 1169153387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -95.4, y: -55.07, z: -5}
+  m_LocalPosition: {x: 155, y: -30, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12477,7 +12477,7 @@ GameObject:
   - component: {fileID: 1196329183}
   - component: {fileID: 1196329182}
   - component: {fileID: 1196329181}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13147,7 +13147,7 @@ GameObject:
   - component: {fileID: 1219682506}
   - component: {fileID: 1219682505}
   - component: {fileID: 1219682504}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15627,7 +15627,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: b8827daa3a4814c44bd1d2bf88751a06, type: 3}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_range
-      value: 3
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: health_panel
@@ -15635,7 +15635,7 @@ PrefabInstance:
       objectReference: {fileID: 1354248278}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_damage
-      value: 15
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: health_slider
@@ -15711,19 +15711,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Size.x
-      value: 88.83083
+      value: 91.54482
       objectReference: {fileID: 0}
     - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Size.y
-      value: 1.0587275
+      value: 2.609558
       objectReference: {fileID: 0}
     - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Offset.x
-      value: -3.364666
+      value: -4.7216606
       objectReference: {fileID: 0}
     - target: {fileID: 7525102298849122234, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Offset.y
-      value: -0.72604036
+      value: 0.04937482
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15742,7 +15742,7 @@ GameObject:
   - component: {fileID: 1450302976}
   - component: {fileID: 1450302975}
   - component: {fileID: 1450302974}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16512,7 +16512,7 @@ GameObject:
   - component: {fileID: 1493476006}
   - component: {fileID: 1493476005}
   - component: {fileID: 1493476004}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17468,7 +17468,7 @@ Transform:
   m_GameObject: {fileID: 1548046306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -95.399994, y: -55.07, z: -5}
+  m_LocalPosition: {x: 155, y: -30, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17791,7 +17791,7 @@ GameObject:
   - component: {fileID: 1567210255}
   - component: {fileID: 1567210254}
   - component: {fileID: 1567210253}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18087,7 +18087,7 @@ GameObject:
   - component: {fileID: 1570449462}
   - component: {fileID: 1570449461}
   - component: {fileID: 1570449463}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19296,7 +19296,7 @@ GameObject:
   - component: {fileID: 1626318637}
   - component: {fileID: 1626318636}
   - component: {fileID: 1626318635}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22687,7 +22687,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22711,11 +22711,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 1.02
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22844,7 +22844,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22868,11 +22868,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 1.09
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22891,7 +22891,7 @@ GameObject:
   - component: {fileID: 1874291229}
   - component: {fileID: 1874291228}
   - component: {fileID: 1874291227}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23049,7 +23049,7 @@ GameObject:
   - component: {fileID: 1889954210}
   - component: {fileID: 1889954209}
   - component: {fileID: 1889954208}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23480,7 +23480,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1918436133}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: WallPlatfrom2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25429,7 +25429,7 @@ GameObject:
   - component: {fileID: 2080553313}
   - component: {fileID: 2080553312}
   - component: {fileID: 2080553311}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Platform_0 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25587,7 +25587,7 @@ GameObject:
   - component: {fileID: 2081124798}
   - component: {fileID: 2081124797}
   - component: {fileID: 2081124796}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PlatformAndRock_0 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26222,7 +26222,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26246,11 +26246,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 1.07
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26516,7 +26516,7 @@ PrefabInstance:
       objectReference: {fileID: 1328554940}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player_check_radius
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3207619494707676898, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26540,11 +26540,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.29
+      value: 0.97
       objectReference: {fileID: 0}
     - target: {fileID: 3681234426749303702, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.02
+      value: -2.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -40,6 +40,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Badu Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4603486174827299766, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.02
+      objectReference: {fileID: 0}
     - target: {fileID: 5687552549904320888, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: m_Controller
       value: 

@@ -336,7 +336,7 @@ public class PlayerController : MonoBehaviour
         is_attacking = true;
         can_move = false;
         animator.SetBool("IsAttacking", true);
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.05f);
         is_attacking = false;
         animator.SetBool("IsAttacking", false);
         can_move = true;
