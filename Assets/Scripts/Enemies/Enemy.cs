@@ -107,14 +107,7 @@ public class Enemy : MonoBehaviour
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
         RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, Vector2.right, 0.2f, wall_check_layer);
         
-        if (ground_info.collider == false)
-        {
-            player_found = false;
-            taken_damage = false;
-            Flip();
-        }
-
-        if (wall_info.collider == true)
+        if (ground_info.collider == false ||  wall_info.collider == true)
         {
             player_found = false;
             taken_damage = false;
