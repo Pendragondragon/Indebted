@@ -5657,6 +5657,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 603946022}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -7080,6 +7084,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 603946022}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -7372,6 +7380,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 603946022}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
@@ -11895,6 +11907,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 603946022}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -15784,9 +15800,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: speed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 603946022}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: MaxHealth
+      value: 250
+      objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: hurtBAudio
       value: 
@@ -15813,7 +15837,7 @@ PrefabInstance:
       objectReference: {fileID: 1354248278}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_damage
-      value: 10
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: health_slider
@@ -17513,6 +17537,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 603946022}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -17945,6 +17973,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 603946022}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 70
+      objectReference: {fileID: 0}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 

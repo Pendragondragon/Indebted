@@ -136,13 +136,13 @@ public class PlayerController : MonoBehaviour
         fall_multiplier = 1.0f;
         low_jump_multiplier = 1.0f;
         is_attacking = false;
-        dashing_power = 10.0f;
+        dashing_power = 150.0f;
         dashing_time = 0.2f;
-        dashing_cooldown = 2.0f;
+        dashing_cooldown = 5.0f;
         can_dash = true;
         can_griffin_strike = true;
         can_move = true;
-        griffin_strike_cooldown = 4.0f;
+        griffin_strike_cooldown = 10.0f;
         if (rb != null)
         {
             default_gravity_scale = rb.gravityScale;
@@ -253,7 +253,7 @@ public class PlayerController : MonoBehaviour
 
     void Dashing(InputAction.CallbackContext ctx)
     {
-        if (ctx.performed && can_dash && is_grounded && !PauseController.IsGamePaused && can_move && !menu.is_menu_open)
+        if (ctx.performed && can_dash && !PauseController.IsGamePaused && can_move && !menu.is_menu_open)
         {
             if (!Skills.Instance.IsUnlocked(Skills.Skill.Dash))
             {
@@ -444,12 +444,7 @@ public class PlayerController : MonoBehaviour
 
         if (playerHP != null)
         {
-            Debug.Log("Resetting health after respawn");
             playerHP.ResetHealthAfterRespawn();
-        }
-        else
-        {
-            Debug.LogWarning("playerHP reference is missing on PlayerController!");
         }
 
         enabled = true;

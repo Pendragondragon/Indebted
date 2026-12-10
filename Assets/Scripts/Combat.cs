@@ -67,22 +67,29 @@ public class Combat : MonoBehaviour
     public void DashAttack(Transform player)
     {
         Collider2D[] hit_enemies = Physics2D.OverlapCircleAll(player.position, 0.8f, enemy_layer);
-
+        int hits_applied = 0;
+        
         foreach (Collider2D enemy_collider in hit_enemies)
         {
             Enemy enemyScript = enemy_collider.GetComponent<Enemy>();
             Boss boss = enemy_collider.GetComponent<Boss>();
             if (enemyScript != null || boss != null)
             {
-                if (boss != null)
+                if (boss != null && hits_applied < 3)
                 {
                     boss.TakeDamage(dash_damage, transform.position);
+                    hits_applied++;
                 }
                 else
                 {
-                    enemyScript.TakeDamage(dash_damage, transform.position);   
+                    enemyScript.TakeDamage(dash_damage, transform.position);
+                    hits_applied++;
                 }
-                HitStop.Instance.Stop(0.08f);
+
+                if (hits_applied == 1)
+                {
+                    HitStop.Instance.Stop(0.08f);   
+                }
 
                 if (damage_popup != null)
                 {
@@ -106,7 +113,7 @@ public class Combat : MonoBehaviour
                 Boss boss = enemy_collider.GetComponent<Boss>();
                 if (enemyScript != null || boss != null)
                 {
-                    int real_damage = Mathf.RoundToInt(attack_damage * 4.25f);
+                    int real_damage = Mathf.RoundToInt(attack_damage * 2.25f);
                     if (Random.value < crit_chance)
                     {
                         real_damage = Mathf.RoundToInt(real_damage * crit_multiplier);
