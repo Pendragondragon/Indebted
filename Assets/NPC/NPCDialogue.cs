@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "NPCDialogue", menuName = "Scriptable Objects/NPCDialogue")]
 public class NPCDialogue : ScriptableObject
@@ -42,7 +43,8 @@ public struct DialogueLine
     public Sprite speaker_sprite;
     [TextArea(10, 10)] public string dialogue_text;
     public bool is_narrator;
-
+    public Sprite background;
+    
     [Header("Line Audio")]
     public AudioClip clip;
     [Range(0f, 1f)] public float clip_volume;

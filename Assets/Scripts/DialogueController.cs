@@ -11,7 +11,8 @@ public class DialogueController : MonoBehaviour
     public TMP_Text dialogue_text;
     public TMP_Text name_text;
     public Image image;
-
+    public Image image_background;
+    
     public Transform choice_container;
     public GameObject choice_button_prefab;
     
@@ -32,7 +33,7 @@ public class DialogueController : MonoBehaviour
         dialogue_panel.SetActive(show);
     }
 
-    public void SetNpcInfo(string npc_name, Sprite npc_sprite, bool is_narrator)
+    public void SetNpcInfo(string npc_name, Sprite npc_sprite, Sprite background, bool is_narrator)
     {
         if (is_narrator)
         {
@@ -46,7 +47,7 @@ public class DialogueController : MonoBehaviour
             image.sprite = npc_sprite;
             image.enabled = true;
         }
-        
+        image_background.sprite = background;
     }
 
     public void SetDialogueText(string text)

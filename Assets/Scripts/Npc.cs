@@ -137,7 +137,7 @@ public class Npc : MonoBehaviour
         }
         
         DialogueLine current_line = dialogue_data.dialogue_lines[dialogue_index];
-        dialogue_ui.SetNpcInfo(current_line.speaker_name,current_line.speaker_sprite, current_line.is_narrator);
+        dialogue_ui.SetNpcInfo(current_line.speaker_name,current_line.speaker_sprite,current_line.background,current_line.is_narrator);
         typing_coroutine = StartCoroutine(TypeLine(current_line.dialogue_text));
     }
     

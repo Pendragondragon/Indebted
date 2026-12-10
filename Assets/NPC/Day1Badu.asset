@@ -23,6 +23,7 @@ MonoBehaviour:
     dialogue_text: '*Later that day the player finds a child following him with its
       gaze and little steps.*'
     is_narrator: 1
+    background: {fileID: -6451093650678896761, guid: 4a073387776ba5c4fb0ca4778251da1e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: "*The small creature doesn\u2019t respond but its stomach growls.*"
     is_narrator: 1
+    background: {fileID: -6451093650678896761, guid: 4a073387776ba5c4fb0ca4778251da1e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 2
@@ -38,6 +40,7 @@ MonoBehaviour:
     dialogue_text: "*The creature nods in gratefulness and keeps following him until
       he\u2019s home.*"
     is_narrator: 1
+    background: {fileID: -6451093650678896761, guid: 4a073387776ba5c4fb0ca4778251da1e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 3
@@ -45,6 +48,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: So you have nowhere to go?
     is_narrator: 0
+    background: {fileID: -6451093650678896761, guid: 4a073387776ba5c4fb0ca4778251da1e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 4
@@ -52,6 +56,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*The creature nods again. The man sighs and lets him enter.*'
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 5
@@ -59,6 +64,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: 'Badu '
     is_narrator: 0
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 6
@@ -66,6 +72,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*Silence*'
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices:

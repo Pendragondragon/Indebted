@@ -14,7 +14,6 @@ public class NarrativeManager : MonoBehaviour
 
         Day2TaxCollector,
         Day2Badu,
-        Day2BaduPart2,
         Night2,
         Night2Combat,
         Night2Ending,
@@ -45,7 +44,6 @@ public class NarrativeManager : MonoBehaviour
 
     [SerializeField] private NPCDialogue day2_tax_collector;
     [SerializeField] private NPCDialogue day2_badu;
-    [SerializeField] private NPCDialogue day2_badu_part2;
     [SerializeField] private NPCDialogue night2;
     [SerializeField] private NPCDialogue night2_ending;
 
@@ -123,9 +121,6 @@ public class NarrativeManager : MonoBehaviour
             case Story.Day2Badu:
                 StartDialogue(day2_badu);
                 break;
-            case Story.Day2BaduPart2:
-                StartDialogue(day2_badu_part2);
-                break;
             case Story.Night2:
                 StartDialogue(night2);
                 break;
@@ -178,9 +173,6 @@ public class NarrativeManager : MonoBehaviour
                 current_story = Story.Day2Badu;
                 break;
             case Story.Day2Badu:
-                current_story = Story.Day2BaduPart2;
-                break;
-            case Story.Day2BaduPart2:
                 current_story = Story.Night2;
                 break;
             case Story.Night2:

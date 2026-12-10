@@ -25,6 +25,7 @@ MonoBehaviour:
       to reduce your debt. You start tomorrow at night in the forest, and you'll
       hunt down a few goblins."
     is_narrator: 0
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices: []
