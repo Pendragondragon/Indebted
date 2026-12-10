@@ -37,6 +37,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6279546559743661198}
+  - {fileID: 4603486174827299766}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7440101125602783091
@@ -180,6 +181,7 @@ MonoBehaviour:
   attackBAudio: {fileID: 0}
   player: {fileID: 0}
   attack_damage: 0
+  attack_transform: {fileID: 4603486174827299766}
   attack_range: 0
   attack_time: 0
   attack_cooldown: 0
@@ -316,3 +318,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.561527, y: 0.07813278}
   m_EdgeRadius: 0
+--- !u!1 &7284240483233754428
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4603486174827299766}
+  m_Layer: 6
+  m_Name: AttackRay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4603486174827299766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7284240483233754428}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.52, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6140001160359842377}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

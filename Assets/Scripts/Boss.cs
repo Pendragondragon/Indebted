@@ -16,11 +16,13 @@ public class Boss : MonoBehaviour
     private bool fight_started;
     private bool is_dead;
     private bool is_attacking;
+    private bool attacking_right;
     [SerializeField] private AudioSource audioSourceAttackB;
     [SerializeField] private AudioClip attackBAudio;
 
     [SerializeField] private Transform player;
     [SerializeField] private int attack_damage;
+    [SerializeField] private Transform attack_transform;
     [SerializeField] private float attack_range;
     [SerializeField] private float attack_time;
     [SerializeField] private float attack_cooldown;
@@ -97,6 +99,11 @@ public class Boss : MonoBehaviour
     
     void Flip()
     {
+        if (is_attacking)
+        {
+            return;
+        }
+        
         moving_right = !moving_right;
         Vector3 scale = transform.localScale;
         scale.x *= -1;
@@ -108,7 +115,7 @@ public class Boss : MonoBehaviour
     { 
        float distance = Mathf.Abs(player.position.x - transform.position.x);
        
-       if(distance <= attack_range && !is_attacking && can_attack)
+       if(!is_attacking && can_attack && PlayerInRange())
        {
            StartCoroutine(AttackPlayer());
        }
@@ -168,6 +175,13 @@ public class Boss : MonoBehaviour
     
     private void ChasePlayer()
     {
+        if (is_attacking)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            animator.SetBool("Walk", false);
+            return;
+        }
+        
         float distance = player.position.x - transform.position.x;
         bool turn = distance > 0;
         
@@ -176,7 +190,7 @@ public class Boss : MonoBehaviour
             Flip();
         }
 
-        if (Mathf.Abs(distance) <= attack_range || is_attacking)
+        if (PlayerInRange())
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             animator.SetBool("Walk", false);
@@ -212,18 +226,32 @@ public class Boss : MonoBehaviour
             return;
         }
         
-        float distance = Mathf.Abs(player.position.x - transform.position.x);
-        if (distance <= attack_range)
+        if (PlayerInRange())
         {
             player_health.TakeDamage(attack_damage, transform.position);    
         }
         
     }
 
+    private bool PlayerInRange()
+    {
+        Vector2 direction = attacking_right ? Vector2.right : Vector2.left;
+        RaycastHit2D ray = Physics2D.Raycast(attack_transform.position, direction, attack_range, ply_layer);
+
+        if (ray.collider == null)
+        {
+            return false;
+        }
+
+        return ray.collider.CompareTag("Player");
+    }
+
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;
         can_attack = false;
+        attacking_right = moving_right;
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("Walk", false);
         animator.SetBool("Attacking", true);
 
