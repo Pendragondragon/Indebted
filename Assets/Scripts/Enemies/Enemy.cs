@@ -54,7 +54,7 @@ public class Enemy : MonoBehaviour
     {
         ground_check_layer = LayerMask.GetMask("Ground");
         player_check_layer = LayerMask.GetMask("Player");
-        wall_check_layer =  LayerMask.GetMask("Wall");
+        wall_check_layer =  LayerMask.GetMask("Wall", "Ground");
         speed = 2.0f;
         attack_range = 1.8f;
         moving_right = true;

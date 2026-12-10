@@ -1379,6 +1379,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1488871008}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -11767,6 +11771,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1488871008}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: MaxHealth
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: hurtEAudio
       value: 
       objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
@@ -11832,8 +11840,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1488871008}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
+      propertyPath: MaxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: attack_time
-      value: 0.43
+      value: 0.45
       objectReference: {fileID: 0}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: health_text
