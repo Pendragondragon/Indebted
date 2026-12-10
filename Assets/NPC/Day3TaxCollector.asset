@@ -22,6 +22,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*In the morning there is a knock on the door. The player opens*'
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
     dialogue_text: "Very well, only one more contract left and you\u2019re free.
       There\u2019s this goblins approaching the forest, crush them all. "
     is_narrator: 0
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 2
@@ -37,6 +39,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*After the tax collector is gone, Badu wakes up.*'
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 3
@@ -44,6 +47,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "Badu let\u2019s go to the tavern."
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices: []

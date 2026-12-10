@@ -22,6 +22,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "Be safe I\u2019ll come later"
     is_narrator: 0
+    background: {fileID: 6736505396162712893, guid: e1e77a5bf0ada9348a01fb896d7c2fcb, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices: []

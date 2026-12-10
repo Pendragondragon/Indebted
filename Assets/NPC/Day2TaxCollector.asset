@@ -22,6 +22,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*In the morning there is a knock on the door. The player opens*'
     is_narrator: 1
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 1
@@ -31,6 +32,7 @@ MonoBehaviour:
       I have another contract for you, there\u2019s a group of goblins nearby outside
       the city, slay them. "
     is_narrator: 0
+    background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices: []

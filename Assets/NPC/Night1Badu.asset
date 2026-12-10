@@ -23,6 +23,7 @@ MonoBehaviour:
     dialogue_text: "Don\u2019t touch anything and don\u2019t let anyone inside, take
       this to protect yourself if you can\u2019t sleep *small knife*"
     is_narrator: 0
+    background: {fileID: 6736505396162712893, guid: e1e77a5bf0ada9348a01fb896d7c2fcb, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 1
@@ -30,6 +31,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: "Don\u2019t touch me I hate you "
     is_narrator: 0
+    background: {fileID: 6736505396162712893, guid: e1e77a5bf0ada9348a01fb896d7c2fcb, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 2
@@ -37,6 +39,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: "You\u2019ll pay"
     is_narrator: 0
+    background: {fileID: 6736505396162712893, guid: e1e77a5bf0ada9348a01fb896d7c2fcb, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices:

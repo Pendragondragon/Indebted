@@ -22,6 +22,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*comes back home and Badu is sleeping in bed*'
     is_narrator: 1
+    background: {fileID: 6736505396162712893, guid: e1e77a5bf0ada9348a01fb896d7c2fcb, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices: []

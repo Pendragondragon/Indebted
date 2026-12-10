@@ -22,6 +22,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 0}
     dialogue_text: '*In the tavern*'
     is_narrator: 1
+    background: {fileID: -6579462976230083901, guid: 3ccfd6f2e6a9dea4ebc90fb8453da397, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 1
@@ -29,6 +30,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: "I\u2019ll think about it"
     is_narrator: 0
+    background: {fileID: -6579462976230083901, guid: 3ccfd6f2e6a9dea4ebc90fb8453da397, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 2
@@ -36,6 +38,7 @@ MonoBehaviour:
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "Let\u2019s train, you need to be stronger to avenge your parents."
     is_narrator: 0
+    background: {fileID: -6579462976230083901, guid: 3ccfd6f2e6a9dea4ebc90fb8453da397, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   dialogue_choices:
