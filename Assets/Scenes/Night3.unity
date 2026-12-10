@@ -11499,13 +11499,69 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: menu
+      value: 
+      objectReference: {fileID: 641753182}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: gsAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 5292e151114d33b44981616f2970134d, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: playerHP
+      value: 
+      objectReference: {fileID: 1680885291}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: dashAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 0935e4b0380b85c4a9b601befb16c1e7, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: jumpAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: fef1607ce811658408846c3abfb12871, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: moveAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 455c59ff1917db443929238fef67a382, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: attackAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 29ba757c36545164cb7d1c53a8dcdcae, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceGS
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceDash
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceJump
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceMove
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: dash_cooldown_ui
+      value: 
+      objectReference: {fileID: 590598377}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceAttack
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: strike_cooldown_ui
+      value: 
+      objectReference: {fileID: 815295414}
     - target: {fileID: 8468978932863953934, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -107.7
+      value: -102.6
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.y
@@ -15170,7 +15226,7 @@ Transform:
   m_GameObject: {fileID: 1169153387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -107.7, y: -40.48, z: -5}
+  m_LocalPosition: {x: -102.6, y: -40.48, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18296,6 +18352,39 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1391383856 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4229600943119552776, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 844617283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afbda7fc05c90b949acd409be9d260ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Knockback
+--- !u!114 &1391383857 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 758089012191159178, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 844617283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01697d26e3ab3f48b08db38b0482dd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFlash
+--- !u!114 &1391383861 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+  m_PrefabInstance: {fileID: 844617283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da4ed6d07f272d3469a906de77c4460d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1402320475
 GameObject:
   m_ObjectHideFlags: 0
@@ -20629,7 +20718,7 @@ Transform:
   m_GameObject: {fileID: 1548046306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -107.7, y: -40.48, z: -5}
+  m_LocalPosition: {x: -102.6, y: -40.48, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22293,9 +22382,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHP
   slider: {fileID: 1680885290}
   health_text: {fileID: 619117095}
-  player: {fileID: 0}
-  hit_flash: {fileID: 0}
-  knockback: {fileID: 0}
+  player: {fileID: 1391383861}
+  hit_flash: {fileID: 1391383857}
+  knockback: {fileID: 1391383856}
   audioSourceHurt: {fileID: 641753183}
   hurtAudio: {fileID: 8300000, guid: 199dcdacb529d65439e887e27f0cf413, type: 3}
 --- !u!1 &1706149372
