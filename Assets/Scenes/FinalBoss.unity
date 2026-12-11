@@ -593,7 +593,7 @@ SpriteRenderer:
   m_Size: {x: 42.805634, y: 2.1699998}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &238974230
 GameObject:
@@ -720,7 +720,7 @@ SpriteRenderer:
   m_Size: {x: 19.46184, y: 12.669999}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &354928926
 GameObject:
@@ -1747,7 +1747,7 @@ SpriteRenderer:
   m_Size: {x: 9.185588, y: 9.25}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &805739011
 PrefabInstance:
@@ -2329,7 +2329,7 @@ SpriteRenderer:
   m_Size: {x: 5.304199, y: 1.91}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &886904421
 GameObject:
@@ -3959,7 +3959,7 @@ SpriteRenderer:
   m_Size: {x: 9.185588, y: 9.25}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1548046306
 GameObject:
@@ -4874,6 +4874,8 @@ MonoBehaviour:
   player: {fileID: 1169943974}
   hit_flash: {fileID: 1169943982}
   knockback: {fileID: 1169943983}
+  audioSourceHurt: {fileID: 0}
+  hurtAudio: {fileID: 0}
 --- !u!1 &1734676730
 GameObject:
   m_ObjectHideFlags: 0
@@ -5353,7 +5355,7 @@ SpriteRenderer:
   m_Size: {x: 3.8202264, y: 2.4199998}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1828190229
 GameObject:
@@ -5592,7 +5594,7 @@ SpriteRenderer:
   m_Size: {x: 9.185588, y: 9.25}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!1 &2027475018
 GameObject:
@@ -6211,6 +6213,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1169943978}
     - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: attack_time
+      value: 1.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: health_text
       value: 
       objectReference: {fileID: 970649091}
@@ -6226,6 +6232,10 @@ PrefabInstance:
       propertyPath: player_health
       value: 
       objectReference: {fileID: 1680885291}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: attack_cooldown
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7348264933988998923, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: m_Name
       value: Badu

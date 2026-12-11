@@ -35,7 +35,7 @@ public class NarrativeManager : MonoBehaviour
 
     public static NarrativeManager Instance;
     private Story current_story;
-    private Endings current_ending;
+    public static Endings current_ending;
 
     [SerializeField] private NPCDialogue day1_tax_collector;
     [SerializeField] private NPCDialogue day1_badu;
@@ -75,7 +75,7 @@ public class NarrativeManager : MonoBehaviour
 
     private void Start()
     {
-        current_story = Story.Day1TaxCollector;
+        current_story = Story.Night3Final;
         dialogue_scene = "DialogueScene";
         night1_scene = "Night1";
         night2_scene = "Night2";
