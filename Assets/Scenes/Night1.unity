@@ -12195,6 +12195,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MiniBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 656051296613857957, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 656051296613857957, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.47
+      objectReference: {fileID: 0}
     - target: {fileID: 2515353413596186236, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: m_Constraints
       value: 4
@@ -12229,7 +12237,7 @@ PrefabInstance:
       objectReference: {fileID: 1680885291}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: attack_cooldown
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: audioSourceHurtB
