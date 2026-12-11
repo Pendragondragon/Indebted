@@ -21633,7 +21633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48dfe1c643fc7674daa87548b2b2385a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProgressionMenu
-  points_text: {fileID: 1918141999}
+  points_text: {fileID: 656234247}
   slots:
   - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
   - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
