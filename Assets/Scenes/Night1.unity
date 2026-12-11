@@ -623,7 +623,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 210660033534749423, guid: 597ee618e4f37074ca536379d0c348e1, type: 3}
+  m_Sprite: {fileID: 4419017157519432749, guid: a2f51d8ac050f8d408c22df4f8479a78, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1994,7 +1994,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6815865655073467910, guid: d87c4903ad6a58c4383958f7cf5d3c3f, type: 3}
+  m_Sprite: {fileID: -8946773162185915439, guid: 2c1ff53b265ce51469b29327f7a9893e, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2525,7 +2525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6815865655073467910, guid: d87c4903ad6a58c4383958f7cf5d3c3f, type: 3}
+  m_Sprite: {fileID: -8946773162185915439, guid: 2c1ff53b265ce51469b29327f7a9893e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4469,7 +4469,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 210660033534749423, guid: 597ee618e4f37074ca536379d0c348e1, type: 3}
+  m_Sprite: {fileID: 4419017157519432749, guid: a2f51d8ac050f8d408c22df4f8479a78, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -12237,7 +12237,7 @@ PrefabInstance:
       objectReference: {fileID: 1680885291}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: attack_cooldown
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: audioSourceHurtB
