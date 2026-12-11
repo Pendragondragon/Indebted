@@ -44,42 +44,55 @@ public class ProgressionMenu : MonoBehaviour
     {
         ApplyNightScenePointsIfNeeded();
         SyncFromSharedState();
-
-        if (slots != null)
-        {
-            foreach (AttributeSlot slot in slots)
-            {
-                if (slot != null)
-                {
-                    slot.Setup(this);
-                }
-            }
-        }
-
+        EnsureSlotsSetup();
         RefreshUI();
     }
 
     private void OnEnable()
     {
-        PlayerProgressionState.Instance.Changed += HandleExternalStateChanged;
+        if (PlayerProgressionState.Instance != null)
+        {
+            PlayerProgressionState.Instance.Changed += HandleExternalStateChanged;
+        }
+
         ApplyNightScenePointsIfNeeded();
         SyncFromSharedState();
+        EnsureSlotsSetup();
         RefreshUI();
     }
 
     private void OnDisable()
     {
-        PlayerProgressionState.Instance.Changed -= HandleExternalStateChanged;
+        if (PlayerProgressionState.Instance != null)
+        {
+            PlayerProgressionState.Instance.Changed -= HandleExternalStateChanged;
+        }
     }
 
     private void HandleExternalStateChanged()
     {
         SyncFromSharedState();
+        EnsureSlotsSetup();
         RefreshUI();
+    }
+
+    private void EnsureSlotsSetup()
+    {
+        if (slots == null) return;
+
+        foreach (AttributeSlot slot in slots)
+        {
+            if (slot != null)
+            {
+                slot.Setup(this);
+            }
+        }
     }
 
     private void ApplyNightScenePointsIfNeeded()
     {
+        if (PlayerProgressionState.Instance == null) return;
+
         string sceneName = SceneManager.GetActiveScene().name;
         if (string.IsNullOrEmpty(sceneName) || sceneName == last_granted_scene)
         {
@@ -123,6 +136,13 @@ public class ProgressionMenu : MonoBehaviour
     private void SyncFromSharedState()
     {
         var state = PlayerProgressionState.Instance;
+        if (state == null)
+        {
+            if (base_attributes == null) base_attributes = new Attributes();
+            if (preview_attributes == null) preview_attributes = base_attributes.Clone();
+            return;
+        }
+
         base_attributes = state.BaseAttributes != null ? state.BaseAttributes.Clone() : new Attributes();
         available_points = state.AvailablePoints;
         starting_points = available_points;
@@ -203,6 +223,9 @@ public class ProgressionMenu : MonoBehaviour
             available_points += removed;
         }
 
+        int updatedPreview = preview_attributes.Get(type);
+        Debug.Log($"[ProgressionMenu] Modify {type} by {amount} | avail={available_points}, preview={updatedPreview}, base={permanent_base}");
+
         RefreshUI();
     }
 
@@ -212,11 +235,14 @@ public class ProgressionMenu : MonoBehaviour
         {
             preview_attributes = base_attributes != null ? base_attributes.Clone() : new Attributes();
         }
-        
+
         base_attributes = preview_attributes.Clone();
         starting_points = available_points;
 
-        PlayerProgressionState.Instance.Commit(base_attributes, available_points);
+        if (PlayerProgressionState.Instance != null)
+        {
+            PlayerProgressionState.Instance.Commit(base_attributes, available_points);
+        }
 
         RefreshUI();
         on_stats_changed?.Invoke();
@@ -270,6 +296,9 @@ public class ProgressionMenu : MonoBehaviour
 
     public void SetAvailablePoints(int points)
     {
-        PlayerProgressionState.Instance.SetAvailablePoints(points);
+        if (PlayerProgressionState.Instance != null)
+        {
+            PlayerProgressionState.Instance.SetAvailablePoints(points);
+        }
     }
 }
