@@ -75,7 +75,7 @@ public class NarrativeManager : MonoBehaviour
 
     private void Start()
     {
-        current_story = Story.Night3Final;
+        current_story = Story.Day1TaxCollector;
         dialogue_scene = "DialogueScene";
         night1_scene = "Night1";
         night2_scene = "Night2";

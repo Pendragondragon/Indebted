@@ -16,7 +16,6 @@ public class Boss : MonoBehaviour
     private bool fight_started;
     private bool is_dead;
     private bool is_attacking;
-    private bool attacking_right;
     [SerializeField] private AudioSource audioSourceAttackB;
     [SerializeField] private AudioClip attackBAudio;
 
@@ -235,22 +234,20 @@ public class Boss : MonoBehaviour
 
     private bool PlayerInRange()
     {
-        Vector2 direction = attacking_right ? Vector2.right : Vector2.left;
-        RaycastHit2D ray = Physics2D.Raycast(attack_transform.position, direction, attack_range, ply_layer);
+       Collider2D hit = Physics2D.OverlapCircle(attack_transform.position, attack_range, ply_layer);
 
-        if (ray.collider == null)
-        {
-            return false;
-        }
+       if (hit == null)
+       {
+           return false;
+       }
 
-        return ray.collider.CompareTag("Player");
+       return hit.CompareTag("Player");
     }
 
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;
-        can_attack = false;
-        attacking_right = moving_right;
+        can_attack = false; ;
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("Walk", false);
         animator.SetBool("Attacking", true);
