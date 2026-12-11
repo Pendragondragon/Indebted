@@ -16100,6 +16100,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1168554779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  m_PrefabInstance: {fileID: 650745617}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67ae93728b6c1c4f85d8e2ebd7d7333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatSlot
 --- !u!1 &1199887096
 GameObject:
   m_ObjectHideFlags: 0
@@ -18089,47 +18100,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1481277538}
+      objectReference: {fileID: 1548432423}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1548432423}
+      objectReference: {fileID: 1481277538}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Setup
-      objectReference: {fileID: 0}
-    - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: Play
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Setup
+      objectReference: {fileID: 0}
+    - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: AttributeSlot, Assembly-CSharp
+      value: UnityEngine.AudioSource, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: UnityEngine.AudioSource, UnityEngine
+      value: AttributeSlot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
       objectReference: {fileID: 1766567969}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: ProgressionMenu, Assembly-CSharp
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2896551643526839989, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: ProgressionMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3365762332655748947, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_Name
@@ -18231,47 +18250,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1481277538}
+      objectReference: {fileID: 1548432423}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1548432423}
+      objectReference: {fileID: 1481277538}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Setup
-      objectReference: {fileID: 0}
-    - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: Play
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Setup
+      objectReference: {fileID: 0}
+    - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: AttributeSlot, Assembly-CSharp
+      value: UnityEngine.AudioSource, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: UnityEngine.AudioSource, UnityEngine
+      value: AttributeSlot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
       objectReference: {fileID: 1766567969}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: ProgressionMenu, Assembly-CSharp
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7769322261108918326, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
+      value: ProgressionMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18809,6 +18836,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7779467360829405413, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
   m_PrefabInstance: {fileID: 1366939748}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1366939750 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  m_PrefabInstance: {fileID: 1366939748}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67ae93728b6c1c4f85d8e2ebd7d7333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatSlot
 --- !u!1 &1371647656
 GameObject:
   m_ObjectHideFlags: 0
@@ -21313,6 +21351,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7779467360829405413, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
   m_PrefabInstance: {fileID: 1495702484}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1495702486 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  m_PrefabInstance: {fileID: 1495702484}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67ae93728b6c1c4f85d8e2ebd7d7333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatSlot
 --- !u!1 &1500895698
 GameObject:
   m_ObjectHideFlags: 0
@@ -23744,13 +23793,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProgressionMenu
   points_text: {fileID: 273354204}
   slots:
-  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
-  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
-  - {fileID: 8166658423449707102, guid: 0b4a9e876404a684d9b8bd824fc9a8a4, type: 3}
+  - {fileID: 1481277538}
+  - {fileID: 584083678}
+  - {fileID: 1039478272}
   stats_slots:
-  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
-  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
-  - {fileID: 9112501268019209382, guid: f7cb5c849b14671408eaf62f46b457cb, type: 3}
+  - {fileID: 1168554779}
+  - {fileID: 1495702486}
+  - {fileID: 1366939750}
   available_points: 5
   five_point_scenes:
   - Night2
