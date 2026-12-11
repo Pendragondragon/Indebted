@@ -1,5 +1,4 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +8,7 @@ public class EndingController : MonoBehaviour
     [SerializeField] private Sprite pacifist_sprite;
     [SerializeField] private Sprite victory_sprite;
     [SerializeField] private Sprite defeated_sprite;
-    [SerializeField] private TMP_Text text;
+
     private void Awake()
     {
         image = GetComponent<Image>();
@@ -21,15 +20,12 @@ public class EndingController : MonoBehaviour
         {
             case NarrativeManager.Endings.Pacifist:
                 image.sprite = pacifist_sprite;
-                text.color = Color.black;
                 break;
             case NarrativeManager.Endings.Victory:
                 image.sprite = victory_sprite;
-                text.color = Color.red;
                 break;
             case NarrativeManager.Endings.Defeat:
                 image.sprite = defeated_sprite;
-                text.color = Color.red;
                 break;
         }
     }
