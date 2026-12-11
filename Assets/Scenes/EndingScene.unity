@@ -628,7 +628,6 @@ MonoBehaviour:
   pacifist_sprite: {fileID: 418099175445291244, guid: 6a6ddf32cfb4bfa4e8bad8ac0058fae0, type: 3}
   victory_sprite: {fileID: 7516486023287547593, guid: b8afed41e4d90504fa72b053b196d5e3, type: 3}
   defeated_sprite: {fileID: -1763223290598081774, guid: 39223f5544a01c34eb639d5b83f08596, type: 3}
-  text: {fileID: 1843405573}
 --- !u!1 &1843405571
 GameObject:
   m_ObjectHideFlags: 0
