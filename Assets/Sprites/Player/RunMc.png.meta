@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 1e2b54bb9f6460343ac7ca02472140e5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 861180153712907725
+    second: RunMc_0
+  - first:
+      213: -7705962853579757066
+    second: RunMc_1
+  - first:
+      213: -964075393091969477
+    second: RunMc_2
+  - first:
+      213: 9019863577608254318
+    second: RunMc_3
+  - first:
+      213: 8471842929091070471
+    second: RunMc_4
+  - first:
+      213: -6364449825779795872
+    second: RunMc_5
+  - first:
+      213: -5091989323323877026
+    second: RunMc_6
+  - first:
+      213: -5105963383719556431
+    second: RunMc_7
+  - first:
+      213: 2225759379849572797
+    second: RunMc_8
+  - first:
+      213: 2951983522410720662
+    second: RunMc_9
+  - first:
+      213: -3054992584045114622
+    second: RunMc_10
+  - first:
+      213: 7936150342509952719
+    second: RunMc_11
+  - first:
+      213: 5308877758797858476
+    second: RunMc_12
+  - first:
+      213: -4504937496662848250
+    second: RunMc_13
+  - first:
+      213: -4888174033095818103
+    second: RunMc_14
+  - first:
+      213: -8096129403094613114
+    second: RunMc_15
+  - first:
+      213: -1163163427619354294
+    second: RunMc_16
+  - first:
+      213: 1465464268285472581
+    second: RunMc_17
+  - first:
+      213: -8754934044303431916
+    second: RunMc_18
+  - first:
+      213: 6922715087273650207
+    second: RunMc_19
+  - first:
+      213: 188606912506540440
+    second: RunMc_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RunMc_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8
+        width: 314
+        height: 622
+      alignment: 9
+      pivot: {x: 0.5000001, y: 0.6029009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc59cad79c683fb00800000000000000
+      internalID: 861180153712907725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 10
+        width: 376
+        height: 626
+      alignment: 9
+      pivot: {x: 0.42434466, y: 0.67040545}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9e504dc9bee0590800000000000000
+      internalID: -7705962853579757066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_2
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 10
+        width: 516
+        height: 569
+      alignment: 9
+      pivot: {x: 0.50000024, y: 0.66247886}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ede02b98aee92f0800000000000000
+      internalID: -964075393091969477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_3
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 0
+        width: 489
+        height: 673
+      alignment: 9
+      pivot: {x: 0.51454383, y: 0.5528351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e63f2d1722efc2d70800000000000000
+      internalID: 9019863577608254318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_4
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 3
+        width: 546
+        height: 696
+      alignment: 9
+      pivot: {x: 0.5520999, y: 0.510218}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ac06d1248029570800000000000000
+      internalID: 8471842929091070471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_5
+      rect:
+        serializedVersion: 2
+        x: 2704
+        y: 0
+        width: 510
+        height: 631
+      alignment: 9
+      pivot: {x: 0.56972176, y: 0.6127036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068399f8a9eeca7a0800000000000000
+      internalID: -6364449825779795872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_6
+      rect:
+        serializedVersion: 2
+        x: 3299
+        y: 0
+        width: 508
+        height: 693
+      alignment: 9
+      pivot: {x: 0.6539912, y: 0.4999999}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59d23f50be9559b0800000000000000
+      internalID: -5091989323323877026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_7
+      rect:
+        serializedVersion: 2
+        x: 3962
+        y: 0
+        width: 494
+        height: 639
+      alignment: 9
+      pivot: {x: 0.5287928, y: 0.5667752}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba8e35ea59f329b0800000000000000
+      internalID: -5105963383719556431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_8
+      rect:
+        serializedVersion: 2
+        x: 4579
+        y: 0
+        width: 463
+        height: 686
+      alignment: 9
+      pivot: {x: 0.5307206, y: 0.54146725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db17d670d5c73ee10800000000000000
+      internalID: 2225759379849572797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_9
+      rect:
+        serializedVersion: 2
+        x: 5147
+        y: 0
+        width: 577
+        height: 569
+      alignment: 9
+      pivot: {x: 0.5, y: 0.6124854}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69de8149f5d87f820800000000000000
+      internalID: 2951983522410720662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_10
+      rect:
+        serializedVersion: 2
+        x: 5732
+        y: 0
+        width: 497
+        height: 690
+      alignment: 9
+      pivot: {x: 0.55723697, y: 0.5000002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20bc98c4e6c7a95d0800000000000000
+      internalID: -3054992584045114622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_11
+      rect:
+        serializedVersion: 2
+        x: 6321
+        y: 0
+        width: 596
+        height: 534
+      alignment: 9
+      pivot: {x: 0.45227215, y: 0.6464932}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce766160bed22e60800000000000000
+      internalID: 7936150342509952719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_12
+      rect:
+        serializedVersion: 2
+        x: 6956
+        y: 0
+        width: 489
+        height: 639
+      alignment: 9
+      pivot: {x: 0.55817336, y: 0.5445171}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca64e19a13ceca940800000000000000
+      internalID: 5308877758797858476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_13
+      rect:
+        serializedVersion: 2
+        x: 7548
+        y: 0
+        width: 518
+        height: 696
+      alignment: 9
+      pivot: {x: 0.5961037, y: 0.50000024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60dc218073f3b71c0800000000000000
+      internalID: -4504937496662848250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_14
+      rect:
+        serializedVersion: 2
+        x: 8223
+        y: 0
+        width: 561
+        height: 596
+      alignment: 9
+      pivot: {x: 0.5, y: 0.619322}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98409059d97b92cb0800000000000000
+      internalID: -4888174033095818103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_15
+      rect:
+        serializedVersion: 2
+        x: 8922
+        y: 0
+        width: 495
+        height: 566
+      alignment: 9
+      pivot: {x: 0.57183355, y: 0.6130813}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68343f8f335c4af80800000000000000
+      internalID: -8096129403094613114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_16
+      rect:
+        serializedVersion: 2
+        x: 9439
+        y: 0
+        width: 546
+        height: 712
+      alignment: 9
+      pivot: {x: 0.56512386, y: 0.5399526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49c509760d9bdfe0800000000000000
+      internalID: -1163163427619354294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_17
+      rect:
+        serializedVersion: 2
+        x: 10111
+        y: 0
+        width: 489
+        height: 693
+      alignment: 9
+      pivot: {x: 0.5145446, y: 0.5102618}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54fee26dcff565410800000000000000
+      internalID: 1465464268285472581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_18
+      rect:
+        serializedVersion: 2
+        x: 10682
+        y: 0
+        width: 516
+        height: 621
+      alignment: 9
+      pivot: {x: 0.4310918, y: 0.6488738}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417e1515fd9308680800000000000000
+      internalID: -8754934044303431916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_19
+      rect:
+        serializedVersion: 2
+        x: 11296
+        y: 52
+        width: 377
+        height: 627
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f18ee2a91bc621060800000000000000
+      internalID: 6922715087273650207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RunMc_20
+      rect:
+        serializedVersion: 2
+        x: 11833
+        y: 52
+        width: 315
+        height: 622
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891b226dcf01e9200800000000000000
+      internalID: 188606912506540440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 144969d33f44ecb479ac9b5d24b967e0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RunMc_0: 861180153712907725
+      RunMc_1: -7705962853579757066
+      RunMc_10: -3054992584045114622
+      RunMc_11: 7936150342509952719
+      RunMc_12: 5308877758797858476
+      RunMc_13: -4504937496662848250
+      RunMc_14: -4888174033095818103
+      RunMc_15: -8096129403094613114
+      RunMc_16: -1163163427619354294
+      RunMc_17: 1465464268285472581
+      RunMc_18: -8754934044303431916
+      RunMc_19: 6922715087273650207
+      RunMc_2: -964075393091969477
+      RunMc_20: 188606912506540440
+      RunMc_3: 9019863577608254318
+      RunMc_4: 8471842929091070471
+      RunMc_5: -6364449825779795872
+      RunMc_6: -5091989323323877026
+      RunMc_7: -5105963383719556431
+      RunMc_8: 2225759379849572797
+      RunMc_9: 2951983522410720662
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

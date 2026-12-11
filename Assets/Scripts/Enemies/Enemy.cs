@@ -142,7 +142,7 @@ public class Enemy : MonoBehaviour
     {
         CancelAttack();
         hit_flash.OnDamage();
-        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.8f);
+        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f,0.6f);
         taken_damage = true;
         SetHealth(-damageAmount);
         
@@ -183,9 +183,12 @@ public class Enemy : MonoBehaviour
         }
         
         enabled = false;
-        Destroy(gameObject, 2.5f);
     }
-    
+
+    public void OnDeathFinished()
+    {
+        Destroy(gameObject, 2.5f); 
+    }
     
     private void ChasePlayer()
     {
