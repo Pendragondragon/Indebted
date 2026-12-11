@@ -1,16 +1,13 @@
 using System;
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
 public class PlayerHP : MonoBehaviour
 {
     private int health, maxHealth;
-    
-    [SerializeField] Slider slider;
+
+    [SerializeField] private Slider slider;
     [SerializeField] private TMP_Text health_text;
 
     [SerializeField] private PlayerController player;
@@ -21,8 +18,20 @@ public class PlayerHP : MonoBehaviour
 
     [SerializeField] private AudioSource audioSourceHurt;
     [SerializeField] private AudioClip hurtAudio;
-    
-    public event Action<int,int>  OnHealthChange;
+
+    public event Action<int, int> OnHealthChange;
+
+    private void Awake()
+    {
+        if (player == null)
+        {
+            player = GetComponentInParent<PlayerController>();
+            if (player == null)
+            {
+                player = FindFirstObjectByType<PlayerController>();
+            }
+        }
+    }
 
     private void OnEnable()
     {
@@ -33,36 +42,55 @@ public class PlayerHP : MonoBehaviour
     {
         OnHealthChange -= UpdateUI;
     }
-    
+
     public void SetMaxHealth(int amount)
     {
-        maxHealth =  amount;
-        
+        maxHealth = amount;
+
         if (health <= 0)
         {
             health = maxHealth;
-        }else if (health > maxHealth)
+        }
+        else if (health > maxHealth)
         {
             health = maxHealth;
         }
-        
+
         OnHealthChange?.Invoke(health, maxHealth);
     }
 
     private void UpdateUI(int current, int max)
     {
-        slider.maxValue = max;
-        slider.value = current;
-        
-        health_text.text = current + "/" + max;
+        if (slider != null)
+        {
+            slider.maxValue = max;
+            slider.value = current;
+        }
+
+        if (health_text != null)
+        {
+            health_text.text = current + "/" + max;
+        }
     }
 
     public void TakeDamage(int damage, Vector2 attacker_position)
     {
-        HitStop.Instance.Stop(0.08f);
-        hit_flash.OnDamage();
+        if (HitStop.Instance != null)
+        {
+            HitStop.Instance.Stop(0.08f);
+        }
+
+        if (hit_flash != null)
+        {
+            hit_flash.OnDamage();
+        }
+
         SetHealth(-damage);
-        knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f, 0.5f);
+
+        if (knockback != null)
+        {
+            knockback.ApplyKnockback(attacker_position, 1.0f, 2.0f, 0.5f);
+        }
 
         if (audioSourceHurt != null && hurtAudio != null)
         {
@@ -79,14 +107,29 @@ public class PlayerHP : MonoBehaviour
 
         if (health <= 0)
         {
-            if (NarrativeManager.Instance.IsFinalCombat())
+            if (NarrativeManager.Instance != null)
             {
-                NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
+                if (NarrativeManager.Instance.IsFinalCombat())
+                {
+                    NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
+                }
             }
-            
+            else
+            {
+                Debug.LogWarning("[PlayerHP] NarrativeManager.Instance is null during fatal damage.", this);
+            }
+
             isDead = true;
-            player.Death();
-            player.TriggerRespawn(1.0f);
+
+            if (player != null)
+            {
+                player.Death();
+                player.TriggerRespawn(1.0f);
+            }
+            else
+            {
+                Debug.LogWarning("[PlayerHP] player reference is null on fatal damage.", this);
+            }
         }
     }
 
@@ -97,5 +140,4 @@ public class PlayerHP : MonoBehaviour
         UpdateUI(health, maxHealth);
         OnHealthChange?.Invoke(health, maxHealth);
     }
-    
 }
