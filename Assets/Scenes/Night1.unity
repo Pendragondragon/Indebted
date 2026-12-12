@@ -211,6 +211,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2335628098947933560, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
+      propertyPath: m_Texture
+      value: 
+      objectReference: {fileID: 2800000, guid: b9b9a01d4810968489d1fb37f0c57f32, type: 3}
     - target: {fileID: 2607198404361876182, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -8011,7 +8015,7 @@ PrefabInstance:
     - target: {fileID: 3448706836149586162, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: health
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 12695257}
     - target: {fileID: 3448706836149586162, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: progression_menu
       value: 

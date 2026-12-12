@@ -1954,7 +1954,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: e8edecb3bf4b0f34fb5170d1f8ecb819, type: 3}
+  m_Resource: {fileID: 8300000, guid: 5722798e277dc894dae37d78d98e201c, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.5
   m_Pitch: 1
@@ -7136,13 +7136,53 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 641753182}
     - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: gsAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 5292e151114d33b44981616f2970134d, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: playerHP
       value: 
       objectReference: {fileID: 1680885291}
     - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: dashAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 0935e4b0380b85c4a9b601befb16c1e7, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: jumpAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: fef1607ce811658408846c3abfb12871, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: moveAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 455c59ff1917db443929238fef67a382, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: attackAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 29ba757c36545164cb7d1c53a8dcdcae, type: 3}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceGS
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceDash
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceJump
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceMove
+      value: 
+      objectReference: {fileID: 641753183}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: dash_cooldown_ui
       value: 
       objectReference: {fileID: 590598377}
+    - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
+      propertyPath: audioSourceAttack
+      value: 
+      objectReference: {fileID: 641753183}
     - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: strike_cooldown_ui
       value: 

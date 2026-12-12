@@ -1273,7 +1273,7 @@ PrefabInstance:
     - target: {fileID: 398923689385700261, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
       propertyPath: m_TargetGraphic
       value: 
-      objectReference: {fileID: 77288381}
+      objectReference: {fileID: 0}
     - target: {fileID: 1428725181320657967, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1400,17 +1400,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1428725181320657967, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
   m_PrefabInstance: {fileID: 77288379}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &77288381 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9011539221536732339, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
-  m_PrefabInstance: {fileID: 77288379}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &77288382 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5999847580234323798, guid: 8d5372d00b39ef74fa1f180adf726c93, type: 3}
@@ -6488,7 +6477,7 @@ PrefabInstance:
     - target: {fileID: 3448706836149586162, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: health
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 77288382}
     - target: {fileID: 6764480864565714220, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: menu
       value: 
