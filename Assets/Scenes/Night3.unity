@@ -5422,6 +5422,10 @@ PrefabInstance:
       propertyPath: griffin_icon
       value: 
       objectReference: {fileID: 815295412}
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: progression_menu
+      value: 
+      objectReference: {fileID: 1555675547}
     - target: {fileID: 1480374190167645097, guid: 274349be78b57bc4c994244a16adf670, type: 3}
       propertyPath: m_Name
       value: SkillsMenu
@@ -19010,6 +19014,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4088725378762695706, guid: 4ed0ab532b4a3784c8bbef818be2a865, type: 3}
   m_PrefabInstance: {fileID: 1555675545}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1555675547 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1611751278591355670, guid: 4ed0ab532b4a3784c8bbef818be2a865, type: 3}
+  m_PrefabInstance: {fileID: 1555675545}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48dfe1c643fc7674daa87548b2b2385a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProgressionMenu
 --- !u!1 &1573697072
 GameObject:
   m_ObjectHideFlags: 0
