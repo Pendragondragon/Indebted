@@ -5414,6 +5414,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 641753181}
     m_Modifications:
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: dash_icon
+      value: 
+      objectReference: {fileID: 590598375}
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: griffin_icon
+      value: 
+      objectReference: {fileID: 815295412}
     - target: {fileID: 1480374190167645097, guid: 274349be78b57bc4c994244a16adf670, type: 3}
       propertyPath: m_Name
       value: SkillsMenu
@@ -9504,6 +9512,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 844617284}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: MaxHealth
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: hurtBAudio
       value: 
       objectReference: {fileID: 8300000, guid: 349dcab203be50e498766ca05565b7be, type: 3}
@@ -9529,7 +9541,7 @@ PrefabInstance:
       objectReference: {fileID: 813444199}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_damage
-      value: 30
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: health_slider
@@ -21059,7 +21071,6 @@ MonoBehaviour:
   controlsButtonName: Controls
   mainMenuButtonName: MainMenu
   quitButtonName: Quit
-  enableDebugLogs: 1
   pausePanel: {fileID: 0}
 --- !u!4 &1809784329
 Transform:

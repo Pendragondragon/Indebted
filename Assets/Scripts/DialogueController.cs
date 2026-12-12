@@ -27,12 +27,18 @@ public class DialogueController : MonoBehaviour
            Destroy(gameObject); 
         }
     }
-
+    
+    //Controla a visibilidade da interface de diálogo.
     public void ShowDialogueUI(bool show)
     {
         dialogue_panel.SetActive(show);
     }
 
+    /*
+     * Atualiza as informações da personagem ou narrador.
+     * Quando se trata de um narrador, remove o nome e esconde a imagem da personagem.
+     * Caso contrário, apresenta os dados da personagem na interface.
+     */
     public void SetNpcInfo(string npc_name, Sprite npc_sprite, Sprite background, bool is_narrator)
     {
         if (is_narrator)
@@ -50,11 +56,13 @@ public class DialogueController : MonoBehaviour
         image_background.sprite = background;
     }
 
+    //Atualiza o texto apresentado na caixa de diálogo.
     public void SetDialogueText(string text)
     {
         dialogue_text.text = text;
     }
     
+    //Remove todas as opções de diálogo atualmente apresentadas.
     public void ClearChoices()
     {
         foreach (Transform child in choice_container)
@@ -63,6 +71,7 @@ public class DialogueController : MonoBehaviour
         }
     }
 
+    //Cria o botão para a opção de diálogo.
     public void CreateChoiceButton(string choice_text, UnityEngine.Events.UnityAction on_click)
     {
         GameObject button = Instantiate(choice_button_prefab, choice_container);

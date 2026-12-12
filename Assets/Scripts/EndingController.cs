@@ -16,6 +16,10 @@ public class EndingController : MonoBehaviour
         image = GetComponent<Image>();
     }
 
+    /*
+     * Verifica o final alcançado através do NarrativeManager e
+     * seleciona a imagem e a cor do texto correspondentes.
+     */
     private void Start()
     {
         switch (NarrativeManager.current_ending)

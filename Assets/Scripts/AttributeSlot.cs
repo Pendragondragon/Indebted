@@ -2,11 +2,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão de cada espaço de atributo no menu de progressão do jogador.
+ * Atualiza o valor de cada atributo no menu de progressãoe e
+ * configura os botões para aumentar ou diminuir os seus valores.
+ */
 public class AttributeSlot : MonoBehaviour
 {
     public AttributeType type;
-
-    [Header("UI Elements")]
+    
     public TMP_Text value_text;
     public Button increase_button;
     public Button decrease_button;
@@ -14,6 +18,11 @@ public class AttributeSlot : MonoBehaviour
 
     private ProgressionMenu manager;
 
+    /*
+     * Recebe e guarda a referência ao ProgressionMenu, permitindo que o
+     * espaço de atributo aceda aos seus métodos.
+     * Configura os botões para aumentar ou diminuir o valor do atributo correspondente.
+     */
     public void Setup(ProgressionMenu manager)
     {
         this.manager = manager;
@@ -31,6 +40,7 @@ public class AttributeSlot : MonoBehaviour
         }
     }
 
+    //Atualiza o texto e o Slider para apresentar o valor correspondente do atributo.
     public void Refresh()
     {
         if (manager == null)

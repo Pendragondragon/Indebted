@@ -17,44 +17,23 @@ public class EscFullscreen : MonoBehaviour
     [SerializeField] private string optionsSceneName = "OptionMenu";
     [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string pausePanelObjectName = "PausePanel";
-
-    [Header("Pause Button Object Names")]
+    
     [SerializeField] private string resumeButtonName = "Resume";
     [SerializeField] private string saveButtonName = "Save";
     [SerializeField] private string controlsButtonName = "Controls";
     [SerializeField] private string mainMenuButtonName = "MainMenu";
     [SerializeField] private string quitButtonName = "Quit";
-
-    [Header("Debug")]
-    [SerializeField] private bool enableDebugLogs = true;
-
+    
     private bool isPaused;
     private bool isQuitting;
     public GameObject pausePanel;
 
     private string SaveFilePath => Path.Combine(Application.persistentDataPath, "savegame.json");
-
-    private void Log(string message)
-    {
-        if (enableDebugLogs)
-        {
-            Debug.Log($"[EscFullscreen] {message}", this);
-        }
-    }
-
-    private void LogWarn(string message)
-    {
-        if (enableDebugLogs)
-        {
-            Debug.LogWarning($"[EscFullscreen] {message}", this);
-        }
-    }
-
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
-            Log($"Duplicate instance on '{gameObject.name}' destroyed.");
             Destroy(gameObject);
             return;
         }
@@ -63,18 +42,15 @@ public class EscFullscreen : MonoBehaviour
 
         if (transform.parent != null)
         {
-            Log($"Unparenting '{gameObject.name}' from '{transform.parent.name}' so DontDestroyOnLoad works.");
             transform.SetParent(null);
         }
 
         DontDestroyOnLoad(gameObject);
-        Log($"Awake complete on '{gameObject.name}'. Marked DontDestroyOnLoad.");
         ForceUnpausedState(clearStalePanel: true, logIfMissing: false);
     }
 
     private void Start()
     {
-        Log("Start running.");
         ForceUnpausedState(clearStalePanel: false, logIfMissing: false);
         BindSceneButtons();
     }
@@ -84,7 +60,6 @@ public class EscFullscreen : MonoBehaviour
         if (Instance == this)
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
-            Log("Subscribed to SceneManager.sceneLoaded.");
         }
     }
 
@@ -93,45 +68,36 @@ public class EscFullscreen : MonoBehaviour
         if (Instance == this)
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
-            Log("Unsubscribed from SceneManager.sceneLoaded.");
         }
     }
 
     private void OnApplicationQuit()
     {
         isQuitting = true;
-        Log("Application quitting.");
     }
 
     private void OnDestroy()
     {
         if (Instance == this && !isQuitting)
         {
-            LogWarn($"Persistent instance on '{gameObject.name}' was destroyed unexpectedly!");
             Instance = null;
         }
     }
-
+    
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Log($"OnSceneLoaded: '{scene.name}' (mode: {mode}).");
         ForceUnpausedState(clearStalePanel: true, logIfMissing: false);
         BindSceneButtons();
     }
 
+    /*
+     * Procura todos os botões existentes nas cenas carregadas.
+     * Associa cada botão à respetiva funcionalidade através do nome do objeto.
+     */
     private void BindSceneButtons()
     {
         Button[] allButtons = FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        Log($"Binding buttons across {allButtons.Length} total Button(s) in loaded scene(s).");
-
-        foreach (Button btn in allButtons)
-        {
-            if (btn != null)
-            {
-                Log($"Found scene Button: '{btn.gameObject.name}' (activeInHierarchy: {btn.gameObject.activeInHierarchy}).");
-            }
-        }
-
+        
         BindMatchingButton(allButtons, resumeButtonName, new[] { "Resume", "ResumeButton" }, ResumeGame);
         BindMatchingButton(allButtons, saveButtonName, new[] { "Save", "SaveButton" }, SaveGame);
         BindMatchingButton(allButtons, controlsButtonName, new[] { "Controls", "Options", "OptionsButton" }, LoadOptionsScene);
@@ -139,6 +105,10 @@ public class EscFullscreen : MonoBehaviour
         BindMatchingButton(allButtons, quitButtonName, new[] { "Quit", "QuitButton" }, QuitGame);
     }
 
+    /*
+     * Compara o nome de um objeto com um nome e uma lista de nomes alternativos.
+     * Devolve verdadeiro caso encontre uma correspondência.
+     */
     private bool MatchesAnyName(string actualName, string primaryName, string[] fallbacks)
     {
         if (string.IsNullOrEmpty(actualName)) return false;
@@ -164,6 +134,10 @@ public class EscFullscreen : MonoBehaviour
         return false;
     }
 
+    /*
+     * Associa uma ação a todos os botões cujos nomes correspondam.
+     * No Unity Editor, remove referências persistentes dos eventos dos botões.
+     */
     private void BindMatchingButton(
         Button[] buttons,
         string primaryName,
@@ -186,7 +160,6 @@ public class EscFullscreen : MonoBehaviour
                     if (btn.onClick.GetPersistentTarget(i) == null)
                     {
                         UnityEventTools.RemovePersistentListener(btn.onClick, i);
-                        Log($"Removed Missing persistent listener slot {i} on '{btn.gameObject.name}'.");
                     }
                 }
                 EditorUtility.SetDirty(btn);
@@ -194,16 +167,15 @@ public class EscFullscreen : MonoBehaviour
 
                 btn.onClick.RemoveListener(action);
                 btn.onClick.AddListener(action);
-                Log($"Bound '{action.Method.Name}' to button '{btn.gameObject.name}'.");
             }
         }
-
-        if (matchedCount == 0)
-        {
-            Log($"No button matching '{primaryName}' in this scene for '{action.Method.Name}' (skipped).");
-        }
+        
     }
 
+    /*
+     * Garante que o jogo não fica em pausa.
+     * Procura o painel de pausa na cena atual, caso seja necessário, e desativa-o se for encontrado.
+     */
     private void ForceUnpausedState(bool clearStalePanel, bool logIfMissing)
     {
         if (clearStalePanel)
@@ -219,7 +191,6 @@ public class EscFullscreen : MonoBehaviour
                 if (string.Equals(t.gameObject.name.Trim(), pausePanelObjectName.Trim(), StringComparison.OrdinalIgnoreCase))
                 {
                     pausePanel = t.gameObject;
-                    Log($"Found pause panel '{pausePanel.name}'.");
                     break;
                 }
             }
@@ -228,25 +199,24 @@ public class EscFullscreen : MonoBehaviour
         if (pausePanel != null)
         {
             pausePanel.SetActive(false);
-            Log($"Forced '{pausePanel.name}' inactive.");
-        }
-        else if (logIfMissing)
-        {
-            LogWarn($"Pause panel '{pausePanelObjectName}' not found when forcing unpaused state.");
         }
 
         isPaused = false;
         Time.timeScale = 1f;
         PauseController.SetPause(false);
-        Log("Reset pause state: isPaused = false, Time.timeScale = 1, PauseController.IsGamePaused = false.");
     }
 
+    /*
+     * Verifica os comandos associados as teclas.
+     * Quando a tecla Escape é pressionada, alterna entre o modo de ecrã completo e o modo de janela.
+     * Quando o comando Pause é recebido, verifica o estado atual do painel de pausa e
+     * executa PauseGame() ou ResumeGame().
+     */
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             bool nextFullscreen = !Screen.fullScreen;
-            Log($"Escape pressed -> SetFullscreen({nextFullscreen}).");
             SetFullscreen(nextFullscreen);
         }
 
@@ -256,8 +226,7 @@ public class EscFullscreen : MonoBehaviour
             {
                 isPaused = pausePanel.activeSelf;
             }
-
-            Log($"Pause input pressed. Current isPaused = {isPaused}.");
+            
             if (isPaused)
             {
                 ResumeGame();
@@ -269,6 +238,7 @@ public class EscFullscreen : MonoBehaviour
         }
     }
 
+    //Altera o modo de apresentação da aplicação.
     public void SetFullscreen(bool fullscreen)
     {
         if (fullscreen)
@@ -276,16 +246,15 @@ public class EscFullscreen : MonoBehaviour
             Resolution nativeRes = Screen.currentResolution;
             Screen.SetResolution(nativeRes.width, nativeRes.height, FullScreenMode.FullScreenWindow);
             Screen.fullScreen = true;
-            Log($"Fullscreen enabled ({nativeRes.width}x{nativeRes.height}).");
         }
         else
         {
             Screen.SetResolution(windowedWidth, windowedHeight, FullScreenMode.Windowed);
             Screen.fullScreen = false;
-            Log($"Windowed mode enabled ({windowedWidth}x{windowedHeight}).");
         }
     }
 
+    //Ativa o menu de pausa.
     public void PauseGame()
     {
         if (pausePanel == null && !string.IsNullOrEmpty(pausePanelObjectName))
@@ -301,9 +270,9 @@ public class EscFullscreen : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         PauseController.SetPause(true);
-        Log("Game paused (Time.timeScale = 0).");
     }
 
+    //Retoma a execução normal do jogo.
     public void ResumeGame()
     {
         if (pausePanel != null)
@@ -314,9 +283,14 @@ public class EscFullscreen : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         PauseController.SetPause(false);
-        Log("Game resumed (Time.timeScale = 1).");
     }
 
+    /*
+     * Guarda o estado atual do jogo num ficheiro JSON.
+     * Regista o nome da cena ativa e o estado do modo de ecrã.
+     * Procura o PlayerController para guardar a posição atual do jogador.
+     * Converte os dados para JSON e escreve-os no ficheiro.
+     */
     public void SaveGame()
     {
         Save data = new Save
@@ -333,18 +307,18 @@ public class EscFullscreen : MonoBehaviour
             data.playerX = pos.x;
             data.playerY = pos.y;
             data.playerZ = pos.z;
-            Log($"Captured PlayerController position ({pos.x}, {pos.y}, {pos.z}).");
-        }
-        else
-        {
-            LogWarn("No PlayerController found in active scene during SaveGame().");
         }
 
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(SaveFilePath, json);
-        Log($"Game saved to '{SaveFilePath}' (Scene: '{data.savedSceneName}').");
     }
 
+    /*
+     * Procura o controlador responsável pelas transições entre cenas.
+     * Primeiro verifica se existe uma instância ativa do CircleWipeController.
+     * Caso não exista, procura diretamente na hierarquia de objetos, incluindo objetos inativos.
+     * Devolve a referência encontrada ou null caso não exista.
+     */
     private CircleWipeController GetCircleWipeController()
     {
         if (CircleWipeController.Instance != null)
@@ -355,6 +329,7 @@ public class EscFullscreen : MonoBehaviour
         return FindFirstObjectByType<CircleWipeController>(FindObjectsInactive.Include);
     }
 
+    //Abre a cena do menu de opções.
     public void LoadOptionsScene()
     {
         Time.timeScale = 1f;
@@ -364,16 +339,15 @@ public class EscFullscreen : MonoBehaviour
         CircleWipeController wipe = GetCircleWipeController();
         if (wipe != null)
         {
-            Log($"Loading options scene '{optionsSceneName}' via CircleWipeController.");
             wipe.LoadWithCircleWipe(optionsSceneName);
         }
         else
         {
-            LogWarn($"CircleWipeController not found. Loading '{optionsSceneName}' directly.");
             SceneManager.LoadScene(optionsSceneName);
         }
     }
 
+    //Regressa a cena do menu principal.
     public void LoadMainMenuScene()
     {
         Time.timeScale = 1f;
@@ -383,27 +357,31 @@ public class EscFullscreen : MonoBehaviour
         CircleWipeController wipe = GetCircleWipeController();
         if (wipe != null)
         {
-            Log($"Loading main menu scene '{mainMenuSceneName}' via CircleWipeController.");
             wipe.LoadWithCircleWipe(mainMenuSceneName);
         }
         else
         {
-            LogWarn($"CircleWipeController not found. Loading '{mainMenuSceneName}' directly.");
             SceneManager.LoadScene(mainMenuSceneName);
         }
     }
 
+    //Termina a execução do jogo.
     public void QuitGame()
     {
-        Log("QuitGame triggered.");
-#if UNITY_EDITOR
-        EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        #if UNITY_EDITOR
+                EditorApplication.isPlaying = false;
+        #else
+                Application.Quit();
+        #endif
     }
 }
 
+/*
+ * Estrutura responsável por armazenar dados.
+ * Guarda o nome da cena, a existência e as coordenadas da posição do jogador e
+ * o estado do modo de ecrã completo.
+ * É utilizada pelo JsonUtility para converter os dados para o formato JSON.
+ */
 [Serializable]
 public class Save
 {

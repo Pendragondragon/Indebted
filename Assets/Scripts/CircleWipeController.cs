@@ -17,12 +17,16 @@ public class CircleWipeController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
     
-
+    /*
+     * Recebe o nome da cena de destino e inicia a coroutine responsável por executar a animação
+     * e carregar a cena.
+     */
     public void LoadWithCircleWipe(string scene_name)
     {
         StartCoroutine(CircleWipe(scene_name));
     } 
 
+    //Executa a animação de transição entre cenas.
     private IEnumerator CircleWipe(string scene_name)
     {
         animator.SetTrigger("WipeIn");

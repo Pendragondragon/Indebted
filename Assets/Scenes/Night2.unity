@@ -2350,6 +2350,7 @@ GameObject:
   - component: {fileID: 216457725}
   - component: {fileID: 216457726}
   - component: {fileID: 216457727}
+  - component: {fileID: 216457728}
   m_Layer: 3
   m_Name: Rocks2_1
   m_TagString: Untagged
@@ -2462,10 +2463,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.11279142, y: -0.09869152}
+  m_Offset: {x: 0.11279142, y: 0.9763025}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2475,8 +2476,27 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.043834, y: 2.532617}
+  m_Size: {x: 1.043834, y: 0.38262916}
   m_EdgeRadius: 0
+--- !u!251 &216457728
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216457724}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &235856605
 GameObject:
   m_ObjectHideFlags: 0
@@ -12510,6 +12530,7 @@ GameObject:
   - component: {fileID: 1305489193}
   - component: {fileID: 1305489194}
   - component: {fileID: 1305489195}
+  - component: {fileID: 1305489196}
   m_Layer: 3
   m_Name: Rocks_0
   m_TagString: Untagged
@@ -12622,10 +12643,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.016441345, y: -0.09863305}
+  m_Offset: {x: 0.016441345, y: 0.6490364}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -12635,8 +12656,27 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.1598969, y: 2.0827336}
+  m_Size: {x: 1.1598969, y: 0.5873947}
   m_EdgeRadius: 0
+--- !u!251 &1305489196
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305489192}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 90
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &1306432407
 GameObject:
   m_ObjectHideFlags: 0
@@ -12648,6 +12688,7 @@ GameObject:
   - component: {fileID: 1306432408}
   - component: {fileID: 1306432409}
   - component: {fileID: 1306432410}
+  - component: {fileID: 1306432411}
   m_Layer: 3
   m_Name: Rocks2_1 (1)
   m_TagString: Untagged
@@ -12760,10 +12801,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.10574031, y: -0.12688935}
+  m_Offset: {x: 0.10574031, y: 0.87643397}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -12773,8 +12814,27 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.1707187, y: 2.4762213}
+  m_Size: {x: 1.1707187, y: 0.4695747}
   m_EdgeRadius: 0
+--- !u!251 &1306432411
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306432407}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &1306941608
 GameObject:
   m_ObjectHideFlags: 0
@@ -14361,7 +14421,6 @@ MonoBehaviour:
   controlsButtonName: Controls
   mainMenuButtonName: MainMenu
   quitButtonName: Quit
-  enableDebugLogs: 1
   pausePanel: {fileID: 2024246811}
 --- !u!224 &1466513129
 RectTransform:
@@ -16988,6 +17047,7 @@ GameObject:
   - component: {fileID: 1613498267}
   - component: {fileID: 1613498268}
   - component: {fileID: 1613498269}
+  - component: {fileID: 1613498270}
   m_Layer: 3
   m_Name: Rocks_1
   m_TagString: Untagged
@@ -17100,10 +17160,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.14794922, y: -0.08219582}
+  m_Offset: {x: 0.14794922, y: 0.44841003}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -17113,8 +17173,27 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.94566345, y: 1.5756084}
+  m_Size: {x: 0.94566345, y: 0.51439667}
   m_EdgeRadius: 0
+--- !u!251 &1613498270
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1613498266}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 90
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1001 &1622751801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17123,6 +17202,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 641753181}
     m_Modifications:
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: dash_icon
+      value: 
+      objectReference: {fileID: 590598375}
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: griffin_icon
+      value: 
+      objectReference: {fileID: 815295412}
+    - target: {fileID: 253847651204151936, guid: 274349be78b57bc4c994244a16adf670, type: 3}
+      propertyPath: progression_menu
+      value: 
+      objectReference: {fileID: 7137275916059486357}
     - target: {fileID: 1480374190167645097, guid: 274349be78b57bc4c994244a16adf670, type: 3}
       propertyPath: m_Name
       value: SkillsMenu
@@ -19110,6 +19201,7 @@ GameObject:
   - component: {fileID: 1793690568}
   - component: {fileID: 1793690570}
   - component: {fileID: 1793690569}
+  - component: {fileID: 1793690571}
   m_Layer: 3
   m_Name: ElevatedGroundCave_0
   m_TagString: Untagged
@@ -19163,10 +19255,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1878916}
+  m_Offset: {x: 0, y: 1.2978028}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -19176,7 +19268,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.71, y: 3.4342167}
+  m_Size: {x: 2.71, y: 0.46282792}
   m_EdgeRadius: 0
 --- !u!212 &1793690570
 SpriteRenderer:
@@ -19237,6 +19329,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!251 &1793690571
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793690567}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &1796287949
 GameObject:
   m_ObjectHideFlags: 0
@@ -22016,6 +22127,7 @@ GameObject:
   - component: {fileID: 2063043421}
   - component: {fileID: 2063043423}
   - component: {fileID: 2063043422}
+  - component: {fileID: 2063043424}
   m_Layer: 3
   m_Name: ElevatedGroundCave_2
   m_TagString: Untagged
@@ -22069,10 +22181,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.18789196}
+  m_Offset: {x: 0, y: 2.2046518}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -22082,7 +22194,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.71, y: 5.374216}
+  m_Size: {x: 2.71, y: 0.58912826}
   m_EdgeRadius: 0
 --- !u!212 &2063043423
 SpriteRenderer:
@@ -22143,6 +22255,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!251 &2063043424
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063043420}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &2070779548
 GameObject:
   m_ObjectHideFlags: 0
@@ -23874,6 +24005,7 @@ GameObject:
   - component: {fileID: 2136528326}
   - component: {fileID: 2136528328}
   - component: {fileID: 2136528327}
+  - component: {fileID: 2136528329}
   m_Layer: 3
   m_Name: ElevatedGroundCave_1
   m_TagString: Untagged
@@ -23927,10 +24059,10 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.21137768}
+  m_Offset: {x: 0, y: 1.640914}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -23940,7 +24072,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.72, y: 4.3472443}
+  m_Size: {x: 2.72, y: 0.64266145}
   m_EdgeRadius: 0
 --- !u!212 &2136528328
 SpriteRenderer:
@@ -24001,6 +24133,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!251 &2136528329
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136528325}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &2142745661
 GameObject:
   m_ObjectHideFlags: 0
@@ -24392,6 +24543,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ed0ab532b4a3784c8bbef818be2a865, type: 3}
+--- !u!114 &7137275916059486357 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1611751278591355670, guid: 4ed0ab532b4a3784c8bbef818be2a865, type: 3}
+  m_PrefabInstance: {fileID: 7137275916059486356}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48dfe1c643fc7674daa87548b2b2385a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProgressionMenu
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

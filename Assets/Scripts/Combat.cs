@@ -23,6 +23,13 @@ public class Combat : MonoBehaviour
         dash_damage = Mathf.RoundToInt(attack_damage * 1.5f);
     }
 
+    /*
+     * Executa o ataque normal do jogador.
+     * Deteta todos os inimigos dentro do alcance de ataque.
+     * Calcula o dano a aplicar, tendo em conta a possibilidade de um golpe crítico, e aplica
+     * o dano ao inimigo.
+     * Ativa o HitStop e apresenta um indicador com o valor de dano causado.
+     */
     public void Attack()
     {
         
@@ -63,7 +70,13 @@ public class Combat : MonoBehaviour
             }
         }
     }
-
+    
+    /*
+     * Executa a habilidade Dash.
+     * Deteta os inimigos dentro do alcance de ataque e aplica o dano.
+     * Controla o número de impactos aplicados, ativa o HitStop no primeiro impacto e apresenta um indicador
+     * com o valor de dano causado.
+     */
     public void DashAttack(Transform player)
     {
         Collider2D[] hit_enemies = Physics2D.OverlapCircleAll(player.position, 0.8f, enemy_layer);
@@ -101,6 +114,12 @@ public class Combat : MonoBehaviour
         }
     }
 
+    /*
+     * Executa a habilidade Griffin Strike.
+     * Deteta os inimigos dentro do alcance de ataque e aplica o dano. 
+     * Verifica a possibilidade de um golpe crítico e aplica o dano ao inimigo ou Boss detetado.
+     * Ativa o HitStop e apresenta o valor de dano através de um indicador.
+     */
     public void GriffinStrikeAttack()
     {
         if (attack_check_transform != null)
@@ -140,6 +159,7 @@ public class Combat : MonoBehaviour
         } 
     }
 
+    //Recebe e atualiza os valores de dano e probabilidade de ataque crítico do jogador.
     public void ApplyDamage(int dmg, float crit_ch)
     {
         this.attack_damage = dmg;

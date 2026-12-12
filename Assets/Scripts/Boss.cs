@@ -4,6 +4,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pelo comportamento do Boss.
+ * Controla a perseguição, os ataques, o Dash, o dano que recebe e a morte do Boss, a animação,
+ * os sons e a interface da barra de vida.
+ */
 public class Boss : MonoBehaviour
 {
     private Rigidbody2D rb;
@@ -78,6 +83,11 @@ public class Boss : MonoBehaviour
         
     }
     
+    /* 
+     * Controla o comportamento e o movimento do Boss.
+     * Verifica se o combate está ativo.
+     * Determina se deve executar o Dash, perseguir o jogador ou iniciar um ataque.
+     */
     private void FixedUpdate()
     {
         if (!fight_started || is_dead || knockback.IsStunned() || is_dashing)
@@ -96,6 +106,10 @@ public class Boss : MonoBehaviour
         Attacking();
     }
     
+    /*
+     * Inverte a direção do Boss.
+     * Impede a alteração da direção durante um ataque.
+     */
     void Flip()
     {
         if (is_attacking)
@@ -109,17 +123,22 @@ public class Boss : MonoBehaviour
         transform.localScale = scale;
     }
     
-    
+    /*
+     * Se o Boss não estiver a atacar e o tempo de cooldown do ataque tiver terminado,
+     * inicia a coroutine responsável pelo ataque.
+     */
     void Attacking()
     { 
-       float distance = Mathf.Abs(player.position.x - transform.position.x);
-       
        if(!is_attacking && can_attack && PlayerInRange())
        {
            StartCoroutine(AttackPlayer());
        }
     }
     
+    /*
+     * Processa o dano recebido pelo Boss.
+     * Aplica o knockback e o hit flash, atualiza os pontos de vida e reproduz o respetivo som.
+     */
     public void TakeDamage(float damageAmount, Vector2 attacker_position)
     {
         hit_flash.OnDamage();
@@ -132,6 +151,11 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /*
+     * Atualiza os pontos de vida do Boss.
+     * Limita a vida entre zero e o valor máximo, atualiza a interface e
+     * inicia a morte do boss quando a vida chega a zero.
+     */
     public void SetHealth(float healthChange)
     {
         Health += healthChange;
@@ -144,6 +168,7 @@ public class Boss : MonoBehaviour
         }
     }
 
+    //Atualiza os elementos da interface relativos à vida do Boss.
     private void UpdateHealthUI()
     {
         health_slider.maxValue = MaxHealth;
@@ -151,6 +176,10 @@ public class Boss : MonoBehaviour
         health_text.text = MaxHealth + "/" + Health;
     }
     
+    /*
+     * Ativa a animação de morte, impede novas ações, desativa as colisões
+     * e a física do boss e esconde a interface de vida.
+     */
     private void Die()
     {
         if (is_dead)
@@ -167,11 +196,21 @@ public class Boss : MonoBehaviour
         health_panel.SetActive(false);
     }
 
+    /*
+     * Chamado quando a animação de morte termina.
+     * Notifica o NarrativeManager de que o combate foi concluído.
+     */
     public void DeathAnimationFinished()
     {
         NarrativeManager.Instance.CombatCompleted();
     }
     
+    /*
+     * Controla a perseguição.
+     * Determina a direção em que o Boss deve mover-se e verifica se o jogador está
+     * ao alcance de ataque para interromper o movimento.
+     * Durante um ataque, mantém o Boss parado.
+     */
     private void ChasePlayer()
     {
         if (is_attacking)
@@ -201,6 +240,10 @@ public class Boss : MonoBehaviour
         
     }
 
+    /*
+     * Inicia o combate com o jogador.
+     * Apresenta a barra de vida, atualiza os seus valores e inicia a animação de movimento.
+     */
     private void StartFight()
     {
         fight_started = true;
@@ -209,6 +252,11 @@ public class Boss : MonoBehaviour
         animator.SetBool("Walk", true);
     }
     
+    /*
+     * Deteta a entrada do jogador na arena do Boss.
+     * Guarda a referência do jogador e inicia o combate caso este ainda não tenha inicado
+     * e o Boss não esteja morto.
+     */
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player") && !fight_started && !is_dead)
@@ -218,6 +266,11 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /*
+     * Aplica dano ao jogador durante o ataque.
+     * Verifica se o Boss ainda está vivo e se o jogador se encontra dentro
+     * da área de ataque antes de aplicar o dano.
+     */
     public void DamageToPlayer()
     {
         if (is_dead)
@@ -232,6 +285,10 @@ public class Boss : MonoBehaviour
         
     }
 
+    /*
+     * Verifica se existe um jogador dentro do alcance de ataque.
+     * Devolve verdadeiro caso encontre um objeto com a tag Player.
+     */
     private bool PlayerInRange()
     {
        Collider2D hit = Physics2D.OverlapCircle(attack_transform.position, attack_range, ply_layer);
@@ -243,7 +300,14 @@ public class Boss : MonoBehaviour
 
        return hit.CompareTag("Player");
     }
-
+    
+    /*
+     * Executa a sequência de ataque.
+     * Impede a realização de outros ataques, interrompe o movimento, ativa a animação de ataque e
+     * reproduz o respetivo som.
+     * Após o tempo definido para o ataque, termina a animação e permite
+     * outro ataque após o período de cooldown.
+     */
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;
@@ -264,6 +328,12 @@ public class Boss : MonoBehaviour
         can_attack  = true;
     }
 
+    /*
+     * Executa a habilidade de Dash.
+     * Desativa temporariamente a possibilidade de utilizar outro Dash e aplica uma velocidade no eixo x.
+     * Durante a execução, aplica dano ao jogador se o detetar.
+     * Permite um novo Dash após o cooldown.
+     */
     private IEnumerator Dash()
     {
         can_dash = false;
@@ -304,6 +374,10 @@ public class Boss : MonoBehaviour
         
     }
 
+    /*
+     * Chamado quando termina a animação de morte(Badu).
+     * Inicia um dos finais através do NarrativeManager.
+     */
     public void OnBaduDeathAnimation()
     {
         NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Victory);
