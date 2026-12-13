@@ -1281,7 +1281,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 279516889}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: LoadOCreditsScene
+        m_MethodName: LoadCreditsScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2031,7 +2031,6 @@ MonoBehaviour:
   controlsButtonName: Controls
   mainMenuButtonName: MainMenu
   quitButtonName: Quit
-  enableDebugLogs: 1
   pausePanel: {fileID: 0}
 --- !u!4 &1807947284
 Transform:

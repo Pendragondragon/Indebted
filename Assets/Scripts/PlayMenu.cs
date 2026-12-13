@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /*
- * Classe responsável pela gestão das opções de início e carregamento de dados através do menu de jogo.
- * Permite iniciar um novo jogo, carregar uma gravação anterior, regressar ao menu principal
- * e encerrar a aplicação.
+* Classe responsável pela gestão das opções de início e carregamento de dados através do menu de jogo.
+* Permite iniciar um novo jogo, carregar uma gravação anterior, regressar ao menu principal
+* e encerrar a aplicação.
  */
 public class PlayMenu : MonoBehaviour
 {
@@ -19,19 +19,20 @@ public class PlayMenu : MonoBehaviour
     private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "savegame.json");
 
     /*
-     * Inicia um novo jogo.
-     * Limpa os dados de uma eventual gravação que estivesse  pendente 
+    * Inicia um novo jogo.
+    * Limpa os dados de uma eventual gravação que estivesse pendente e repõe a progressão.
      */
     public void LoadNewGameScene()
     {
         pendingSaveToApply = null;
+        PlayerProgressionState.Instance.ResetState();
         LoadSceneSafe(newGameSceneName);
     }
 
     /*
-     * Carrega os daods previamente guardado.
-     * Verifica se existe um ficheiro de gravação e, caso exista, lê o seu conteúdo e
-     * converte os dados JSON para um objeto Save.
+* Carrega os daods previamente guardado.
+* Verifica se existe um ficheiro de gravação e, caso exista, lê o seu conteúdo e
+* converte os dados JSON para um objeto Save.
      */
     public void LoadGameScene()
     {
@@ -68,11 +69,11 @@ public class PlayMenu : MonoBehaviour
     }
 
     /*
-     * Verifica se existem dados de gravação pendentes e se a cena carregada corresponde
-     * à cena onde o jogador guardou o progresso.
-     * Caso exista uma posição guardada, procura o PlayerController na nova cena e
-     * restaura a posição do jogador através das coordenadas X, Y e Z armazenadas no ficheiro de gravação.
-     * Depois de aplicar os dados, limpa a gravação pendente.
+    * Verifica se existem dados de gravação pendentes e se a cena carregada corresponde
+    * à cena onde o jogador guardou o progresso.
+    * Caso exista uma posição guardada, procura o PlayerController na nova cena e
+    * restaura a posição do jogador através das coordenadas X, Y e Z armazenadas no ficheiro de gravação.
+    * Depois de aplicar os dados, limpa a gravação pendente.
      */
     private static void OnSceneLoadedApplyPlayerPosition(Scene scene, LoadSceneMode mode)
     {
@@ -95,8 +96,8 @@ public class PlayMenu : MonoBehaviour
     }
 
     /*
-     * Regressa à cena do menu principal.
-     * Limpa os dados de uma eventual gravação que estivesse pendente. 
+    * Regressa à cena do menu principal.
+    * Limpa os dados de uma eventual gravação que estivesse pendente. 
      */
     public void LoadMainMenuScene()
     {

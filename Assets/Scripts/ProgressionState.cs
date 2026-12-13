@@ -2,11 +2,11 @@ using System;
 using UnityEngine;
 
 /*
- * Classe responsável por guardar e gerir o estado da progressão do jogador.
- * Mantém os atributos permanentes e os pontos disponíveis, permitindo que
- * estes dados sejam partilhados entre diferentes cenas.
- * Também permite confirmar alterações aos atributos, adicionar ou definir pontos disponíveis
- * e guardar ou carregar os dados da progressão.
+* Classe responsável por guardar e gerir o estado da progressão do jogador.
+* Mantém os atributos permanentes e os pontos disponíveis, permitindo que
+* estes dados sejam partilhados entre diferentes cenas.
+* Também permite confirmar alterações aos atributos, adicionar ou definir pontos disponíveis
+* e guardar ou carregar os dados da progressão.
  */
 public class PlayerProgressionState
 {
@@ -24,10 +24,18 @@ public class PlayerProgressionState
         AvailablePoints = 0;
     }
 
+    //Repõe os atributos e os pontos disponíveis para um novo jogo.
+    public void ResetState()
+    {
+        BaseAttributes = new Attributes();
+        AvailablePoints = 0;
+        Changed?.Invoke();
+    }
+
     /*
-     * Confirma as alterações feitas à progressão do jogador.
-     * Atualiza os atributos permanentes e a quantidade de pontos restantes.
-     * Cria uma cópia dos atributos recebidos.
+    * Confirma as alterações feitas à progressão do jogador.
+    * Atualiza os atributos permanentes e a quantidade de pontos restantes.
+    * Cria uma cópia dos atributos recebidos.
      */
     public void Commit(Attributes newBaseAttributes, int remainingPoints)
     {
@@ -57,9 +65,9 @@ public class PlayerProgressionState
 
     #region Save and Load
     /*
-     * Guarda os dados da progressão do jogador.
-     * Transfere a quantidade de pontos disponíveis e uma cópia dos atributos permanentes
-     * para a estrutura ProgressionSaveData.
+    * Guarda os dados da progressão do jogador.
+    * Transfere a quantidade de pontos disponíveis e uma cópia dos atributos permanentes
+    * para a estrutura ProgressionSaveData.
      */
     public void Save(ref ProgressionSaveData data)
     {
@@ -68,8 +76,8 @@ public class PlayerProgressionState
     }
 
     /*
-     * Carrega os dados da progressão do jogador.
-     * Restaura os atributos permanentes e os pontos disponíveis.
+    * Carrega os dados da progressão do jogador.
+    * Restaura os atributos permanentes e os pontos disponíveis.
      */
     public void Load(ProgressionSaveData data)
     {
