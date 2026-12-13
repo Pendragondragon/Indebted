@@ -2,6 +2,11 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+/*
+ * Classe responsável por controlar o efeito visual de dano.
+ * Altera temporariamente o material do SpriteRenderer para apresentar  o efeito de dano e,
+ * após um curto intervalo de tempo, repõe o material original.
+ */
 public class HitFlash : MonoBehaviour
 {
     private Material original_mat;
@@ -18,6 +23,10 @@ public class HitFlash : MonoBehaviour
         
     }
 
+    /*
+     * Inicia o efeito visual de dano.
+     * Verifica se já existe uma coroutine de Hit Flash em execução e interrompe-a antes de iniciar uma nova.
+     */
     public void OnDamage()
     {
         if (hit_flash != null)
@@ -27,6 +36,11 @@ public class HitFlash : MonoBehaviour
         hit_flash = StartCoroutine(Flash());
     }
 
+    /*
+     * Executa o efeito visual de dano.
+     * Substitui temporariamente o material original pelo material de dano.
+     * No final, limpa a referência à coroutine.
+     */
     private IEnumerator Flash()
     {
         sr.material = damage_mat;

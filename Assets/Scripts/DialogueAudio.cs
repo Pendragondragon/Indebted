@@ -1,11 +1,21 @@
 using UnityEngine;
 
+/*
+ * Classe responsável pela gestão dos sons associados ao sistema de diálogos.
+ * Gere a reprodução do áudio geral de cada diálogo e dos sons específicos de cada linha.
+ */
 public class DialogueAudio : MonoBehaviour
 {
     [Header("Audio")]
     [SerializeField] private AudioSource dialogueAudioSource;
     [SerializeField] private AudioSource lineAudioSource;
 
+    /*
+     * Reproduz o áudio geral associado a um diálogo.
+     * Interrompe qualquer reprodução anterior e limpa o AudioClip atualmente associado ao AudioSource.
+     * Caso exista um áudio definido no NPCDialogue, associa-o  ao AudioSource, configura o volume
+     * e a reprodução em loop e inicia a sua reprodução.
+     */
     public void PlayDialogueAudio(NPCDialogue dialogue)
     {
         if (dialogueAudioSource == null || dialogue == null) return;
@@ -22,6 +32,11 @@ public class DialogueAudio : MonoBehaviour
         }
     }
 
+    /*
+     * Reproduz o áudio correspondente a uma linha do diálogo.
+     * Verifica se a linha possui um AudioClip próprio.
+     * Caso contrário, utiliza o áudio geral definido no NPCDialogue.
+     */
     public void PlayLineAudio(DialogueLine line, NPCDialogue dialogue)
     {
         if (lineAudioSource == null) return;
@@ -31,17 +46,11 @@ public class DialogueAudio : MonoBehaviour
         AudioClip clipToPlay = line.clip != null
             ? line.clip
             : (dialogue != null ? dialogue.dialogue_clip : null);
-
-        if (clipToPlay == null)
-        {
-            Debug.LogWarning($"No AudioClip assigned for dialogue_index {line.dialogue_index} on {(dialogue != null ? dialogue.name : "null dialogue")}.");
-            return;
-        }
+        
 
         float volume;
         if (line.clip != null)
         {
-            // Treat 0f as unset/default 1f so unadjusted lines aren't silent
             volume = line.clip_volume > 0f ? line.clip_volume : 1f;
         }
         else
@@ -53,6 +62,7 @@ public class DialogueAudio : MonoBehaviour
         lineAudioSource.PlayOneShot(clipToPlay, volume);
     }
 
+    //Procura uma linha de diálogo através do seu índice.
     public void PlayLineByDialogueIndex(int dialogueIndex, NPCDialogue dialogue)
     {
         if (dialogue == null) return;
@@ -61,12 +71,9 @@ public class DialogueAudio : MonoBehaviour
         {
             PlayLineAudio(line, dialogue);
         }
-        else
-        {
-            Debug.LogWarning($"Could not find DialogueLine with dialogue_index {dialogueIndex} in {dialogue.name}.");
-        }
     }
 
+    //Interrompe a reprodução de todos os áudios associados ao sistema de diálogos.
     public void StopDialogueAudio()
     {
         if (dialogueAudioSource != null) dialogueAudioSource.Stop();
