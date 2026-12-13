@@ -44,7 +44,7 @@ MonoBehaviour:
   - dialogue_index: 3
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
-    dialogue_text: Thank you.
+    dialogue_text: "No, someone killed my parents. I\u2019ll avenge them one day."
     is_narrator: 0
     background: {fileID: 9091395909267127964, guid: a85730031da4af74ab6e9d516c0ae57e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
@@ -52,12 +52,20 @@ MonoBehaviour:
   - dialogue_index: 4
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
-    dialogue_text: '*Badu eyes get wider* Thank you.'
+    dialogue_text: Thank you
     is_narrator: 0
     background: {fileID: 9091395909267127964, guid: a85730031da4af74ab6e9d516c0ae57e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
   - dialogue_index: 5
+    speaker_name: Badu
+    speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
+    dialogue_text: '*Badu eyes get wider* Thank you.'
+    is_narrator: 0
+    background: {fileID: 9091395909267127964, guid: a85730031da4af74ab6e9d516c0ae57e, type: 3}
+    clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
+    clip_volume: 1
+  - dialogue_index: 6
     speaker_name: Player
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "What are you waiting for? I\u2019ll train you now."
@@ -65,7 +73,7 @@ MonoBehaviour:
     background: {fileID: 9091395909267127964, guid: a85730031da4af74ab6e9d516c0ae57e, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 6
+  - dialogue_index: 7
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: Ok!
@@ -73,7 +81,7 @@ MonoBehaviour:
     background: {fileID: 8673798471887738317, guid: 8ea2849c1297f1248a7a6688ea48bb12, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 7
+  - dialogue_index: 8
     speaker_name: Player
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: So what happened to your parents? Were you always alone?
@@ -81,7 +89,7 @@ MonoBehaviour:
     background: {fileID: -5199215789685172188, guid: 1d3c90853caf44f419abbd291e4448b2, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 8
+  - dialogue_index: 9
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: "No, someone killed my parents. I\u2019ll avenge them one day."
@@ -89,15 +97,15 @@ MonoBehaviour:
     background: {fileID: -5199215789685172188, guid: 1d3c90853caf44f419abbd291e4448b2, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 9
+  - dialogue_index: 10
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
-    dialogue_text: Thank you.
+    dialogue_text: ' Thank you.'
     is_narrator: 0
     background: {fileID: -5199215789685172188, guid: 1d3c90853caf44f419abbd291e4448b2, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 10
+  - dialogue_index: 11
     speaker_name: Badu
     speaker_sprite: {fileID: -2613594590892301624, guid: 415a48492430b064ab60343454688288, type: 3}
     dialogue_text: '*Badu eyes get wider* Thank you.'
@@ -105,7 +113,7 @@ MonoBehaviour:
     background: {fileID: -5199215789685172188, guid: 1d3c90853caf44f419abbd291e4448b2, type: 3}
     clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
     clip_volume: 1
-  - dialogue_index: 11
+  - dialogue_index: 12
     speaker_name: Player
     speaker_sprite: {fileID: 6863246505373101655, guid: dbfb4d1f55e07e848af39320d341f905, type: 3}
     dialogue_text: "What are you waiting for? I\u2019ll train you now."
@@ -118,18 +126,18 @@ MonoBehaviour:
     choices:
     - Badu lets go to the market!
     - Badu lets go to the fountain!
-    next_dialogue_index: 0100000006000000
+    next_dialogue_index: 0100000007000000
     ending_choice: 
-  - dialogue_index: 1
+  - dialogue_index: 3
     choices:
     - Oh, I see good luck with that
     - I can train you
-    next_dialogue_index: 0300000004000000
+    next_dialogue_index: 0400000005000000
     ending_choice: 
-  - dialogue_index: 1
+  - dialogue_index: 9
     choices:
     - Oh, I see good luck with that
     - I can train you
-    next_dialogue_index: 090000000a000000
+    next_dialogue_index: 0a0000000b000000
     ending_choice: 
-  end_dialogue_lines: 000000010001000000010001
+  end_dialogue_lines: 00000000010001000000010001
