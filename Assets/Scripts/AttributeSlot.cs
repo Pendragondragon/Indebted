@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /*
- * Classe responsável pela gestão de cada espaço de atributo no menu de progressão do jogador.
+ * Classe responsável pela gestão de cada espaço de atributo no menu de atributos e estatísticas do jogador.
  * Atualiza o valor de cada atributo no menu de progressãoe e
  * configura os botões para aumentar ou diminuir os seus valores.
  */

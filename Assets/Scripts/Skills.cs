@@ -1,7 +1,13 @@
 using System.Collections.Generic;
 
+/*
+ * Classe responsável pela gestão das habilidades desbloqueadas pelo jogador.
+ * Permite desbloquear habilidades, verificar quais estão disponíveis e guardar ou
+ * carregar o estado de cada habilidade.
+ */
 public class Skills
 {
+    // Lista das habilidades disponíveis.
     public enum Skill
     {
         Dash,
@@ -12,11 +18,16 @@ public class Skills
 
     private List<Skill> unlocked_skills;
 
+    //Inicializa a lista de habilidades desbloqueadas.
     public Skills()
     {
         unlocked_skills = new List<Skill>();
     }
 
+    /*
+     * Desbloqueia uma determinada habilidade.
+     * Antes de a adicionar à lista, verifica se já está desbloqueada.
+     */
     public void UnlockSkill(Skill skill)
     {
         if (!IsUnlocked(skill))
@@ -25,18 +36,21 @@ public class Skills
         }
     }
 
+    //Verifica se uma determinada habilidade já foi desbloqueada.
     public bool IsUnlocked(Skill skill)
     {
         return unlocked_skills.Contains(skill);
     }
 
     #region Save and Load
+    //Guarda o estado das habilidades do jogador.
     public void Save(ref SkillsSaveData data)
     {
         data.DashUnlocked = IsUnlocked(Skill.Dash);
         data.GriffinStrikeUnlocked = IsUnlocked(Skill.GriffinStrike);
     }
 
+    //Carrega o estado das habilidades do jogador.
     public void Load(SkillsSaveData data)
     {
         unlocked_skills.Clear();
@@ -54,6 +68,7 @@ public class Skills
     #endregion
 }
 
+//Estrutura responsável por armazenar o estado das habilidades do jogador
 [System.Serializable]
 public struct SkillsSaveData
 {

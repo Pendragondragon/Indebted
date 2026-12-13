@@ -104,7 +104,7 @@ public class PlayMenu : MonoBehaviour
         LoadSceneSafe(mainMenuSceneName);
     }
 
-    //Carrega a cena dada como argumento.
+    //Carrega a cena com o nome dado como argumento.
     private void LoadSceneSafe(string sceneName)
     {
         Time.timeScale = 1f;

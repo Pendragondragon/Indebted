@@ -3,6 +3,12 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão da vida do jogador.
+ * Controla a vida atual e máxima, aplica dano, gere a morte e a recuperação de vida após o respawn.
+ * Também atualiza os elementos da interface, ativa os efeitos de dano, aplica knockback e
+ * reproduz o respetivo som.
+ */
 public class PlayerHP : MonoBehaviour
 {
     private int health, maxHealth;
@@ -43,6 +49,7 @@ public class PlayerHP : MonoBehaviour
         OnHealthChange -= UpdateUI;
     }
 
+    //Define a vida máxima do jogador.
     public void SetMaxHealth(int amount)
     {
         int previous_max_health = maxHealth;
@@ -60,6 +67,7 @@ public class PlayerHP : MonoBehaviour
         OnHealthChange?.Invoke(health, maxHealth);
     }
 
+    //Atualiza os elementos da interface relacionados com a vida.
     private void UpdateUI(int current, int max)
     {
         if (slider != null)
@@ -74,6 +82,11 @@ public class PlayerHP : MonoBehaviour
         }
     }
 
+    /*
+     * Aplica dano ao jogador.
+     * Ativa o efeito de HitStop, o efeito visual de dano e o knockback.
+     * Atualiza também a vida do jogador e reproduz o som de dano.
+     */
     public void TakeDamage(int damage, Vector2 attacker_position)
     {
         if (HitStop.Instance != null)
@@ -99,6 +112,11 @@ public class PlayerHP : MonoBehaviour
         }
     }
 
+    /*
+     * Altera a vida atual do jogador.
+     * Caso a vida chegue a zero, verifica se o jogador está no combate final.
+     * Se estiver, inicia um dos finais. 
+     */
     public void SetHealth(int amount)
     {
         if (isDead) return;
@@ -126,6 +144,7 @@ public class PlayerHP : MonoBehaviour
         }
     }
 
+    //Repõe a vida do jogador após o respawn.
     public void ResetHealthAfterRespawn()
     {
         isDead = false;

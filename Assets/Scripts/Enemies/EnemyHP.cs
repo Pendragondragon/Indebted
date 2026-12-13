@@ -1,12 +1,17 @@
 using UnityEngine;
 
+/*
+ * Classe responsável pela gestão e apresentação da barra de vida dos inimigos.
+ * Atualiza a quantidade de vida apresentada através de uma barra, acompanha a posição do inimigo
+ * e ajusta a sua rotação para ficar alinhada com a câmara do jogo.
+ */
 public class EnemyHP : MonoBehaviour
 {
     public float Health, MaxHealth, Width, Height;
 
     [SerializeField] private RectTransform healthBarEnemy;
-    [SerializeField] private Transform target; // The enemy transform it follows
-    [SerializeField] private Vector3 offset = new Vector3(0f, 5.0f, 0f); // Height above head
+    [SerializeField] private Transform target;
+    [SerializeField] private Vector3 offset = new Vector3(0f, 5.0f, 0f);
 
     private Camera cam;
 
@@ -14,25 +19,21 @@ public class EnemyHP : MonoBehaviour
     {
         cam = Camera.main;
         
-        // If target isn't assigned, automatically grab the parent object (the Enemy)
         if (target == null && transform.parent != null)
         {
             target = transform.parent;
         }
-
-        MaxHealth = 100f; // Default fallback
+        
         Health = MaxHealth;
     }
 
     void Update()
     {
-        // Make the health bar follow the enemy's position plus the offset
         if (target != null)
         {
             transform.position = target.position + offset;
         }
-
-        // Keep the health bar facing the camera properly
+        
         if (cam != null)
         {
             transform.rotation = cam.transform.rotation;
@@ -44,6 +45,11 @@ public class EnemyHP : MonoBehaviour
         MaxHealth = maxHealth;
     }
 
+    /*
+     * Atualiza a vida atual do inimigo e a representação visual da barra.
+     * Calcula a percentagem de vida restante em relação à vida máxima e utiliza esse
+     * valor para ajustar a largura da barra de vida,
+     */
     public void SetHealth(float health)
     {
         Health = health;

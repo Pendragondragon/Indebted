@@ -5,6 +5,11 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pelo comportamento dos inimigos.
+ * Controla a movimentação, patrulha, deteção e perseguição do jogador, ataques, receção de dano e morte.
+ * Também gere as animações, os efeitos visuais de dano, o knockback, os sons e a barra de vida do inimigo.
+ */
 public class Enemy : MonoBehaviour
 {
     private Rigidbody2D rb;
@@ -92,6 +97,7 @@ public class Enemy : MonoBehaviour
         
     }
     
+    //Inverte a direção para a qual o inimigo está virado.
     void Flip()
     {
         moving_right = !moving_right;
@@ -100,6 +106,12 @@ public class Enemy : MonoBehaviour
         transform.localScale = scale;
     }
 
+    /*
+     * Controla a patrulha do inimigo.
+     * Utiliza Raycasts para verificar se existe chão e se há paredes ou obstáculos à frente.
+     * Caso não exista chão ou seja detetado um obstáculo, inverte a direção
+     * ou para de perseguir o jogador e inverte a direção.
+     */
     private void Patrol()
     {
         animator.SetBool("Walking", true);
@@ -116,6 +128,11 @@ public class Enemy : MonoBehaviour
         
     }
     
+    /*
+     * Verifica se o jogador está dentro da área de deteção do inimigo.
+     * Caso o jogador seja encontrado, ativa o estado de perseguição e calcula a distância em x entre ambos.
+     * Se o jogador estiver dentro do alcance de ataque e o inimigo puder atacar.
+     */
     void Attacking()
     { 
         if (player_check_transform != null && !knockback.IsStunned())
@@ -138,6 +155,12 @@ public class Enemy : MonoBehaviour
         }
     }
     
+    /*
+     * Executado quando o inimigo recebe dano.
+     * Cancela o ataque atual, ativa o efeito visual de dano,
+     * aplica knockback, indica que o inimigo foi atingido, atualiza a vida
+     * e reproduz o respetivo som de dano.
+     */
     public void TakeDamage(float damageAmount, Vector2 attacker_position)
     {
         CancelAttack();
@@ -152,6 +175,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    //Altera a quantidade de vida do inimigo.
     public void SetHealth(float healthChange)
     {
         Health += healthChange;
@@ -168,6 +192,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    //Trata da morte do inimigo.
     void Die()
     {
         animator.SetTrigger("Death");
@@ -175,7 +200,7 @@ public class Enemy : MonoBehaviour
         {
             rb.simulated = false;
         }
-        // Disable the box collider so the player can't keep hitting a dead enemy
+      
         BoxCollider2D boxCol = GetComponent<BoxCollider2D>();
         if (boxCol != null)
         {
@@ -185,11 +210,20 @@ public class Enemy : MonoBehaviour
         enabled = false;
     }
 
+    // Destrói o objeto do inimigo após um intervalo.
     public void OnDeathFinished()
     {
         Destroy(gameObject, 2.5f); 
     }
     
+    /*
+     * Controla a perseguição do jogador.
+     * Calcula a posição horizontal do jogador em relação ao inimigo  e altera a
+     * direção do inimigo caso seja necessário.
+     * Se o jogador estiver dentro do alcance de ataque ou o inimigo já estiver a atacar,
+     * interrompe a movimentação horizontal.
+     * Quando a distância entre ambos ultrapassa um certo valor, para de perseguir.
+     */
     private void ChasePlayer()
     {
         float distance = player.position.x - transform.position.x;
@@ -215,11 +249,13 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    //Aplica dano ao jogador.
     public void DamageToPlayer()
     {
         player_health.TakeDamage(attack_damage, transform.position);
     }
 
+    //Cancela o ataque atual.
     private void CancelAttack()
     {
         StopCoroutine(AttackPlayer());
@@ -229,6 +265,12 @@ public class Enemy : MonoBehaviour
 
     }
 
+    /*
+     * Controla a execução do ataque do inimigo.
+     * Ativa o estado de ataque e impede o início de outros ataques.
+     * Reproduz o som correspondente e mantém a animação de ataque ativa durante 0,5 segundos.
+     * Depois desse período, termina o ataque e inicia um cooldown antes de permitir um novo ataque.
+     */
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;

@@ -3,22 +3,26 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/*
+ * Classe responsável pela gestão do menu de atributos e estatísitcas do jogador.
+ * Permite distribuir pontos pelos atributos, visualizar as alterações previstas nas estatísticas,
+ * confirmar ou cancelar as alterações e atribuir pontos de bónus ao entrar em determinadas cenas.
+ * Sincroniza os dados com o PlayerProgressionState, garantindo que os atributos e
+ * os pontos disponíveis são partilhados entre cenas.
+ */
 public class ProgressionMenu : MonoBehaviour
 {
     private const int NightSceneBonusPoints = 5;
 
     public event Action on_stats_changed;
-
-    [Header("UI References")]
+    
     public TMP_Text points_text;
     public AttributeSlot[] slots;
     public StatSlot[] stats_slots;
-
-    [Header("Settings")]
+    
     public int available_points;
     private int starting_points;
-
-    [Tooltip("Scene names that grant 5 attribute points. Leave as-is or match your exact Night 2 / Night 3 scene names.")]
+    
     public string[] five_point_scenes = new string[]
     {
         "Night2",
@@ -69,13 +73,19 @@ public class ProgressionMenu : MonoBehaviour
         }
     }
 
+    /*
+     * Chamado quando o estado partilhado da progressão sofre alterações.
+     * Atualiza os atributos e os pontos disponíveis com os novos valores, configura os elementos da interface
+     * e atualiza a informação apresentada.
+     */
     private void HandleExternalStateChanged()
     {
         SyncFromSharedState();
         EnsureSlotsSetup();
         RefreshUI();
     }
-
+    
+    // Configura os elementos da interface responsáveis pelos atributos.
     private void EnsureSlotsSetup()
     {
         if (slots == null) return;
@@ -89,6 +99,10 @@ public class ProgressionMenu : MonoBehaviour
         }
     }
 
+    /*
+     * Verifica se a cena atual corresponde à segunda ou terceira noite.
+     * Caso corresponda e ainda não tenha recebido os pontos de bónus, atribui cinco pontos ao jogador.
+     */
     private void ApplyNightScenePointsIfNeeded()
     {
         if (PlayerProgressionState.Instance == null) return;
@@ -105,11 +119,16 @@ public class ProgressionMenu : MonoBehaviour
         }
 
         last_granted_scene = sceneName;
-
-        // Sets the player to 5 points on the 2nd/3rd night scene; change to AddPoints(NightSceneBonusPoints) if they should stack.
+        
         PlayerProgressionState.Instance.SetAvailablePoints(NightSceneBonusPoints);
     }
 
+    /*
+     * Verifica se o nome de uma cena corresponde à segunda ou terceira noite.
+     * Primeiro compara o nome com os valores definidos no array five_point_scenes.
+     * Caso não encontre correspondência, verifica também algumas variações
+     * do nome através de comparações de texto.
+     */
     private bool IsSecondOrThirdNightScene(string sceneName)
     {
         if (five_point_scenes != null)
@@ -126,13 +145,14 @@ public class ProgressionMenu : MonoBehaviour
 
         string lower = sceneName.ToLowerInvariant();
         return lower.Contains("night2") ||
-               lower.Contains("night 2") ||
-               lower.Contains("secondnight") ||
-               lower.Contains("night3") ||
-               lower.Contains("night 3") ||
-               lower.Contains("thirdnight");
+               lower.Contains("night3");
     }
 
+    /*
+     * Obtém os atributos e os pontos disponíveis do jogador através do PlayerProgressionState e
+     * atualiza os valores utilizados pelo menu.
+     * Cria uma cópia dos atributos para permitir alterações temporárias antes de serem confirmadas.
+     */
     private void SyncFromSharedState()
     {
         var state = PlayerProgressionState.Instance;
@@ -149,6 +169,7 @@ public class ProgressionMenu : MonoBehaviour
         preview_attributes = base_attributes.Clone();
     }
 
+    //Atualiza os elementos do menu.
     public void RefreshUI()
     {
         if (points_text != null)
@@ -170,6 +191,7 @@ public class ProgressionMenu : MonoBehaviour
         RefreshStatsMenu();
     }
 
+    //Devolve o valor de um determinado atributo (permanente ou temporário).
     public int GetAttributeValue(AttributeType type, bool is_preview)
     {
         if (is_preview && preview_attributes != null)
@@ -180,6 +202,13 @@ public class ProgressionMenu : MonoBehaviour
         return base_attributes != null ? base_attributes.Get(type) : 0;
     }
 
+    /*
+     * Altera temporariamente o valor de um atributo.
+     * Quando recebe um valor positivo, aumenta o atributo.
+     * Quando recebe um valor negativo, remove pontos anteriormente distribuídos,
+     * sem permitir que o atributo fique abaixo do seu valor permanente.
+     * No final, atualiza a interface.
+     */
     public void ModifyAttributeValue(AttributeType type, int amount)
     {
         if (amount == 0)
@@ -222,13 +251,16 @@ public class ProgressionMenu : MonoBehaviour
             preview_attributes.Set(type, current_preview - removed);
             available_points += removed;
         }
-
-        int updatedPreview = preview_attributes.Get(type);
-        Debug.Log($"[ProgressionMenu] Modify {type} by {amount} | avail={available_points}, preview={updatedPreview}, base={permanent_base}");
+        
 
         RefreshUI();
     }
 
+    /*
+     * Confirma as alterações feitas aos atributos.
+     * Copia os valores temporários para os atributos permanentes, atualiza os pontos disponíveis,
+     * atualiza a interface e notifica os restantes através do evento.
+     */
     public void ConfirmChanges()
     {
         if (preview_attributes == null)
@@ -248,6 +280,11 @@ public class ProgressionMenu : MonoBehaviour
         on_stats_changed?.Invoke();
     }
 
+    /*
+     * Cancela as alterações feitas aos atributos.
+     * Restaura os valores temporários para os valores permanentes, devolve
+     * a quantidade inicial de pontos disponíveis e atualiza a interface.
+     */
     public void CancelChanges()
     {
         if (base_attributes == null)
@@ -260,6 +297,12 @@ public class ProgressionMenu : MonoBehaviour
         RefreshUI();
     }
 
+    /*
+     * Atualiza as estatísticas apresentadas no menu de progressão.
+     * Compara os valores calculados a partir dos atributos permanentes com
+     * os valores previstos, permitindo visualizar as alterações na vida máxima,
+     * dano de ataque e chance de crítico.
+     */
     public void RefreshStatsMenu()
     {
         if (stats_slots == null || stats_slots.Length < 3 || base_attributes == null || preview_attributes == null)
@@ -281,6 +324,7 @@ public class ProgressionMenu : MonoBehaviour
         }
     }
 
+    //Sincroniza os atributos temporários com os atributos permanentes.
     public void SyncPreviewFromBase()
     {
         if (base_attributes == null)
@@ -294,6 +338,8 @@ public class ProgressionMenu : MonoBehaviour
         on_stats_changed?.Invoke();
     }
 
+    
+    //Define a quantidade de pontos disponíveis para o jogador.
     public void SetAvailablePoints(int points)
     {
         if (PlayerProgressionState.Instance != null)

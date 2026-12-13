@@ -1,6 +1,11 @@
 using TMPro;
 using UnityEngine;
 
+/*
+ * Classe responsável pela apresentação das estatísticas do jogador no menu de atributos e estatísticas.
+ * Apresenta o nome da estatística, o seu valor previsto após as alterações e
+ * a diferença em relação ao valor permanente.
+ */
 public class StatSlot : MonoBehaviour
 {
     public string display_name;
@@ -15,7 +20,8 @@ public class StatSlot : MonoBehaviour
             name_text.text = display_name;
         }
     }
-
+    
+    //Atualiza os valores apresentados na interface.
     public void Refresh(float base_value, float preview_value)
     {
         if (value_text != null)
