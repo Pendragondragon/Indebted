@@ -2,6 +2,13 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável por armazenar os dados de cada diálogo.
+ * Permite configurar a velocidade de apresentação do texto, os áudios associados ao diálogo
+ * e as diferentes linhas de fala.
+ * Armazena também as opções de escolha e a informação necessária para determinar a progressão do diálogo
+ * e os finais associados.
+ */
 [CreateAssetMenu(fileName = "NPCDialogue", menuName = "Scriptable Objects/NPCDialogue")]
 public class NPCDialogue : ScriptableObject
 {
@@ -16,6 +23,12 @@ public class NPCDialogue : ScriptableObject
     public DialogueChoice[] dialogue_choices;
     public bool[] end_dialogue_lines;
 
+    /*
+     * Procura uma linha de diálogo através do índice recebido.
+     * Percorre o conjunto de linhas armazenadas e compara o dialogue_index de cada uma com o índice pretendido.
+     * Caso encontre uma correspondência, devolve a linha e retorna verdadeiro.
+     * Caso contrário, atribui o valor por defeito a foundLine e retorna falso.
+     */
     public bool TryGetLineByIndex(int targetIndex, out DialogueLine foundLine)
     {
         if (dialogue_lines != null)
@@ -35,6 +48,7 @@ public class NPCDialogue : ScriptableObject
     }
 }
 
+// Estrutura responsável por armazenar os dados de cada linha  de um diálogo.
 [System.Serializable]
 public struct DialogueLine
 {
@@ -50,12 +64,17 @@ public struct DialogueLine
     [Range(0f, 1f)] public float clip_volume;
 }
 
+/*
+ * Enumeração responsável por identificar o tipo de consequência associado a uma escolha
+ * realizada durante um diálogo.
+ */
 public enum DialogueEndingChoice
 {
     Combat,
     Pacifist
 }
 
+//Classe responsável por armazenar as opções de escolha disponíveis numa determinada linha de diálogo.
 [System.Serializable]
 public class DialogueChoice
 {

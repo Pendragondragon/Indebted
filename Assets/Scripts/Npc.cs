@@ -5,6 +5,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão dos diálogos das personagens.
+ * Controla a apresentação das falas, a escrita do texto, a interação do jogador
+ * e a escolha entre diferentes opções de diálogo.
+ */
 public class Npc : MonoBehaviour
 {
     public NPCDialogue dialogue_data;
@@ -40,6 +45,12 @@ public class Npc : MonoBehaviour
         NarrativeManager.Instance.RegisterDialogue(this);
     }
 
+    /*
+     * Inicia a apresentação de um novo diálogo.
+     * Verifica se já existe um diálogo ativo.
+     * Guarda os dados recebidos, reinicia os índices e estados, limpa as escolhas anteriores,
+     * apresenta a interface e inicia a apresentação da primeira linha.
+     */
     public void Dialogue(NPCDialogue new_dialogue)
     {
         if (is_dialogue_active)
@@ -60,6 +71,14 @@ public class Npc : MonoBehaviour
         DisplayCurrentLine();
     }
     
+    /*
+     * Avança para a próxima linha do diálogo.
+     * Limpa as escolhas anteriores e verifica se a linha atual está definida
+     * como uma linha que termina o diálogo.
+     * Caso exista uma escolha associada à linha atual, apresenta as opções disponíveis.
+     * Caso contrário, apresenta a linha seguinte.
+     * Se não existirem mais linhas, termina o diálogo.
+     */
     void NextLine()
     {
         dialogue_ui.ClearChoices();
@@ -96,6 +115,10 @@ public class Npc : MonoBehaviour
         
     }
     
+    /*
+     * Apresenta as opções de escolha associadas a uma linha específica do diálogo.
+     * Ativa o estado de escolha e percorre as opções disponíveis, criando um botão para cada uma.
+     */
     void DisplayChoices(DialogueChoice choice)
     {
         is_choosing = true;
@@ -114,6 +137,12 @@ public class Npc : MonoBehaviour
         }
     }
 
+    /*
+     * Processa a opção selecionada pelo jogador.
+     * Desativa o estado de escolha e verifica se a opção corresponde ao final pacifista.
+     * Atualiza o índice do diálogo para a linha associada à escolha,
+     * limpa os botões apresentados e continua a apresentação do diálogo.
+     */
     void ChooseOption(int next_index, DialogueEndingChoice  choice)
     {
         is_choosing  = false;
@@ -128,6 +157,13 @@ public class Npc : MonoBehaviour
         DisplayCurrentLine();
     }
 
+    
+    /*
+     * Apresenta a linha de diálogo correspondente ao índice atual.
+     * Interrompe uma eventual coroutine de escrita anterior, obtém
+     * os dados da linha atual e atualiza as informações.
+     * No final, inicia a coroutine responsável pela escrita do texto.
+     */
     void DisplayCurrentLine()
     {
         if (typing_coroutine != null)
@@ -141,6 +177,11 @@ public class Npc : MonoBehaviour
         typing_coroutine = StartCoroutine(TypeLine(current_line.dialogue_text));
     }
     
+    /*
+     * Termina a apresentação do diálogo.
+     * Se o jogador tiver escolhido o final pacifista, inicia o respetivo final.
+     * Caso contrário, informa  que o diálogo terminou.
+     */
     public void EndDialogue()
     {
         if (typing_coroutine != null)
@@ -168,6 +209,12 @@ public class Npc : MonoBehaviour
         
     }
 
+    /*
+     * Controla o avanço da apresentação do diálogo.
+     * Impede a interação quando não existe um diálogo ativo ou quando o jogador está a escolher uma opção.
+     * Se o texto ainda estiver a ser escrito, interrompe a escrita  eapresenta imediatamente a linha completa.
+     * Caso contrário, avança para a próxima linha do diálogo.
+     */
     private void AdvanceDialogue()
     {
         if (!is_dialogue_active || is_choosing)
@@ -191,11 +238,17 @@ public class Npc : MonoBehaviour
         
     }
 
+    //Recebe o evento de interação do jogador.
     private void Interacting(InputAction.CallbackContext ctx)
     {
         AdvanceDialogue();
     }
     
+    /*
+     * Limpa o texto apresentado antes de escrever.
+     * Percorre os caracteres, acrescentando cada letra ao texto.
+     * Quando todos os caracteres são apresentados, desativa o estado de escrita e limpa a referência da coroutine.
+     */
     IEnumerator TypeLine(string text_line)
     {
         is_typing = true;

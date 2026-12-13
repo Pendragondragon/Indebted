@@ -45,9 +45,10 @@ public class PlayerHP : MonoBehaviour
 
     public void SetMaxHealth(int amount)
     {
+        int previous_max_health = maxHealth;
         maxHealth = amount;
 
-        if (health <= 0)
+        if (maxHealth > previous_max_health || health <= 0)
         {
             health = maxHealth;
         }
@@ -114,10 +115,6 @@ public class PlayerHP : MonoBehaviour
                     NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
                 }
             }
-            else
-            {
-                Debug.LogWarning("[PlayerHP] NarrativeManager.Instance is null during fatal damage.", this);
-            }
 
             isDead = true;
 
@@ -125,10 +122,6 @@ public class PlayerHP : MonoBehaviour
             {
                 player.Death();
                 player.TriggerRespawn(1.0f);
-            }
-            else
-            {
-                Debug.LogWarning("[PlayerHP] player reference is null on fatal damage.", this);
             }
         }
     }

@@ -2,8 +2,17 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
+/*
+ * Classe responsável pela gestão da progressão da narrativa.
+ * Controla a sequência de diálogos, combates e mudanças de cena ao longo da narrativa.
+ */
 public class NarrativeManager : MonoBehaviour
 {
+    /*
+     * Enumeração  que identifica as diferentes etapas da narrativa.
+     * Permite controlar a progressão da narrativa.
+     */
     private enum Story
     {
         Day1TaxCollector,
@@ -26,6 +35,10 @@ public class NarrativeManager : MonoBehaviour
         Night3BaduCombat
     }
 
+    /*
+     * Enumeração que identifica os diferentes finais possíveis.
+     * Utilizada para determinar o final alcançado pelo jogador.
+     */
     public enum Endings
     {
         Pacifist,
@@ -84,18 +97,24 @@ public class NarrativeManager : MonoBehaviour
         ending_scene = "EndingScene";
     }
 
+    /*
+     * Inicia o diálogo.
+     * Utiliza o Npc registado como responsável pela apresentação do diálogo recebido.
+     */
     private void StartDialogue(NPCDialogue dialogue)
     {
         Time.timeScale = 1f;
         dialogue_runner.Dialogue(dialogue);
     }
 
+    //Regista o objeto Npc responsável pela apresentação dos diálogos.
     public void RegisterDialogue(Npc npc)
     {
         dialogue_runner = npc;
         StartCurrentPart();
     }
 
+    //Determina qual a ação correspondente a etapa atual da narrativa.
     private void StartCurrentPart()
     {
         switch (current_story)
@@ -153,6 +172,10 @@ public class NarrativeManager : MonoBehaviour
         }
     }
 
+    /*
+     * Atualiza a progressão da narrativa quando um diálogo termina.
+     * Verifica a etapa atual e define a etapa seguinte.
+     */
     public void DialogueFinished()
     {
         switch (current_story)
@@ -199,6 +222,11 @@ public class NarrativeManager : MonoBehaviour
         StartCurrentPart();
     }
 
+    /*
+     * Atualiza a progressão da narrativa quando um combate termina.
+     * Verifica qual o combate que foi concluído e define a proxima parte da história.
+     * Caso o combate final com Badu seja concluído, inicia um dos finais.
+     */
     public void CombatCompleted()
     {
         switch (current_story)
@@ -220,6 +248,11 @@ public class NarrativeManager : MonoBehaviour
         CircleWipeController.Instance.LoadWithCircleWipe(dialogue_scene);
     }
 
+    /*
+     * Inicia o final correspondente ao resultado alcançado pelo jogador.
+     * Guarda o final alcançado e reinicia a história.
+     * Por fim, carrega a cena EndingScene.
+     */
     public void StartEnding(Endings ending)
     {
         current_ending = ending;
@@ -230,6 +263,7 @@ public class NarrativeManager : MonoBehaviour
         SceneManager.LoadScene(ending_scene);
     }
 
+    //Verifica se a etapa atual da história corresponde ao combate final contra Badu.
     public bool IsFinalCombat()
     {
         return current_story == Story.Night3BaduCombat;

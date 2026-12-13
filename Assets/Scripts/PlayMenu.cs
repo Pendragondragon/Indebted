@@ -2,6 +2,11 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/*
+ * Classe responsável pela gestão das opções de início e carregamento de dados através do menu de jogo.
+ * Permite iniciar um novo jogo, carregar uma gravação anterior, regressar ao menu principal
+ * e encerrar a aplicação.
+ */
 public class PlayMenu : MonoBehaviour
 {
     [SerializeField] private string newGameSceneName = "DialogueScene";
@@ -10,19 +15,28 @@ public class PlayMenu : MonoBehaviour
     private static Save pendingSaveToApply;
     private static bool listenerRegistered;
 
+    //Obtém o caminho completo do ficheiro.
     private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "savegame.json");
 
+    /*
+     * Inicia um novo jogo.
+     * Limpa os dados de uma eventual gravação que estivesse  pendente 
+     */
     public void LoadNewGameScene()
     {
         pendingSaveToApply = null;
         LoadSceneSafe(newGameSceneName);
     }
 
+    /*
+     * Carrega os daods previamente guardado.
+     * Verifica se existe um ficheiro de gravação e, caso exista, lê o seu conteúdo e
+     * converte os dados JSON para um objeto Save.
+     */
     public void LoadGameScene()
     {
         if (!File.Exists(SaveFilePath))
         {
-            Debug.LogWarning($"No save file found at: {SaveFilePath}");
             return;
         }
 
@@ -31,7 +45,6 @@ public class PlayMenu : MonoBehaviour
 
         if (data == null || string.IsNullOrEmpty(data.savedSceneName))
         {
-            Debug.LogWarning("Save file was empty or missing a scene name.");
             return;
         }
 
@@ -54,6 +67,13 @@ public class PlayMenu : MonoBehaviour
         LoadSceneSafe(data.savedSceneName);
     }
 
+    /*
+     * Verifica se existem dados de gravação pendentes e se a cena carregada corresponde
+     * à cena onde o jogador guardou o progresso.
+     * Caso exista uma posição guardada, procura o PlayerController na nova cena e
+     * restaura a posição do jogador através das coordenadas X, Y e Z armazenadas no ficheiro de gravação.
+     * Depois de aplicar os dados, limpa a gravação pendente.
+     */
     private static void OnSceneLoadedApplyPlayerPosition(Scene scene, LoadSceneMode mode)
     {
         if (pendingSaveToApply == null) return;
@@ -74,12 +94,17 @@ public class PlayMenu : MonoBehaviour
         }
     }
 
+    /*
+     * Regressa à cena do menu principal.
+     * Limpa os dados de uma eventual gravação que estivesse pendente. 
+     */
     public void LoadMainMenuScene()
     {
         pendingSaveToApply = null;
         LoadSceneSafe(mainMenuSceneName);
     }
 
+    //Carrega a cena dada como argumento.
     private void LoadSceneSafe(string sceneName)
     {
         Time.timeScale = 1f;
@@ -90,11 +115,11 @@ public class PlayMenu : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning($"CircleWipeController.Instance is null. Loading '{sceneName}' directly.");
             SceneManager.LoadScene(sceneName);
         }
     }
 
+    //Termina a execução do jogo.
     public void QuitGame()
     {
     #if UNITY_EDITOR

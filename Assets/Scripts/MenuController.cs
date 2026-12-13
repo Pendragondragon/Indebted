@@ -2,6 +2,10 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/*
+ * Classe responsável pela gestão dos menus de atributos e estatísticas e de habilidades.
+ * Controla a abrir e fechar dos menus através da tecla de input atribuido a cada um.
+ */
 public class MenuController : MonoBehaviour
 {
     public PlyActions actions;
@@ -31,8 +35,7 @@ public class MenuController : MonoBehaviour
         actions.Player.AttMenu.performed -= OpenProgressionMenu;
         actions.Player.SkillMenu.performed -= OpenSkillMenu;
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
       progression_menu = GameObject.Find("ProgressionMenu");  
@@ -41,6 +44,7 @@ public class MenuController : MonoBehaviour
       skills_menu.SetActive(false);
     }
 
+    //Controla o abrir e fechar do menu de atributos e estatísticas.
     private void OpenProgressionMenu(InputAction.CallbackContext ctx)
     {
         if (ctx.performed)
@@ -51,6 +55,10 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    /*
+     * Controla o abrir e fechar do menu de habilidades.
+     * Atualiza os pontos de habilidade através do SkillsTree.
+     */
     private void OpenSkillMenu(InputAction.CallbackContext ctx)
     {
         if (ctx.performed)
