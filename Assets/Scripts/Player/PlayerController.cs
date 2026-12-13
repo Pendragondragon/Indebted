@@ -7,11 +7,11 @@ using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 
 /*
- * Classe responsável pelo controlo do jogador.
- * Gere a movimentação, os saltos, os ataques, o Dash e a habilidade Griffin Strike.
- * Também controla as animações, os sons, a deteção do chão, os efeitos de gravidade, a morte e o
- * respawn do jogador.
- * Gere ainda os dados da posição do jogador.
+* Classe responsável pelo controlo do jogador.
+* Gere a movimentação, os saltos, os ataques, o Dash e a habilidade Griffin Strike.
+* Também controla as animações, os sons, a deteção do chão, os efeitos de gravidade, a morte e o
+* respawn do jogador.
+* Gere ainda os dados da posição do jogador.
  */
 public class PlayerController : MonoBehaviour
 {
@@ -63,7 +63,7 @@ public class PlayerController : MonoBehaviour
     private Combat combat;
     private Knockback knockback;
     
-    [SerializeField] private MenuController  menu;
+    [SerializeField] private MenuController menu;
 
     Vector2 checkpointPos;
     private bool isRespawning;
@@ -156,16 +156,21 @@ public class PlayerController : MonoBehaviour
         }
         dash_trail = GetComponent<TrailRenderer>();
 
-
         checkpointPos = transform.position;
     }
 
+    //Atualiza a posição do checkpoint para onde o jogador deve regressar no respawn.
+    public void SetCheckpoint(Vector2 newCheckpointPos)
+    {
+        checkpointPos = newCheckpointPos;
+    }
+
     /*
-     * Atualiza o estado do jogador, verifica se está no chão, controla as animações de salto e queda,
-     * aplica a movimentação em x e ajusta a gravidade.
-     * Também verifica se o cursor do rato está sobre algum elemento da interface.
-     * Interrompe determinadas atualizações quando o jogador está a executar um Dash, não pode movimentar-se,
-     * está atordoado ou o jogo está em pausa.
+* Atualiza o estado do jogador, verifica se está no chão, controla as animações de salto e queda,
+* aplica a movimentação em x e ajusta a gravidade.
+* Também verifica se o cursor do rato está sobre algum elemento da interface.
+* Interrompe determinadas atualizações quando o jogador está a executar um Dash, não pode movimentar-se,
+* está atordoado ou o jogo está em pausa.
      */
     void Update()
     {
@@ -184,7 +189,7 @@ public class PlayerController : MonoBehaviour
         if (knockback.IsStunned())
         {
             animator.SetBool("IsRunning", false);
-            return; 
+            return;
         }
         
         if (PauseController.IsGamePaused)
@@ -205,10 +210,10 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Trata do input de movimentação do jogador.
-     * Obtém o valor em x do input, atualiza a direção do sprite  e controla a animação de corrida.
-     * Caso o jogador não possa movimentar-se, interrompe a movimentação e desativa a animação de corrida.
-     * Reproduz o rspetivo som.
+* Trata do input de movimentação do jogador.
+* Obtém o valor em x do input, atualiza a direção do sprite e controla a animação de corrida.
+* Caso o jogador não possa movimentar-se, interrompe a movimentação e desativa a animação de corrida.
+* Reproduz o rspetivo som.
      */
     void Movement(InputAction.CallbackContext ctx)
     {
@@ -240,18 +245,19 @@ public class PlayerController : MonoBehaviour
     }
     
     /*
-     * Trata do input de salto do jogador.
-     * Quando o input é executado e o jogador está no chão, aplica a força em y.
-     * Quando o input é libertado, chama CutJump para reduzir a velocidade em y e permitir
-     * um salto mais curto.
-     * Reproduz o respetivo som.
+* Trata do input de salto do jogador.
+* Quando o input é executado e o jogador está no chão, aplica a força em y.
+* Quando o input é libertado, chama CutJump para reduzir a velocidade em y e permitir
+* um salto mais curto.
+* Reproduz o respetivo som.
      */
     void Jumping(InputAction.CallbackContext ctx)
     {
         if (ctx.performed && is_grounded)
         {
             rb.linearVelocityY = jump_force;
-        } else if (ctx.canceled)
+        }
+        else if (ctx.canceled)
         {
             CutJump();
         }
@@ -263,9 +269,9 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Trata do input de ataque do jogador.
-     * Verifica se o jogador pode atacar.
-     * Reproduz o respetivo som.
+* Trata do input de ataque do jogador.
+* Verifica se o jogador pode atacar.
+* Reproduz o respetivo som.
      */
     void Attacking(InputAction.CallbackContext ctx)
     {
@@ -284,10 +290,10 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Trata do input do Dash.
-     * Verifica se o jogador pode executar a habilidade.
-     * Antes de iniciar o Dash, verifica se a habilidade foi desbloqueada.
-     * Reproduz o respetivo som.
+* Trata do input do Dash.
+* Verifica se o jogador pode executar a habilidade.
+* Antes de iniciar o Dash, verifica se a habilidade foi desbloqueada.
+* Reproduz o respetivo som.
      */
     void Dashing(InputAction.CallbackContext ctx)
     {
@@ -307,10 +313,10 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Trata do input da habilidade Griffin Strike.
-     * Verifica se o jogador pode utilizar a habilidade.
-     * Antes de iniciar a habilidade, verifica se esta foi desbloqueada.
-     * Reproduz o respetivo som.
+* Trata do input da habilidade Griffin Strike.
+* Verifica se o jogador pode utilizar a habilidade.
+* Antes de iniciar a habilidade, verifica se esta foi desbloqueada.
+* Reproduz o respetivo som.
      */
     void UsingGriffinStrike(InputAction.CallbackContext ctx)
     {
@@ -330,9 +336,9 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Reduz a velocidade em y do jogador quando o input de salto é libertado.
-     * Caso o jogador ainda esteja a subir, multiplica a velocidade vertical por jump_multiplier,
-     * reduzindo a altura do salto.
+* Reduz a velocidade em y do jogador quando o input de salto é libertado.
+* Caso o jogador ainda esteja a subir, multiplica a velocidade vertical por jump_multiplier,
+* reduzindo a altura do salto.
      */
     private void CutJump()
     {
@@ -342,11 +348,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    
     /*
-     * Ajusta a gravidade do jogador.
-     * Verifica o estado da velocidade em y e do input de salto para determinar
-     * o multiplicador de gravidade a aplicar.
+* Ajusta a gravidade do jogador.
+* Verifica o estado da velocidade em y e do input de salto para determinar
+* o multiplicador de gravidade a aplicar.
      */
     private void ApplyBetterGravity()
     {
@@ -379,8 +384,8 @@ public class PlayerController : MonoBehaviour
     }
 
     /*
-     * Verifica se o jogador morreu durante o combate final.
-     * Caso esteja nessa fase, inicia um dos finais.
+* Verifica se o jogador morreu durante o combate final.
+* Caso esteja nessa fase, inicia um dos finais.
      */
     public void OnDeathAnimationFinished()
     {
@@ -388,13 +393,12 @@ public class PlayerController : MonoBehaviour
         {
             NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
         }
-        
     }
     
     /*
-     * Controla a execução do ataque normal do jogador.
-     * Impede temporariamente a movimentação, ativa o estado de ataque.
-     * Depois do intervalo, termina o estado de ataque e permite novamente a movimentação.
+* Controla a execução do ataque normal do jogador.
+* Impede temporariamente a movimentação, ativa o estado de ataque.
+* Depois do intervalo, termina o estado de ataque e permite novamente a movimentação.
      */
     private IEnumerator Attack()
     {
@@ -408,14 +412,14 @@ public class PlayerController : MonoBehaviour
     }
     
     /*
-     * Controla a execução da habilidade Dash.
-     * Verifica se o cooldown permite utilizar novamente a habilidade.
-     * Bloqueia a movimentação normal, ativa o estado de Dash, limpa e ativa o rasto visual,
-     * e inicia o cooldown.
-     * Durante a execução, remove temporariamente a gravidade, aplica uma
-     * velocidade horizontal e executa repetidamente o ataque de Dash.
-     * No final, repõe a gravidade, desativa o rasto visual, termina o estado de Dash e
-     * depois do tempo de cooldown permite outro Dash.
+* Controla a execução da habilidade Dash.
+* Verifica se o cooldown permite utilizar novamente a habilidade.
+* Bloqueia a movimentação normal, ativa o estado de Dash, limpa e ativa o rasto visual,
+* e inicia o cooldown.
+* Durante a execução, remove temporariamente a gravidade, aplica uma
+* velocidade horizontal e executa repetidamente o ataque de Dash.
+* No final, repõe a gravidade, desativa o rasto visual, termina o estado de Dash e
+* depois do tempo de cooldown permite outro Dash.
      */
     private IEnumerator Dash()
     {
@@ -429,16 +433,16 @@ public class PlayerController : MonoBehaviour
         is_dashing = true;
         
         dash_trail.Clear();
-        dash_trail.emitting  = true;
+        dash_trail.emitting = true;
         
         dash_cooldown_ui.StartCooldown(dashing_cooldown);
         
-        float original_gravity =  rb.gravityScale;
+        float original_gravity = rb.gravityScale;
         rb.gravityScale = 0;
         rb.linearVelocity = new Vector2(transform.localScale.x * dashing_power, 0.0f);
         combat.ResetDashHits();
         
-        float elapsed =  0.0f;
+        float elapsed = 0.0f;
         while (elapsed < dashing_time)
         {
             combat.DashAttack(transform);
@@ -447,20 +451,19 @@ public class PlayerController : MonoBehaviour
         }
         
         rb.gravityScale = original_gravity;
-        dash_trail.emitting  = false;
+        dash_trail.emitting = false;
         is_dashing = false;
         yield return new WaitForSeconds(dashing_time);
-        can_move =  true;
+        can_move = true;
         yield return new WaitForSeconds(dashing_cooldown);
         can_dash = true;
-
     }
 
     /*
-     * Controla a execução da habilidade Griffin Strike.
-     * Verifica se o cooldown terminou e, caso esteja disponível, bloqueia a movimentação,
-     * inicia o cooldown e ativa a animação.
-     * No final do cooldown, permite voltar a utilizar a habilidade.
+* Controla a execução da habilidade Griffin Strike.
+* Verifica se o cooldown terminou e, caso esteja disponível, bloqueia a movimentação,
+* inicia o cooldown e ativa a animação.
+* No final do cooldown, permite voltar a utilizar a habilidade.
      */
     private IEnumerator GriffinStrike()
     {
@@ -487,7 +490,6 @@ public class PlayerController : MonoBehaviour
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(ground_check_transform.position, ground_check_radius);
         }
-        
     }
 
     //Inicia o processo de respawn do jogador.
@@ -534,8 +536,6 @@ public class PlayerController : MonoBehaviour
         enabled = true;
         isRespawning = false;
     }
-
-
 
     #region Save and Load 
     //Guarda a posição atual do jogador.
