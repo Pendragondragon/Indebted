@@ -4126,6 +4126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   respawnDelay: 0.5
+  checkpointTarget: {fileID: 0}
 --- !u!1 &882307458
 GameObject:
   m_ObjectHideFlags: 0
@@ -4249,6 +4250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   respawnDelay: 0.5
+  checkpointTarget: {fileID: 0}
 --- !u!61 &884944279
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8756,6 +8758,10 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
+      propertyPath: hurtBAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 579a205bcb1042846b53a07d489d68cb, type: 3}
+    - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: attack_time
       value: 0.45
       objectReference: {fileID: 0}
@@ -8763,6 +8769,10 @@ PrefabInstance:
       propertyPath: health_text
       value: 
       objectReference: {fileID: 868642177}
+    - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
+      propertyPath: attackBAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 5292e151114d33b44981616f2970134d, type: 3}
     - target: {fileID: 2722652159393016463, guid: f365865db7355eb42b2f0c4752dbeeae, type: 3}
       propertyPath: health_panel
       value: 
