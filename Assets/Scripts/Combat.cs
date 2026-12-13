@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-
+/*
+ * Classe responsável pela gestão do sistema de combate do jogador.
+ * Gere os ataques normais, o dano crítico, o dano provocado pelo Dash e o Griffin Strike. 
+ */
 public class Combat : MonoBehaviour
 {
     public Transform attack_check_transform;

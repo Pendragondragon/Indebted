@@ -3,6 +3,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão do sistema de diálogos.
+ * Controla a apresentação do texto, nome e imagem das personagens, a imagem de fundo e as opções de diálogo.
+ */
 public class DialogueController : MonoBehaviour
 {
     public static DialogueController Instance { get; private set; }

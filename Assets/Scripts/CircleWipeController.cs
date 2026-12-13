@@ -4,6 +4,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável por controlar as transições entre cenad através de uma animação de Circle Wipe.
+ * Gere a animação de entrada e saída da transição e o carregamento da nova cena,
+ * mantendo o objeto de transição entre cenas.
+ */
 public class CircleWipeController : MonoBehaviour
 {
     public static CircleWipeController Instance;

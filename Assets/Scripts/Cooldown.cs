@@ -2,6 +2,11 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão visual dos tempos de recarga das habilidades do jogador.
+ * Controla a duração do cooldown e atualiza o preenchimento da imagem da interface
+ * para representar o tempo restante.
+ */
 public class Cooldown : MonoBehaviour
 {
     [SerializeField] Image cooldown_image;

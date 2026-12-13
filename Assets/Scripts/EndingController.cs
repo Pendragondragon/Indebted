@@ -3,6 +3,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+ * Classe responsável pela gestão da cena de final do jogo.
+ * Apresenta a imagem e a cor do texto correspondentes ao final alcançado pelo jogador.
+ */
 public class EndingController : MonoBehaviour
 {
     private Image image;

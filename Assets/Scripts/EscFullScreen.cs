@@ -8,6 +8,12 @@ using UnityEditor;
 using UnityEditor.Events;
 #endif
 
+/*
+ * Classe responsável pela gestão das opções gerais do jogo.
+ * Controla o modo de ecrã completo, o menu de pausa, a gravação do progresso e a navegação entre cenas.
+ * Gere também a associação automática dos botões da interface as respetivas funcionalidades
+ * e mantém a sua instância ativa durante as mudanças de cena.
+ */
 public class EscFullscreen : MonoBehaviour
 {
     public static EscFullscreen Instance { get; private set; }

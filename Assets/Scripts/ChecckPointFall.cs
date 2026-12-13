@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
+//Classe responsável por detetar quando o jogador cai numa área de queda ou armadilha e inicia o respawn.
 public class CheckPointFall : MonoBehaviour
 {
     [SerializeField] private float respawnDelay = 0.5f;
