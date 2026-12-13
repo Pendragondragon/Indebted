@@ -143,7 +143,7 @@ public class PlayerController : MonoBehaviour
         fall_multiplier = 1.0f;
         low_jump_multiplier = 1.0f;
         is_attacking = false;
-        dashing_power = 150.0f;
+        dashing_power = 100.0f;
         dashing_time = 0.2f;
         dashing_cooldown = 5.0f;
         can_dash = true;
@@ -436,6 +436,7 @@ public class PlayerController : MonoBehaviour
         float original_gravity =  rb.gravityScale;
         rb.gravityScale = 0;
         rb.linearVelocity = new Vector2(transform.localScale.x * dashing_power, 0.0f);
+        combat.ResetDashHits();
         
         float elapsed =  0.0f;
         while (elapsed < dashing_time)

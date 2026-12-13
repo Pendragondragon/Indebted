@@ -19,11 +19,13 @@ public class Combat : MonoBehaviour
     public GameObject damage_popup;
     
     private int dash_damage;
+    private int hits_applied;
     
     private void Start()
     {
         enemy_layer = LayerMask.GetMask("Enemy");
         dash_damage = Mathf.RoundToInt(attack_damage * 1.5f);
+        hits_applied = 0;
     }
 
     /*
@@ -83,7 +85,6 @@ public class Combat : MonoBehaviour
     public void DashAttack(Transform player)
     {
         Collider2D[] hit_enemies = Physics2D.OverlapCircleAll(player.position, 0.8f, enemy_layer);
-        int hits_applied = 0;
         
         foreach (Collider2D enemy_collider in hit_enemies)
         {
@@ -91,21 +92,24 @@ public class Combat : MonoBehaviour
             Boss boss = enemy_collider.GetComponent<Boss>();
             if (enemyScript != null || boss != null)
             {
-                if (boss != null && hits_applied < 3)
+                if (hits_applied >= 2)
+                {
+                    break;
+                }
+                
+                if (boss != null)
                 {
                     boss.TakeDamage(dash_damage, transform.position);
-                    hits_applied++;
                 }
                 else
                 {
                     enemyScript.TakeDamage(dash_damage, transform.position);
-                    hits_applied++;
+                    
                 }
-
-                if (hits_applied == 1)
-                {
-                    HitStop.Instance.Stop(0.08f);   
-                }
+                Debug.Log(dash_damage);
+                hits_applied++;
+                HitStop.Instance.Stop(0.08f);   
+                
 
                 if (damage_popup != null)
                 {
@@ -167,6 +171,12 @@ public class Combat : MonoBehaviour
     {
         this.attack_damage = dmg;
         this.crit_chance = crit_ch;
+    }
+    
+    //Reinicia o contador de impactos da habilidade Dash.
+    public void ResetDashHits()
+    {
+        hits_applied = 0;
     }
     
     private void OnDrawGizmosSelected()
