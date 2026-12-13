@@ -9545,7 +9545,7 @@ PrefabInstance:
       objectReference: {fileID: 813444199}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_damage
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: health_slider
