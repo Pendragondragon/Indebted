@@ -6503,7 +6503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -96.1
+      value: -101.84
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11464,7 +11464,7 @@ Transform:
   m_GameObject: {fileID: 1169153387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -96.1, y: -54.7, z: -5}
+  m_LocalPosition: {x: -101.84, y: -54.7, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14126,7 +14126,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3.85, y: 4.28}
+  m_Size: {x: 7.26, y: 8.06}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -14140,8 +14140,8 @@ Transform:
   m_GameObject: {fileID: 1429454569}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -91.78, y: -59.71, z: 0}
-  m_LocalScale: {x: 1.5812, y: 1.5812, z: 1.5812}
+  m_LocalPosition: {x: -91.16, y: -60.76, z: 0}
+  m_LocalScale: {x: 0.65, y: 0.65, z: 1.5812}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -21136,7 +21136,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3.85, y: 4.28}
+  m_Size: {x: 7.26, y: 8.06}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -21150,8 +21150,8 @@ Transform:
   m_GameObject: {fileID: 1961951070}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -100.14, y: -60.04, z: 0}
-  m_LocalScale: {x: 1.5953475, y: 1.5953475, z: 1.5953475}
+  m_LocalPosition: {x: -99.520004, y: -61.09, z: 0}
+  m_LocalScale: {x: 0.65, y: 0.65, z: 1.5953475}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
