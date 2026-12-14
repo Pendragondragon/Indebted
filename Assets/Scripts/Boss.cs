@@ -173,7 +173,7 @@ public class Boss : MonoBehaviour
     {
         health_slider.maxValue = MaxHealth;
         health_slider.value = Health;
-        health_text.text = MaxHealth + "/" + Health;
+        health_text.text = Health + "/" + MaxHealth;
     }
     
     /*
