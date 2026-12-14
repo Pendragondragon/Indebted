@@ -116,8 +116,9 @@ public class Enemy : MonoBehaviour
     {
         animator.SetBool("Walking", true);
         rb.linearVelocity = new Vector2((moving_right ? 1 : -1) * speed, rb.linearVelocity.y);
+        Vector2 direction = moving_right ? Vector2.right : Vector2.left;
         RaycastHit2D ground_info = Physics2D.Raycast(ground_check_transform.position, Vector2.down, 1.0f, ground_check_layer);
-        RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, Vector2.right, 0.2f, wall_check_layer);
+        RaycastHit2D wall_info = Physics2D.Raycast(wall_check_transform.position, direction, 0.2f, wall_check_layer);
         
         if (ground_info.collider == false ||  wall_info.collider == true)
         {
