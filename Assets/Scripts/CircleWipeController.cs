@@ -14,6 +14,8 @@ public class CircleWipeController : MonoBehaviour
     public static CircleWipeController Instance;
     
     private Animator animator;
+
+    [SerializeField] private CanvasGroup canvasGroup;
     
     private void Awake()
     {
@@ -22,10 +24,21 @@ public class CircleWipeController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
     
+<<<<<<< Updated upstream:Assets/Scripts/CircleWipeController.cs
     /*
      * Recebe o nome da cena de destino e inicia a coroutine responsável por executar a animação
      * e carregar a cena.
      */
+=======
+
+    public void ToMainMenu()
+    {
+        Time.timeScale = 1f;
+        canvasGroup.alpha = 0f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+>>>>>>> Stashed changes:Assets/Scripts/TransitionController.cs
     public void LoadWithCircleWipe(string scene_name)
     {
         StartCoroutine(CircleWipe(scene_name));
