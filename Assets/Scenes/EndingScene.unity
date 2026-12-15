@@ -889,12 +889,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a368291e1a8f3349acc4aee1e5fc2b6, type: 3}
   m_Name: 
-<<<<<<< Updated upstream
   m_EditorClassIdentifier: Assembly-CSharp::FadeController
-=======
-  m_EditorClassIdentifier: '::'
-  canvasGroup: {fileID: 1858481595}
->>>>>>> Stashed changes
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
