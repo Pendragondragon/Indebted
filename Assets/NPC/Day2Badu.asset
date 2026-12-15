@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 359fedf0eb0f95a49bb41a41e4fcd791, type: 3}
   m_Name: Day2Badu
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
-  typing_speed: 0
+  typing_speed: 0.03
   dialogue_clip: {fileID: 8300000, guid: a605228bc3ba63743b6bb14345e7adcc, type: 3}
   dialogue_volume: 1
   loop_dialogue_audio: 0
