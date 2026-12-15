@@ -316,12 +316,16 @@ public class Boss : MonoBehaviour
         animator.SetBool("Walk", false);
         animator.SetBool("Attacking", true);
 
+        yield return new WaitForSeconds(2.14f);
         if (audioSourceAttackB != null && attackBAudio != null)
         {
             audioSourceAttackB.PlayOneShot(attackBAudio);
         }
+<<<<<<< Updated upstream
 
         yield return new WaitForSeconds(attack_time);
+=======
+>>>>>>> Stashed changes
         is_attacking = false;
         animator.SetBool("Attacking", false);
         yield return new WaitForSeconds(attack_cooldown);
