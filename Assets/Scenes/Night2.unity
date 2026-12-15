@@ -6878,7 +6878,7 @@ MonoBehaviour:
   parallaxAmount: 0.3
   use_bounds: 1
   minX: 100
-  maxX: 140
+  maxX: 120
 --- !u!4 &544100193
 Transform:
   m_ObjectHideFlags: 0
@@ -8335,19 +8335,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.x
-<<<<<<< HEAD
       value: -98.9
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.y
       value: -59.7
-=======
-      value: -104.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -60.75
->>>>>>> parent of 700842b (Night2 parallax fix)
       objectReference: {fileID: 0}
     - target: {fileID: 8825666556029327964, guid: 9a07771f24588e246902655386ea32ef, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16064,11 +16056,7 @@ Transform:
   m_GameObject: {fileID: 1169153387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-<<<<<<< HEAD
   m_LocalPosition: {x: -98.9, y: -54.9, z: -5}
-=======
-  m_LocalPosition: {x: -104.5, y: -55.95, z: -5}
->>>>>>> parent of 700842b (Night2 parallax fix)
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21546,11 +21534,7 @@ Transform:
   m_GameObject: {fileID: 1548046306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-<<<<<<< HEAD
   m_LocalPosition: {x: -95.57518, y: -54.899998, z: -5}
-=======
-  m_LocalPosition: {x: -95.57518, y: -55.95, z: -5}
->>>>>>> parent of 700842b (Night2 parallax fix)
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -23878,7 +23862,7 @@ MonoBehaviour:
   parallaxAmount: 0.3
   use_bounds: 1
   minX: 100
-  maxX: 140
+  maxX: 120
 --- !u!4 &1672717923
 Transform:
   m_ObjectHideFlags: 0
