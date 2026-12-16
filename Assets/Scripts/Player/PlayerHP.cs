@@ -158,6 +158,7 @@ public class PlayerHP : MonoBehaviour
         OnHealthChange?.Invoke(health, maxHealth);
     }
 
+    //Devolve a quantidade de vida do jogador
     public int GetHealth()
     {
         return health;

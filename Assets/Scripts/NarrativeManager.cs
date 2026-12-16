@@ -219,7 +219,18 @@ public class NarrativeManager : MonoBehaviour
                 
 
         }
-        StartCurrentPart();
+
+        if (current_story == Story.Night1Combat || current_story == Story.Night2Combat ||
+            current_story == Story.Night3Combat || current_story == Story.Day2Badu)
+        {
+            StartCurrentPart();    
+        }
+        else
+        {
+            CircleWipeController.Instance.LoadCircleWipeDialogue(StartCurrentPart);
+        }
+        
+        
     }
 
     /*

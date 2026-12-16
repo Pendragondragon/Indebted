@@ -29,14 +29,29 @@ public class CircleWipeController : MonoBehaviour
     public void LoadWithCircleWipe(string scene_name)
     {
         StartCoroutine(CircleWipe(scene_name));
-    } 
+    }
+
+    // Inicia a coroutine responsável por executar a animação
+    public void LoadCircleWipeDialogue(Action callback)
+    {
+        StartCoroutine(CircleWipeDialogue(callback));
+    }
 
     //Executa a animação de transição entre cenas.
     private IEnumerator CircleWipe(string scene_name)
     {
         animator.SetTrigger("WipeIn");
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(1.0f);
         SceneManager.LoadScene(scene_name);
+        animator.SetTrigger("WipeOut");
+    }
+
+    //Executa a animação de transição entre a mudança de espaço na narrativa
+    private IEnumerator CircleWipeDialogue(Action callback)
+    {
+        animator.SetTrigger("WipeIn");
+        yield return new WaitForSeconds(1.0f);
+        callback();
         animator.SetTrigger("WipeOut");
     }
 }
