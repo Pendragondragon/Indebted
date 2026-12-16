@@ -30,7 +30,7 @@ public class EndingController : MonoBehaviour
         {
             case NarrativeManager.Endings.Pacifist:
                 image.sprite = pacifist_sprite;
-                text.color = Color.black;
+                text.color = Color.white;
                 break;
             case NarrativeManager.Endings.Victory:
                 image.sprite = victory_sprite;
