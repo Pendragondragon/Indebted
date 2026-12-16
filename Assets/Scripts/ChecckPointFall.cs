@@ -47,8 +47,8 @@ public class CheckPointFall : MonoBehaviour
     }
 
     /*
-* Chamado quando o jogador entra na área de queda.
-* Define o checkpoint correspondente a esta área de queda e inicia o respawn.
+     * Chamado quando o jogador entra na área de queda.
+     * Define o checkpoint correspondente a esta área de queda e inicia o respawn.
      */
     private void OnTriggerEnter2D(Collider2D collision)
     {
