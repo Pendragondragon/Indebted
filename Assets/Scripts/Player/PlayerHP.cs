@@ -126,14 +126,6 @@ public class PlayerHP : MonoBehaviour
 
         if (health <= 0)
         {
-            if (NarrativeManager.Instance != null)
-            {
-                if (NarrativeManager.Instance.IsFinalCombat())
-                {
-                    NarrativeManager.Instance.StartEnding(NarrativeManager.Endings.Defeat);
-                }
-            }
-
             isDead = true;
 
             if (player != null)

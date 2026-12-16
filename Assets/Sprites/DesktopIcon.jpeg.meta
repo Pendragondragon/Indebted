@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f663b3920751d384e904b1fe28593c42
+guid: 0ed7124d090964d4998dc013966af46f
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -116,10 +116,10 @@ TextureImporter:
       name: DesktopIcon_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 755
-        height: 756
+        x: 52
+        y: 52
+        width: 920
+        height: 919
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
