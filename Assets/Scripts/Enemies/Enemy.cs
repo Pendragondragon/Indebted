@@ -77,6 +77,11 @@ public class Enemy : MonoBehaviour
     
     private void FixedUpdate()
     {
+        if (player_health.GetHealth() <= 0)
+        {
+            Health = MaxHealth;
+        }
+        
         if (knockback.IsStunned())
         {
             animator.SetBool("Walking", false);

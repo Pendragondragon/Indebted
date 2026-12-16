@@ -3125,6 +3125,10 @@ PrefabInstance:
       propertyPath: offset.y
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2203749327459609050, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: player_health
+      value: 
+      objectReference: {fileID: 12695257}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player
       value: 
@@ -11639,6 +11643,10 @@ PrefabInstance:
       propertyPath: offset.y
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2203749327459609050, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
+      propertyPath: player_health
+      value: 
+      objectReference: {fileID: 12695257}
     - target: {fileID: 2249490088033242600, guid: 4b3347446b9357a469ff25bc1328d10b, type: 3}
       propertyPath: player
       value: 

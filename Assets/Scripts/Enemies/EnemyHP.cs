@@ -9,6 +9,7 @@ public class EnemyHP : MonoBehaviour
 {
     public float Health, MaxHealth, Width, Height;
 
+    [SerializeField] private PlayerHP player_health;
     [SerializeField] private RectTransform healthBarEnemy;
     [SerializeField] private Transform target;
     [SerializeField] private Vector3 offset = new Vector3(0f, 5.0f, 0f);
@@ -29,6 +30,11 @@ public class EnemyHP : MonoBehaviour
 
     void Update()
     {
+        if (player_health.GetHealth() <= 0)
+        {
+            SetHealth(MaxHealth);
+        }
+        
         if (target != null)
         {
             transform.position = target.position + offset;

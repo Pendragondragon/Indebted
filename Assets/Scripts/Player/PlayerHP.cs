@@ -139,7 +139,7 @@ public class PlayerHP : MonoBehaviour
             if (player != null)
             {
                 player.Death();
-                player.TriggerRespawn(1.0f);
+                player.TriggerRespawn(2.5f);
             }
         }
     }
@@ -148,8 +148,19 @@ public class PlayerHP : MonoBehaviour
     public void ResetHealthAfterRespawn()
     {
         isDead = false;
-        health = maxHealth;
+
+        if (health <= 0)
+        {
+            health = maxHealth / 2;
+        }
+        
         UpdateUI(health, maxHealth);
         OnHealthChange?.Invoke(health, maxHealth);
     }
+
+    public int GetHealth()
+    {
+        return health;
+    }
+    
 }

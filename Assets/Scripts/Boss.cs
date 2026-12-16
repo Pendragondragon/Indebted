@@ -34,8 +34,8 @@ public class Boss : MonoBehaviour
     private bool can_attack = true;
     [SerializeField] private PlayerHP player_health;
     
-    [SerializeField] private int MaxHealth = 100;
-    private float Health;
+    [SerializeField] private int max_health = 100;
+    private float health;
     [SerializeField] private GameObject health_panel ;
     [SerializeField] private TMP_Text health_text;
     [SerializeField] private Slider health_slider;
@@ -70,7 +70,7 @@ public class Boss : MonoBehaviour
         moving_right = true;
         is_attacking = false;
         
-        Health = MaxHealth;
+        health = max_health;
         health_panel.SetActive(false);
         
         can_dash = true;
@@ -93,6 +93,12 @@ public class Boss : MonoBehaviour
         if (!fight_started || is_dead || knockback.IsStunned() || is_dashing)
         {
             return;
+        }
+
+        if (player_health.GetHealth() <= 0)
+        {
+            health = max_health;
+            UpdateHealthUI();
         }
         
         float distance = Mathf.Abs(player.position.x - transform.position.x);
@@ -158,11 +164,11 @@ public class Boss : MonoBehaviour
      */
     public void SetHealth(float healthChange)
     {
-        Health += healthChange;
-        Health = Mathf.Clamp(Health, 0, MaxHealth);
+        health += healthChange;
+        health = Mathf.Clamp(health, 0, max_health);
         UpdateHealthUI();
 
-        if (Health <= 0)
+        if (health <= 0)
         {
             Die();
         }
@@ -171,9 +177,9 @@ public class Boss : MonoBehaviour
     //Atualiza os elementos da interface relativos à vida do Boss.
     private void UpdateHealthUI()
     {
-        health_slider.maxValue = MaxHealth;
-        health_slider.value = Health;
-        health_text.text = Health + "/" + MaxHealth;
+        health_slider.maxValue = max_health;
+        health_slider.value = health;
+        health_text.text = health + "/" + max_health;
     }
     
     /*

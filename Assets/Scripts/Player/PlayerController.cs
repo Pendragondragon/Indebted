@@ -493,7 +493,7 @@ public class PlayerController : MonoBehaviour
     }
 
     //Inicia o processo de respawn do jogador.
-    public void TriggerRespawn(float duration = 0.5f)
+    public void TriggerRespawn(float duration)
     {
         if (!isRespawning)
         {
