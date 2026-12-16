@@ -221,7 +221,8 @@ public class NarrativeManager : MonoBehaviour
         }
 
         if (current_story == Story.Night1Combat || current_story == Story.Night2Combat ||
-            current_story == Story.Night3Combat || current_story == Story.Day2Badu || current_story == Story.Day3BaduTavern)
+            current_story == Story.Night3Combat || current_story == Story.Day2Badu || 
+            current_story == Story.Day3BaduTavern || current_story == Story.Day1Badu)
         {
             StartCurrentPart();    
         }
