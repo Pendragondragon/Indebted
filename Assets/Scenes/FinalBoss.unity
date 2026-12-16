@@ -3949,7 +3949,7 @@ PrefabInstance:
       objectReference: {fileID: 1680885291}
     - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: attack_cooldown
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7348264933988998923, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: m_Name

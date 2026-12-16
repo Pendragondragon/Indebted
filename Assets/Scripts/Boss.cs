@@ -317,7 +317,7 @@ public class Boss : MonoBehaviour
     private IEnumerator AttackPlayer()
     {
         is_attacking = true;
-        can_attack = false; ;
+        can_attack = false;
         rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         animator.SetBool("Walk", false);
         animator.SetBool("Attacking", true);
