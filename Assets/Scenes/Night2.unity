@@ -20271,6 +20271,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 349dcab203be50e498766ca05565b7be, type: 3}
     - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
+      propertyPath: max_health
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1382834686996812700, guid: 190ade5c449cbce47bca27f01ffef3be, type: 3}
       propertyPath: attack_time
       value: 2.1
       objectReference: {fileID: 0}

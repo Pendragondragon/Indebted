@@ -1693,6 +1693,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuController
   skills_tree: {fileID: 863226023}
+  points_note: {fileID: 0}
 --- !u!82 &641753183
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3921,6 +3922,10 @@ PrefabInstance:
     - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: MaxHealth
       value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
+      propertyPath: max_health
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 4838748740229446124, guid: 2437409e22f42164a9ae4655f5251fa9, type: 3}
       propertyPath: attack_time
